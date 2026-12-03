@@ -24,6 +24,18 @@ public sealed class FactoryMetrics
     private Func<int> _elvesBusy = () => 0;
     private int _gaugesRegistered;
 
+    private Func<long> _giftSpecsActive = () => 0;
+    private int _queueGaugeRegistered;
+
+    /// <summary>queue_active_messages{queue=gift-specs}: backlog per replica in the health model (Workshop entity).</summary>
+    public void RegisterQueueGauge(Func<long> giftSpecsActive)
+    {
+        _giftSpecsActive = giftSpecsActive;
+        if (Interlocked.Exchange(ref _queueGaugeRegistered, 1) == 1) return;
+        Meter.CreateObservableGauge("queue_active_messages",
+            () => new Measurement<long>(_giftSpecsActive(), new KeyValuePair<string, object?>("queue", Contracts.Entities.GiftSpecsQueue)));
+    }
+
     /// <summary>Registers image_budget_used / image_budget_cap / elves_busy. Called once by workshop.</summary>
     public void RegisterWorkshopGauges(Func<int> budgetUsed, Func<int> budgetCap, Func<int> elvesBusy)
     {

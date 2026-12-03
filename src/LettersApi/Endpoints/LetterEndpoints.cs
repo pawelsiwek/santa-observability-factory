@@ -55,7 +55,7 @@ public static class LetterEndpoints
         }
 
         await sender.SendMessageAsync(FactoryBus.ToMessage(new LetterReceived(id, v.Country, region, synthetic, now), id, synthetic, region), ct);
-        metrics.LettersReceived.Add(1, new("country", v.Country), new("synthetic", synthetic));
+        metrics.LettersReceived.Add(1, new("country", v.Country), new("synthetic", synthetic ? "true" : "false"));
         logger.LogInformation("Letter {LetterId} received at {Stage} for {Region}", id, "received", region);
 
         return Results.Accepted($"/api/letters/{id}", new CreateLetterResponse(id, LetterStatus.Received, deadline));

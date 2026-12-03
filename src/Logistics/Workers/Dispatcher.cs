@@ -143,7 +143,7 @@ public sealed class Dispatcher(NpgsqlDataSource db, LogisticsOptions options, Fa
                 """, new { id, now = now.UtcDateTime }, tx, cancellationToken: ct))).ToList();
             foreach (var g in delivered)
             {
-                metrics.GiftsDelivered.Add(1, new("region", region), new("on_time", g.OnTime));
+                metrics.GiftsDelivered.Add(1, new("region", region), new("on_time", g.OnTime ? "true" : "false"));
                 metrics.TimeToDelivery.Record((now - Factory.Shared.Time.Utc(g.ReceivedAt)).TotalSeconds, new KeyValuePair<string, object?>("region", region));
             }
             logger.LogInformation("Sleigh {SleighRun} landed in {Region} with {Gifts} gifts at {Stage}", id, region, delivered.Count, "delivered");

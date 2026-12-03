@@ -61,13 +61,13 @@ public sealed class ModelElf : IElf
         try
         {
             ChatCompletion completion = await _chat.CompleteChatAsync(messages, opts, ct);
-            _metrics.OpenAiRequests.Add(1, new("deployment", _deployment), new("status_code", 200));
+            _metrics.OpenAiRequests.Add(1, new("deployment", _deployment), new("status_code", "200"));
             var json = completion.Content[0].Text;
             return JsonSerializer.Deserialize<WorkOrder>(json, FactoryBus.Json) ?? throw new InvalidDataException("Elf returned an empty work order");
         }
         catch (ClientResultException ex)
         {
-            _metrics.OpenAiRequests.Add(1, new("deployment", _deployment), new("status_code", ex.Status));
+            _metrics.OpenAiRequests.Add(1, new("deployment", _deployment), new("status_code", ex.Status.ToString(System.Globalization.CultureInfo.InvariantCulture)));
             throw;
         }
     }

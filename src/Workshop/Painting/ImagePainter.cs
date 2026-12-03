@@ -38,7 +38,7 @@ public sealed class ImagePainter(HttpClient http, WorkshopOptions options, Facto
             using var req = new HttpRequestMessage(HttpMethod.Post, url) { Content = new StringContent(body, System.Text.Encoding.UTF8, "application/json") };
             req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
             using var resp = await http.SendAsync(req, ct);
-            metrics.OpenAiRequests.Add(1, new("deployment", options.ImageDeployment), new("status_code", (int)resp.StatusCode));
+            metrics.OpenAiRequests.Add(1, new("deployment", options.ImageDeployment), new("status_code", ((int)resp.StatusCode).ToString(System.Globalization.CultureInfo.InvariantCulture)));
 
             if (resp.IsSuccessStatusCode)
             {
