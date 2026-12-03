@@ -53,6 +53,12 @@ Locally everything runs on emulators (Postgres, Azurite, Service Bus emulator). 
 (sleighs every 2 minutes, short flights, 20 s painting) so a letter is delivered in a few minutes. Without
 `AZURE_OPENAI_ENDPOINT`, an offline elf and the bundled sample pictures stand in for the models.
 
+Or with the .NET Aspire AppHost (same emulators, services run as projects, dashboard included):
+
+```bash
+dotnet run --project src/AppHost      # dashboard http://localhost:15180, api http://localhost:5080
+```
+
 ```bash
 dotnet build && dotnet test      # unit tests + one pipeline integration test (needs Docker)
 ```

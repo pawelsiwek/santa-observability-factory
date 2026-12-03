@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- D3: .NET Aspire for local dev only (dashboard + orchestration). Deployment stays Bicep. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <!-- The SQL Server health check behind the Service Bus emulator uses SqlClient, which refuses invariant globalization. -->
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <UserSecretsId>santa-observable-factory-apphost</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Azure.ServiceBus" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.1" />
+  </ItemGroup>
+
+</Project>
