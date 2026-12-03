@@ -1,0 +1,12 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+TestResults/
+chaos.log
+tools/.chaos-state.json
+*.env
+.env*
+!.env.example
+node_modules/

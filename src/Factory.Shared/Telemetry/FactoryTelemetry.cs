@@ -1,0 +1,121 @@
+using System.Diagnostics;
+using Azure.Monitor.OpenTelemetry.AspNetCore;
+using Microsoft.Extensions.DependencyInjection;
+using Npgsql;
+using OpenTelemetry;
+using OpenTelemetry.Logs;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+
+namespace Factory.Shared.Telemetry;
+
+public static class FactoryTelemetry
+{
+    public const string ServiceNamespace = "santa-factory";
+    public const string MeterName = "Factory";
+    public const string ActivitySourceName = "Factory";
+
+    public static readonly ActivitySource Source = new(ActivitySourceName);
+
+    /// <summary>
+    /// OpenTelemetry for one factory service: Azure Monitor distro when APPLICATIONINSIGHTS_CONNECTION_STRING is set,
+    /// plain OTLP when OTEL_EXPORTER_OTLP_ENDPOINT is set (Aspire dashboard / collector), and a second OTLP exporter
+    /// behind OTEL_EXPORTER_DYNATRACE=true (HANDOFF §15).
+    /// </summary>
+    public static IServiceCollection AddFactoryTelemetry(this IServiceCollection services, string serviceName)
+    {
+        // Azure SDK activity sources (Service Bus, Blob, OpenAI) are experimental; opt in.
+        AppContext.SetSwitch("Azure.Experimental.EnableActivitySource", true);
+
+        var version = Environment.GetEnvironmentVariable(FactoryEnv.Revision) ?? "local";
+        var attributes = new Dictionary<string, object>
+        {
+            ["service.name"] = serviceName,
+            ["service.namespace"] = ServiceNamespace,
+            ["service.version"] = version,
+            ["deployment.environment"] = "demo",
+        };
+
+        var otel = services.AddOpenTelemetry()
+            .ConfigureResource(r => r.AddService(serviceName, ServiceNamespace, version).AddAttributes(attributes))
+            .WithTracing(t => t
+                .AddSource(ActivitySourceName)
+                .AddSource("Azure.*")
+                .AddNpgsql())
+            .WithMetrics(m => m
+                .AddMeter(MeterName)
+                .AddView("time_to_delivery_seconds", new ExplicitBucketHistogramConfiguration { Boundaries = [60, 120, 300, 600, 900, 1200, 1800, 2700, 3600, 7200] })
+                .AddView("sleigh_departure_delay_seconds", new ExplicitBucketHistogramConfiguration { Boundaries = [0, 30, 60, 120, 300, 600, 1200] })
+                .AddView("sleigh_load_factor", new ExplicitBucketHistogramConfiguration { Boundaries = [0.1, 0.25, 0.5, 0.75, 0.9, 1.0] }));
+
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable(FactoryEnv.AppInsightsConnection)))
+        {
+            otel.UseAzureMonitor(o => o.SamplingRatio = 1.0F);
+        }
+        else
+        {
+            // Local: ASP.NET Core / HttpClient instrumentation that the distro would otherwise add.
+            otel.WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
+                .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation().AddRuntimeInstrumentationIfAvailable());
+        }
+
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT")))
+        {
+            otel.UseOtlpExporter();
+        }
+        else if (string.Equals(Environment.GetEnvironmentVariable(FactoryEnv.DynatraceExporter), "true", StringComparison.OrdinalIgnoreCase))
+        {
+            // TODO(decision): Dynatrace wiring is done by the owner after 14 Dec (HANDOFF §15). The endpoint and token come
+            // from DT_OTLP_ENDPOINT / DT_API_TOKEN; kept separate from the Azure Monitor exporter.
+            var endpoint = Environment.GetEnvironmentVariable("DT_OTLP_ENDPOINT");
+            var token = Environment.GetEnvironmentVariable("DT_API_TOKEN");
+            if (!string.IsNullOrEmpty(endpoint))
+            {
+                otel.WithTracing(t => t.AddOtlpExporter("dynatrace", o => Configure(o, endpoint, "v1/traces", token)))
+                    .WithMetrics(m => m.AddOtlpExporter("dynatrace", o => Configure(o, endpoint, "v1/metrics", token)));
+            }
+        }
+
+        services.AddSingleton<FactoryMetrics>();
+        return services;
+    }
+
+    private static void Configure(OpenTelemetry.Exporter.OtlpExporterOptions o, string endpoint, string path, string? token)
+    {
+        o.Endpoint = new Uri(endpoint.TrimEnd('/') + "/" + path);
+        o.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.HttpProtobuf;
+        if (!string.IsNullOrEmpty(token)) o.Headers = $"Authorization=Api-Token {token}";
+    }
+
+    private static MeterProviderBuilder AddRuntimeInstrumentationIfAvailable(this MeterProviderBuilder b) => b.AddMeter("System.Runtime");
+
+    /// <summary>
+    /// Start the consumer span for one message. The Service Bus processor span (Activity.Current) already carries a link to the
+    /// producer; when it is missing we create a new root with an explicit link, so queue wait shows as a gap, never as a child.
+    /// </summary>
+    public static Activity? StartConsumerActivity(string name, string? diagnosticId, string letterId, string? region, bool synthetic)
+    {
+        Activity? activity;
+        if (Activity.Current is not null)
+        {
+            activity = Source.StartActivity(name, ActivityKind.Internal);
+        }
+        else
+        {
+            var links = new List<ActivityLink>();
+            if (!string.IsNullOrEmpty(diagnosticId) && ActivityContext.TryParse(diagnosticId, null, out var ctx)) links.Add(new ActivityLink(ctx));
+            activity = Source.StartActivity(name, ActivityKind.Consumer, parentContext: default, links: links);
+        }
+        activity.Tag(letterId, region, synthetic);
+        return activity;
+    }
+
+    public static void Tag(this Activity? activity, string letterId, string? region, bool synthetic)
+    {
+        if (activity is null) return;
+        activity.SetTag("letter.id", letterId);
+        if (region is not null) activity.SetTag("letter.region", region);
+        activity.SetTag("letter.synthetic", synthetic);
+    }
+}

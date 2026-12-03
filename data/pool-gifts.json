@@ -1,0 +1,802 @@
+[
+ {
+  "giftTitle": "Red bicycle with a bell",
+  "imagePrompt": "a small red children's bicycle with a silver bell, black tyres and a front basket"
+ },
+ {
+  "giftTitle": "Robot dinosaur that roars",
+  "imagePrompt": "a green robot dinosaur toy with glowing orange eyes and silver joints"
+ },
+ {
+  "giftTitle": "Every book about dragons",
+  "imagePrompt": "a stack of five illustrated hardcover books with dragons on the spines"
+ },
+ {
+  "giftTitle": "Ice skates, white with laces",
+  "imagePrompt": "a pair of white figure ice skates with long laces and shiny steel blades"
+ },
+ {
+  "giftTitle": "Headphones with little anchors",
+  "imagePrompt": "navy blue over-ear headphones decorated with small white anchors"
+ },
+ {
+  "giftTitle": "An Azure ninja raccoon plush",
+  "imagePrompt": "a plush raccoon toy wearing a blue ninja mask and a tiny blue belt"
+ },
+ {
+  "giftTitle": "A wooden chess set",
+  "imagePrompt": "a wooden chess board with carved light and dark wooden pieces set up"
+ },
+ {
+  "giftTitle": "Drums, loud ones",
+  "imagePrompt": "a small red drum kit with two drums, a brass cymbal and wooden sticks"
+ },
+ {
+  "giftTitle": "A rocket to visit the Moon",
+  "imagePrompt": "a white and red toy rocket with three fins and round porthole windows"
+ },
+ {
+  "giftTitle": "Skateboard with flames",
+  "imagePrompt": "a wooden skateboard with orange flame graphics and green wheels"
+ },
+ {
+  "giftTitle": "A small guitar",
+  "imagePrompt": "a small acoustic children's guitar in natural wood with six strings"
+ },
+ {
+  "giftTitle": "A castle with a drawbridge",
+  "imagePrompt": "a grey toy castle with four towers, red flags and a wooden drawbridge"
+ },
+ {
+  "giftTitle": "Paints, all the colours",
+  "imagePrompt": "an open wooden box of watercolour paints in every colour with three brushes"
+ },
+ {
+  "giftTitle": "A sled faster than my brother's",
+  "imagePrompt": "a varnished wooden sled with red metal runners and a rope"
+ },
+ {
+  "giftTitle": "A plush puppy",
+  "imagePrompt": "a soft brown plush puppy with floppy ears and a red collar"
+ },
+ {
+  "giftTitle": "A wooden toy train",
+  "imagePrompt": "a wooden toy train with a red engine and three colourful wagons"
+ },
+ {
+  "giftTitle": "A big box of building bricks",
+  "imagePrompt": "a large box of colourful plastic building bricks with a small house on top"
+ },
+ {
+  "giftTitle": "A doll with a yellow dress",
+  "imagePrompt": "a soft fabric doll with braided hair and a yellow dress"
+ },
+ {
+  "giftTitle": "A telescope to see the stars",
+  "imagePrompt": "a small blue telescope on a wooden tripod"
+ },
+ {
+  "giftTitle": "A football like the real ones",
+  "imagePrompt": "a classic black and white leather football"
+ },
+ {
+  "giftTitle": "A unicorn plush",
+  "imagePrompt": "a white plush unicorn with a golden horn and a rainbow mane"
+ },
+ {
+  "giftTitle": "A remote control car",
+  "imagePrompt": "a red remote control racing car with big black tyres and a silver remote"
+ },
+ {
+  "giftTitle": "A science kit with crystals",
+  "imagePrompt": "a box science kit with test tubes and purple crystals"
+ },
+ {
+  "giftTitle": "A warm hat with a pompom",
+  "imagePrompt": "a knitted red and white winter hat with a big pompom"
+ },
+ {
+  "giftTitle": "A kite shaped like a dragon",
+  "imagePrompt": "a red and gold kite shaped like a dragon with a long tail"
+ },
+ {
+  "giftTitle": "A tablet for drawing",
+  "imagePrompt": "a white drawing tablet with a stylus pen"
+ },
+ {
+  "giftTitle": "A teddy bear",
+  "imagePrompt": "a soft honey-brown teddy bear with a red ribbon"
+ },
+ {
+  "giftTitle": "Roller skates with lights",
+  "imagePrompt": "a pair of pink roller skates with light-up wheels"
+ },
+ {
+  "giftTitle": "A puzzle with 1000 pieces",
+  "imagePrompt": "a box of a 1000-piece jigsaw puzzle with a mountain picture on the lid"
+ },
+ {
+  "giftTitle": "A pirate ship",
+  "imagePrompt": "a wooden toy pirate ship with black sails and a small cannon"
+ },
+ {
+  "giftTitle": "A game console",
+  "imagePrompt": "a sleek white game console with a matching controller"
+ },
+ {
+  "giftTitle": "A microscope",
+  "imagePrompt": "a small white and blue children's microscope with glass slides"
+ },
+ {
+  "giftTitle": "A dollhouse",
+  "imagePrompt": "a three-storey wooden dollhouse with a red roof and tiny furniture"
+ },
+ {
+  "giftTitle": "A plush kitten",
+  "imagePrompt": "a soft grey plush kitten with green eyes"
+ },
+ {
+  "giftTitle": "A snowboard",
+  "imagePrompt": "a small blue snowboard with white snowflake graphics"
+ },
+ {
+  "giftTitle": "A magic set",
+  "imagePrompt": "a black magic set box with a top hat, wand and cards"
+ },
+ {
+  "giftTitle": "A scooter",
+  "imagePrompt": "a silver kick scooter with green wheels"
+ },
+ {
+  "giftTitle": "A tent for the garden",
+  "imagePrompt": "a small orange camping tent for children"
+ },
+ {
+  "giftTitle": "Binoculars for birds",
+  "imagePrompt": "a pair of green binoculars with a neck strap"
+ },
+ {
+  "giftTitle": "A piano keyboard",
+  "imagePrompt": "a small electronic piano keyboard with 37 keys"
+ },
+ {
+  "giftTitle": "Red bicycle with a bell",
+  "imagePrompt": "a small red children's bicycle with a silver bell, black tyres and a front basket in bright colours"
+ },
+ {
+  "giftTitle": "Robot dinosaur that roars",
+  "imagePrompt": "a green robot dinosaur toy with glowing orange eyes and silver joints in bright colours"
+ },
+ {
+  "giftTitle": "Every book about dragons",
+  "imagePrompt": "a stack of five illustrated hardcover books with dragons on the spines in bright colours"
+ },
+ {
+  "giftTitle": "Ice skates, white with laces",
+  "imagePrompt": "a pair of white figure ice skates with long laces and shiny steel blades in bright colours"
+ },
+ {
+  "giftTitle": "Headphones with little anchors",
+  "imagePrompt": "navy blue over-ear headphones decorated with small white anchors in bright colours"
+ },
+ {
+  "giftTitle": "An Azure ninja raccoon plush",
+  "imagePrompt": "a plush raccoon toy wearing a blue ninja mask and a tiny blue belt in bright colours"
+ },
+ {
+  "giftTitle": "A wooden chess set",
+  "imagePrompt": "a wooden chess board with carved light and dark wooden pieces set up in bright colours"
+ },
+ {
+  "giftTitle": "Drums, loud ones",
+  "imagePrompt": "a small red drum kit with two drums, a brass cymbal and wooden sticks in bright colours"
+ },
+ {
+  "giftTitle": "A rocket to visit the Moon",
+  "imagePrompt": "a white and red toy rocket with three fins and round porthole windows in bright colours"
+ },
+ {
+  "giftTitle": "Skateboard with flames",
+  "imagePrompt": "a wooden skateboard with orange flame graphics and green wheels in bright colours"
+ },
+ {
+  "giftTitle": "A small guitar",
+  "imagePrompt": "a small acoustic children's guitar in natural wood with six strings in bright colours"
+ },
+ {
+  "giftTitle": "A castle with a drawbridge",
+  "imagePrompt": "a grey toy castle with four towers, red flags and a wooden drawbridge in bright colours"
+ },
+ {
+  "giftTitle": "Paints, all the colours",
+  "imagePrompt": "an open wooden box of watercolour paints in every colour with three brushes in bright colours"
+ },
+ {
+  "giftTitle": "A sled faster than my brother's",
+  "imagePrompt": "a varnished wooden sled with red metal runners and a rope in bright colours"
+ },
+ {
+  "giftTitle": "A plush puppy",
+  "imagePrompt": "a soft brown plush puppy with floppy ears and a red collar in bright colours"
+ },
+ {
+  "giftTitle": "A wooden toy train",
+  "imagePrompt": "a wooden toy train with a red engine and three colourful wagons in bright colours"
+ },
+ {
+  "giftTitle": "A big box of building bricks",
+  "imagePrompt": "a large box of colourful plastic building bricks with a small house on top in bright colours"
+ },
+ {
+  "giftTitle": "A doll with a yellow dress",
+  "imagePrompt": "a soft fabric doll with braided hair and a yellow dress in bright colours"
+ },
+ {
+  "giftTitle": "A telescope to see the stars",
+  "imagePrompt": "a small blue telescope on a wooden tripod in bright colours"
+ },
+ {
+  "giftTitle": "A football like the real ones",
+  "imagePrompt": "a classic black and white leather football in bright colours"
+ },
+ {
+  "giftTitle": "A unicorn plush",
+  "imagePrompt": "a white plush unicorn with a golden horn and a rainbow mane in bright colours"
+ },
+ {
+  "giftTitle": "A remote control car",
+  "imagePrompt": "a red remote control racing car with big black tyres and a silver remote in bright colours"
+ },
+ {
+  "giftTitle": "A science kit with crystals",
+  "imagePrompt": "a box science kit with test tubes and purple crystals in bright colours"
+ },
+ {
+  "giftTitle": "A warm hat with a pompom",
+  "imagePrompt": "a knitted red and white winter hat with a big pompom in bright colours"
+ },
+ {
+  "giftTitle": "A kite shaped like a dragon",
+  "imagePrompt": "a red and gold kite shaped like a dragon with a long tail in bright colours"
+ },
+ {
+  "giftTitle": "A tablet for drawing",
+  "imagePrompt": "a white drawing tablet with a stylus pen in bright colours"
+ },
+ {
+  "giftTitle": "A teddy bear",
+  "imagePrompt": "a soft honey-brown teddy bear with a red ribbon in bright colours"
+ },
+ {
+  "giftTitle": "Roller skates with lights",
+  "imagePrompt": "a pair of pink roller skates with light-up wheels in bright colours"
+ },
+ {
+  "giftTitle": "A puzzle with 1000 pieces",
+  "imagePrompt": "a box of a 1000-piece jigsaw puzzle with a mountain picture on the lid in bright colours"
+ },
+ {
+  "giftTitle": "A pirate ship",
+  "imagePrompt": "a wooden toy pirate ship with black sails and a small cannon in bright colours"
+ },
+ {
+  "giftTitle": "A game console",
+  "imagePrompt": "a sleek white game console with a matching controller in bright colours"
+ },
+ {
+  "giftTitle": "A microscope",
+  "imagePrompt": "a small white and blue children's microscope with glass slides in bright colours"
+ },
+ {
+  "giftTitle": "A dollhouse",
+  "imagePrompt": "a three-storey wooden dollhouse with a red roof and tiny furniture in bright colours"
+ },
+ {
+  "giftTitle": "A plush kitten",
+  "imagePrompt": "a soft grey plush kitten with green eyes in bright colours"
+ },
+ {
+  "giftTitle": "A snowboard",
+  "imagePrompt": "a small blue snowboard with white snowflake graphics in bright colours"
+ },
+ {
+  "giftTitle": "A magic set",
+  "imagePrompt": "a black magic set box with a top hat, wand and cards in bright colours"
+ },
+ {
+  "giftTitle": "A scooter",
+  "imagePrompt": "a silver kick scooter with green wheels in bright colours"
+ },
+ {
+  "giftTitle": "A tent for the garden",
+  "imagePrompt": "a small orange camping tent for children in bright colours"
+ },
+ {
+  "giftTitle": "Binoculars for birds",
+  "imagePrompt": "a pair of green binoculars with a neck strap in bright colours"
+ },
+ {
+  "giftTitle": "A piano keyboard",
+  "imagePrompt": "a small electronic piano keyboard with 37 keys in bright colours"
+ },
+ {
+  "giftTitle": "Red bicycle with a bell",
+  "imagePrompt": "a small red children's bicycle with a silver bell, black tyres and a front basket with a gift tag"
+ },
+ {
+  "giftTitle": "Robot dinosaur that roars",
+  "imagePrompt": "a green robot dinosaur toy with glowing orange eyes and silver joints with a gift tag"
+ },
+ {
+  "giftTitle": "Every book about dragons",
+  "imagePrompt": "a stack of five illustrated hardcover books with dragons on the spines with a gift tag"
+ },
+ {
+  "giftTitle": "Ice skates, white with laces",
+  "imagePrompt": "a pair of white figure ice skates with long laces and shiny steel blades with a gift tag"
+ },
+ {
+  "giftTitle": "Headphones with little anchors",
+  "imagePrompt": "navy blue over-ear headphones decorated with small white anchors with a gift tag"
+ },
+ {
+  "giftTitle": "An Azure ninja raccoon plush",
+  "imagePrompt": "a plush raccoon toy wearing a blue ninja mask and a tiny blue belt with a gift tag"
+ },
+ {
+  "giftTitle": "A wooden chess set",
+  "imagePrompt": "a wooden chess board with carved light and dark wooden pieces set up with a gift tag"
+ },
+ {
+  "giftTitle": "Drums, loud ones",
+  "imagePrompt": "a small red drum kit with two drums, a brass cymbal and wooden sticks with a gift tag"
+ },
+ {
+  "giftTitle": "A rocket to visit the Moon",
+  "imagePrompt": "a white and red toy rocket with three fins and round porthole windows with a gift tag"
+ },
+ {
+  "giftTitle": "Skateboard with flames",
+  "imagePrompt": "a wooden skateboard with orange flame graphics and green wheels with a gift tag"
+ },
+ {
+  "giftTitle": "A small guitar",
+  "imagePrompt": "a small acoustic children's guitar in natural wood with six strings with a gift tag"
+ },
+ {
+  "giftTitle": "A castle with a drawbridge",
+  "imagePrompt": "a grey toy castle with four towers, red flags and a wooden drawbridge with a gift tag"
+ },
+ {
+  "giftTitle": "Paints, all the colours",
+  "imagePrompt": "an open wooden box of watercolour paints in every colour with three brushes with a gift tag"
+ },
+ {
+  "giftTitle": "A sled faster than my brother's",
+  "imagePrompt": "a varnished wooden sled with red metal runners and a rope with a gift tag"
+ },
+ {
+  "giftTitle": "A plush puppy",
+  "imagePrompt": "a soft brown plush puppy with floppy ears and a red collar with a gift tag"
+ },
+ {
+  "giftTitle": "A wooden toy train",
+  "imagePrompt": "a wooden toy train with a red engine and three colourful wagons with a gift tag"
+ },
+ {
+  "giftTitle": "A big box of building bricks",
+  "imagePrompt": "a large box of colourful plastic building bricks with a small house on top with a gift tag"
+ },
+ {
+  "giftTitle": "A doll with a yellow dress",
+  "imagePrompt": "a soft fabric doll with braided hair and a yellow dress with a gift tag"
+ },
+ {
+  "giftTitle": "A telescope to see the stars",
+  "imagePrompt": "a small blue telescope on a wooden tripod with a gift tag"
+ },
+ {
+  "giftTitle": "A football like the real ones",
+  "imagePrompt": "a classic black and white leather football with a gift tag"
+ },
+ {
+  "giftTitle": "A unicorn plush",
+  "imagePrompt": "a white plush unicorn with a golden horn and a rainbow mane with a gift tag"
+ },
+ {
+  "giftTitle": "A remote control car",
+  "imagePrompt": "a red remote control racing car with big black tyres and a silver remote with a gift tag"
+ },
+ {
+  "giftTitle": "A science kit with crystals",
+  "imagePrompt": "a box science kit with test tubes and purple crystals with a gift tag"
+ },
+ {
+  "giftTitle": "A warm hat with a pompom",
+  "imagePrompt": "a knitted red and white winter hat with a big pompom with a gift tag"
+ },
+ {
+  "giftTitle": "A kite shaped like a dragon",
+  "imagePrompt": "a red and gold kite shaped like a dragon with a long tail with a gift tag"
+ },
+ {
+  "giftTitle": "A tablet for drawing",
+  "imagePrompt": "a white drawing tablet with a stylus pen with a gift tag"
+ },
+ {
+  "giftTitle": "A teddy bear",
+  "imagePrompt": "a soft honey-brown teddy bear with a red ribbon with a gift tag"
+ },
+ {
+  "giftTitle": "Roller skates with lights",
+  "imagePrompt": "a pair of pink roller skates with light-up wheels with a gift tag"
+ },
+ {
+  "giftTitle": "A puzzle with 1000 pieces",
+  "imagePrompt": "a box of a 1000-piece jigsaw puzzle with a mountain picture on the lid with a gift tag"
+ },
+ {
+  "giftTitle": "A pirate ship",
+  "imagePrompt": "a wooden toy pirate ship with black sails and a small cannon with a gift tag"
+ },
+ {
+  "giftTitle": "A game console",
+  "imagePrompt": "a sleek white game console with a matching controller with a gift tag"
+ },
+ {
+  "giftTitle": "A microscope",
+  "imagePrompt": "a small white and blue children's microscope with glass slides with a gift tag"
+ },
+ {
+  "giftTitle": "A dollhouse",
+  "imagePrompt": "a three-storey wooden dollhouse with a red roof and tiny furniture with a gift tag"
+ },
+ {
+  "giftTitle": "A plush kitten",
+  "imagePrompt": "a soft grey plush kitten with green eyes with a gift tag"
+ },
+ {
+  "giftTitle": "A snowboard",
+  "imagePrompt": "a small blue snowboard with white snowflake graphics with a gift tag"
+ },
+ {
+  "giftTitle": "A magic set",
+  "imagePrompt": "a black magic set box with a top hat, wand and cards with a gift tag"
+ },
+ {
+  "giftTitle": "A scooter",
+  "imagePrompt": "a silver kick scooter with green wheels with a gift tag"
+ },
+ {
+  "giftTitle": "A tent for the garden",
+  "imagePrompt": "a small orange camping tent for children with a gift tag"
+ },
+ {
+  "giftTitle": "Binoculars for birds",
+  "imagePrompt": "a pair of green binoculars with a neck strap with a gift tag"
+ },
+ {
+  "giftTitle": "A piano keyboard",
+  "imagePrompt": "a small electronic piano keyboard with 37 keys with a gift tag"
+ },
+ {
+  "giftTitle": "Red bicycle with a bell",
+  "imagePrompt": "a small red children's bicycle with a silver bell, black tyres and a front basket slightly worn and loved"
+ },
+ {
+  "giftTitle": "Robot dinosaur that roars",
+  "imagePrompt": "a green robot dinosaur toy with glowing orange eyes and silver joints slightly worn and loved"
+ },
+ {
+  "giftTitle": "Every book about dragons",
+  "imagePrompt": "a stack of five illustrated hardcover books with dragons on the spines slightly worn and loved"
+ },
+ {
+  "giftTitle": "Ice skates, white with laces",
+  "imagePrompt": "a pair of white figure ice skates with long laces and shiny steel blades slightly worn and loved"
+ },
+ {
+  "giftTitle": "Headphones with little anchors",
+  "imagePrompt": "navy blue over-ear headphones decorated with small white anchors slightly worn and loved"
+ },
+ {
+  "giftTitle": "An Azure ninja raccoon plush",
+  "imagePrompt": "a plush raccoon toy wearing a blue ninja mask and a tiny blue belt slightly worn and loved"
+ },
+ {
+  "giftTitle": "A wooden chess set",
+  "imagePrompt": "a wooden chess board with carved light and dark wooden pieces set up slightly worn and loved"
+ },
+ {
+  "giftTitle": "Drums, loud ones",
+  "imagePrompt": "a small red drum kit with two drums, a brass cymbal and wooden sticks slightly worn and loved"
+ },
+ {
+  "giftTitle": "A rocket to visit the Moon",
+  "imagePrompt": "a white and red toy rocket with three fins and round porthole windows slightly worn and loved"
+ },
+ {
+  "giftTitle": "Skateboard with flames",
+  "imagePrompt": "a wooden skateboard with orange flame graphics and green wheels slightly worn and loved"
+ },
+ {
+  "giftTitle": "A small guitar",
+  "imagePrompt": "a small acoustic children's guitar in natural wood with six strings slightly worn and loved"
+ },
+ {
+  "giftTitle": "A castle with a drawbridge",
+  "imagePrompt": "a grey toy castle with four towers, red flags and a wooden drawbridge slightly worn and loved"
+ },
+ {
+  "giftTitle": "Paints, all the colours",
+  "imagePrompt": "an open wooden box of watercolour paints in every colour with three brushes slightly worn and loved"
+ },
+ {
+  "giftTitle": "A sled faster than my brother's",
+  "imagePrompt": "a varnished wooden sled with red metal runners and a rope slightly worn and loved"
+ },
+ {
+  "giftTitle": "A plush puppy",
+  "imagePrompt": "a soft brown plush puppy with floppy ears and a red collar slightly worn and loved"
+ },
+ {
+  "giftTitle": "A wooden toy train",
+  "imagePrompt": "a wooden toy train with a red engine and three colourful wagons slightly worn and loved"
+ },
+ {
+  "giftTitle": "A big box of building bricks",
+  "imagePrompt": "a large box of colourful plastic building bricks with a small house on top slightly worn and loved"
+ },
+ {
+  "giftTitle": "A doll with a yellow dress",
+  "imagePrompt": "a soft fabric doll with braided hair and a yellow dress slightly worn and loved"
+ },
+ {
+  "giftTitle": "A telescope to see the stars",
+  "imagePrompt": "a small blue telescope on a wooden tripod slightly worn and loved"
+ },
+ {
+  "giftTitle": "A football like the real ones",
+  "imagePrompt": "a classic black and white leather football slightly worn and loved"
+ },
+ {
+  "giftTitle": "A unicorn plush",
+  "imagePrompt": "a white plush unicorn with a golden horn and a rainbow mane slightly worn and loved"
+ },
+ {
+  "giftTitle": "A remote control car",
+  "imagePrompt": "a red remote control racing car with big black tyres and a silver remote slightly worn and loved"
+ },
+ {
+  "giftTitle": "A science kit with crystals",
+  "imagePrompt": "a box science kit with test tubes and purple crystals slightly worn and loved"
+ },
+ {
+  "giftTitle": "A warm hat with a pompom",
+  "imagePrompt": "a knitted red and white winter hat with a big pompom slightly worn and loved"
+ },
+ {
+  "giftTitle": "A kite shaped like a dragon",
+  "imagePrompt": "a red and gold kite shaped like a dragon with a long tail slightly worn and loved"
+ },
+ {
+  "giftTitle": "A tablet for drawing",
+  "imagePrompt": "a white drawing tablet with a stylus pen slightly worn and loved"
+ },
+ {
+  "giftTitle": "A teddy bear",
+  "imagePrompt": "a soft honey-brown teddy bear with a red ribbon slightly worn and loved"
+ },
+ {
+  "giftTitle": "Roller skates with lights",
+  "imagePrompt": "a pair of pink roller skates with light-up wheels slightly worn and loved"
+ },
+ {
+  "giftTitle": "A puzzle with 1000 pieces",
+  "imagePrompt": "a box of a 1000-piece jigsaw puzzle with a mountain picture on the lid slightly worn and loved"
+ },
+ {
+  "giftTitle": "A pirate ship",
+  "imagePrompt": "a wooden toy pirate ship with black sails and a small cannon slightly worn and loved"
+ },
+ {
+  "giftTitle": "A game console",
+  "imagePrompt": "a sleek white game console with a matching controller slightly worn and loved"
+ },
+ {
+  "giftTitle": "A microscope",
+  "imagePrompt": "a small white and blue children's microscope with glass slides slightly worn and loved"
+ },
+ {
+  "giftTitle": "A dollhouse",
+  "imagePrompt": "a three-storey wooden dollhouse with a red roof and tiny furniture slightly worn and loved"
+ },
+ {
+  "giftTitle": "A plush kitten",
+  "imagePrompt": "a soft grey plush kitten with green eyes slightly worn and loved"
+ },
+ {
+  "giftTitle": "A snowboard",
+  "imagePrompt": "a small blue snowboard with white snowflake graphics slightly worn and loved"
+ },
+ {
+  "giftTitle": "A magic set",
+  "imagePrompt": "a black magic set box with a top hat, wand and cards slightly worn and loved"
+ },
+ {
+  "giftTitle": "A scooter",
+  "imagePrompt": "a silver kick scooter with green wheels slightly worn and loved"
+ },
+ {
+  "giftTitle": "A tent for the garden",
+  "imagePrompt": "a small orange camping tent for children slightly worn and loved"
+ },
+ {
+  "giftTitle": "Binoculars for birds",
+  "imagePrompt": "a pair of green binoculars with a neck strap slightly worn and loved"
+ },
+ {
+  "giftTitle": "A piano keyboard",
+  "imagePrompt": "a small electronic piano keyboard with 37 keys slightly worn and loved"
+ },
+ {
+  "giftTitle": "Red bicycle with a bell",
+  "imagePrompt": "a small red children's bicycle with a silver bell, black tyres and a front basket brand new and shiny"
+ },
+ {
+  "giftTitle": "Robot dinosaur that roars",
+  "imagePrompt": "a green robot dinosaur toy with glowing orange eyes and silver joints brand new and shiny"
+ },
+ {
+  "giftTitle": "Every book about dragons",
+  "imagePrompt": "a stack of five illustrated hardcover books with dragons on the spines brand new and shiny"
+ },
+ {
+  "giftTitle": "Ice skates, white with laces",
+  "imagePrompt": "a pair of white figure ice skates with long laces and shiny steel blades brand new and shiny"
+ },
+ {
+  "giftTitle": "Headphones with little anchors",
+  "imagePrompt": "navy blue over-ear headphones decorated with small white anchors brand new and shiny"
+ },
+ {
+  "giftTitle": "An Azure ninja raccoon plush",
+  "imagePrompt": "a plush raccoon toy wearing a blue ninja mask and a tiny blue belt brand new and shiny"
+ },
+ {
+  "giftTitle": "A wooden chess set",
+  "imagePrompt": "a wooden chess board with carved light and dark wooden pieces set up brand new and shiny"
+ },
+ {
+  "giftTitle": "Drums, loud ones",
+  "imagePrompt": "a small red drum kit with two drums, a brass cymbal and wooden sticks brand new and shiny"
+ },
+ {
+  "giftTitle": "A rocket to visit the Moon",
+  "imagePrompt": "a white and red toy rocket with three fins and round porthole windows brand new and shiny"
+ },
+ {
+  "giftTitle": "Skateboard with flames",
+  "imagePrompt": "a wooden skateboard with orange flame graphics and green wheels brand new and shiny"
+ },
+ {
+  "giftTitle": "A small guitar",
+  "imagePrompt": "a small acoustic children's guitar in natural wood with six strings brand new and shiny"
+ },
+ {
+  "giftTitle": "A castle with a drawbridge",
+  "imagePrompt": "a grey toy castle with four towers, red flags and a wooden drawbridge brand new and shiny"
+ },
+ {
+  "giftTitle": "Paints, all the colours",
+  "imagePrompt": "an open wooden box of watercolour paints in every colour with three brushes brand new and shiny"
+ },
+ {
+  "giftTitle": "A sled faster than my brother's",
+  "imagePrompt": "a varnished wooden sled with red metal runners and a rope brand new and shiny"
+ },
+ {
+  "giftTitle": "A plush puppy",
+  "imagePrompt": "a soft brown plush puppy with floppy ears and a red collar brand new and shiny"
+ },
+ {
+  "giftTitle": "A wooden toy train",
+  "imagePrompt": "a wooden toy train with a red engine and three colourful wagons brand new and shiny"
+ },
+ {
+  "giftTitle": "A big box of building bricks",
+  "imagePrompt": "a large box of colourful plastic building bricks with a small house on top brand new and shiny"
+ },
+ {
+  "giftTitle": "A doll with a yellow dress",
+  "imagePrompt": "a soft fabric doll with braided hair and a yellow dress brand new and shiny"
+ },
+ {
+  "giftTitle": "A telescope to see the stars",
+  "imagePrompt": "a small blue telescope on a wooden tripod brand new and shiny"
+ },
+ {
+  "giftTitle": "A football like the real ones",
+  "imagePrompt": "a classic black and white leather football brand new and shiny"
+ },
+ {
+  "giftTitle": "A unicorn plush",
+  "imagePrompt": "a white plush unicorn with a golden horn and a rainbow mane brand new and shiny"
+ },
+ {
+  "giftTitle": "A remote control car",
+  "imagePrompt": "a red remote control racing car with big black tyres and a silver remote brand new and shiny"
+ },
+ {
+  "giftTitle": "A science kit with crystals",
+  "imagePrompt": "a box science kit with test tubes and purple crystals brand new and shiny"
+ },
+ {
+  "giftTitle": "A warm hat with a pompom",
+  "imagePrompt": "a knitted red and white winter hat with a big pompom brand new and shiny"
+ },
+ {
+  "giftTitle": "A kite shaped like a dragon",
+  "imagePrompt": "a red and gold kite shaped like a dragon with a long tail brand new and shiny"
+ },
+ {
+  "giftTitle": "A tablet for drawing",
+  "imagePrompt": "a white drawing tablet with a stylus pen brand new and shiny"
+ },
+ {
+  "giftTitle": "A teddy bear",
+  "imagePrompt": "a soft honey-brown teddy bear with a red ribbon brand new and shiny"
+ },
+ {
+  "giftTitle": "Roller skates with lights",
+  "imagePrompt": "a pair of pink roller skates with light-up wheels brand new and shiny"
+ },
+ {
+  "giftTitle": "A puzzle with 1000 pieces",
+  "imagePrompt": "a box of a 1000-piece jigsaw puzzle with a mountain picture on the lid brand new and shiny"
+ },
+ {
+  "giftTitle": "A pirate ship",
+  "imagePrompt": "a wooden toy pirate ship with black sails and a small cannon brand new and shiny"
+ },
+ {
+  "giftTitle": "A game console",
+  "imagePrompt": "a sleek white game console with a matching controller brand new and shiny"
+ },
+ {
+  "giftTitle": "A microscope",
+  "imagePrompt": "a small white and blue children's microscope with glass slides brand new and shiny"
+ },
+ {
+  "giftTitle": "A dollhouse",
+  "imagePrompt": "a three-storey wooden dollhouse with a red roof and tiny furniture brand new and shiny"
+ },
+ {
+  "giftTitle": "A plush kitten",
+  "imagePrompt": "a soft grey plush kitten with green eyes brand new and shiny"
+ },
+ {
+  "giftTitle": "A snowboard",
+  "imagePrompt": "a small blue snowboard with white snowflake graphics brand new and shiny"
+ },
+ {
+  "giftTitle": "A magic set",
+  "imagePrompt": "a black magic set box with a top hat, wand and cards brand new and shiny"
+ },
+ {
+  "giftTitle": "A scooter",
+  "imagePrompt": "a silver kick scooter with green wheels brand new and shiny"
+ },
+ {
+  "giftTitle": "A tent for the garden",
+  "imagePrompt": "a small orange camping tent for children brand new and shiny"
+ },
+ {
+  "giftTitle": "Binoculars for birds",
+  "imagePrompt": "a pair of green binoculars with a neck strap brand new and shiny"
+ },
+ {
+  "giftTitle": "A piano keyboard",
+  "imagePrompt": "a small electronic piano keyboard with 37 keys brand new and shiny"
+ }
+]
