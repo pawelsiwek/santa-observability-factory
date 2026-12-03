@@ -22,7 +22,7 @@ public static class HistoryBuilder
     {
         var tz = TrafficProfile.Zone(o.TimeZone);
         var start = endUtc.AddHours(-o.SeedHours);
-        var lastLetter = endUtc.AddMinutes(-30);
+        var lastLetter = endUtc.AddMinutes(-20);
         var timetable = new Timetable(TimeSpan.FromMinutes(o.SleighIntervalMinutes), o.SleighCapacity);
 
         // 1. Letters through the mailroom and the workshop.
@@ -60,11 +60,16 @@ public static class HistoryBuilder
                 var departed = slot + delay;
                 var landed = departed + flight;
                 if (landed > endUtc) break;
-                var id = nextRunId();
+                var id = $"tmp-{runs.Count}";
                 runs.Add(new SeedRun(id, region, slot, departed, landed, timetable.Capacity, boarding.Count));
                 letters.AddRange(boarding.Select(l => l with { ShippedAt = departed, DeliveredAt = landed, SleighRunId = id, OnTime = landed <= l.DeadlineAt }));
             }
         }
+
+        // Run numbers follow departure order across regions, like the live dispatcher's.
+        var rename = runs.OrderBy(r => r.ScheduledAt).ThenBy(r => r.Region, StringComparer.Ordinal).ToDictionary(r => r.Id, _ => nextRunId());
+        runs = runs.Select(r => r with { Id = rename[r.Id] }).OrderBy(r => r.ScheduledAt).ToList();
+        letters = letters.Select(l => l with { SleighRunId = rename[l.SleighRunId] }).ToList();
 
         // 3. The timeline the tracking page shows.
         var events = new List<SeedEvent>(letters.Count * 6);

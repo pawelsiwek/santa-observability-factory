@@ -24,6 +24,7 @@ public static class FactoryDb
             var csb = new NpgsqlConnectionStringBuilder(conn);
             if (!conn.Contains("Maximum Pool Size", StringComparison.OrdinalIgnoreCase)) csb.MaxPoolSize = maxPool;
             csb.SearchPath = "factory,public";
+            csb.GssEncryptionMode = GssEncryptionMode.Disable;
             builder = new NpgsqlDataSourceBuilder(csb.ConnectionString);
         }
         else
@@ -38,6 +39,7 @@ public static class FactoryDb
                 SslMode = SslMode.Require,
                 MaxPoolSize = maxPool,
                 SearchPath = "factory,public",
+                GssEncryptionMode = GssEncryptionMode.Disable,
             };
             builder = new NpgsqlDataSourceBuilder(csb.ConnectionString);
             var cred = credential ?? FactoryCredential.Create();

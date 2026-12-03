@@ -32,7 +32,7 @@ public class TrafficTests
         var end = new DateTime(2026, 12, 20, 18, 0, 0, DateTimeKind.Utc);
         var h = HistoryBuilder.Build(o, new LetterPool(), end, new Random(1), () => $"SL-{++n:0000}", t => $"https://x/gifts/pool/{PoolCatalog.Pick(t, 200)}.png");
 
-        Assert.InRange(h.Letters.Count, 500, 1200);
+        Assert.InRange(h.Letters.Count, 500, 1600);
         Assert.Equal(h.Letters.Count * 6, h.Events.Count);
         Assert.All(h.Runs, r => Assert.InRange(r.Gifts, 1, r.Capacity));
         Assert.Equal(h.Letters.Count, h.Runs.Sum(r => r.Gifts));

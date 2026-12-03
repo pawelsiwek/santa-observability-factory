@@ -62,7 +62,7 @@ public sealed class HistorySeeder(NpgsqlDataSource db, LetterPool pool, WriterOp
         }
 
         var baseUrl = options.GiftsPublicBaseUrl ?? Env.Str(FactoryEnv.StorageBlobEndpoint)?.TrimEnd('/') ?? "";
-        var end = DateTime.UtcNow.AddMinutes(-10);
+        var end = DateTime.UtcNow.AddMinutes(-2);
         var ids = new Queue<long>(await conn.QueryAsync<long>(new CommandDefinition(
             "select nextval('factory.sleigh_run_seq') from generate_series(1, @n)",
             new { n = (int)(options.SeedHours * 60 / Math.Max(options.SleighIntervalMinutes, 1) * 3 + 10) }, tx, cancellationToken: ct)));

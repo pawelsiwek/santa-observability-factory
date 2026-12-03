@@ -1,0 +1,124 @@
+# Santa Observable Factory
+
+A demo factory for the Festive Tech Calendar 2026 session
+**"Observability on Azure alone. In 2027, is that finally a statement rather than a question?"**
+
+Children write a letter to Santa in their own words. An elf (GPT-4o-mini) reads it and works out the
+gift, the workshop (gpt-image-1) paints it, and sleighs leave on a timetable to deliver it. Every stage is
+its own container with a queue in front of it, so the whole thing can be observed end to end with
+OpenTelemetry, modelled as an Azure Monitor health model, broken on purpose and repaired by Azure SRE Agent.
+
+```
+child / elf-writer ──HTTP──▶ letters-web ──HTTP──▶ letters-api ──▶ [topic: letters]
+                                                                         │ sub: elf-reader
+                                                                         ▼
+                                                                    elf-reader ──(gpt-4o-mini)──▶ [queue: gift-specs]
+                                                                                                        │
+                                                                                                        ▼
+                                                                                                    workshop ──(gpt-image-1)──▶ Blob Storage
+                                                                                                        │
+                                                                                                        ▼
+                                                                                              [queue: finished-goods]
+                                                                                                        │
+                                                                                                        ▼
+                                                                                                    logistics ──(timetable)──▶ sleighs, delivered
+PostgreSQL "factory" ◀── letters-api, elf-reader, workshop, logistics
+OpenTelemetry ──▶ Application Insights ◀── all services
+```
+
+| Service | What it does |
+| --- | --- |
+| `letters-web` | The kid-facing site (Razor Pages, "ugly Christmas sweater" look): write a letter, track it, the gallery, North Pole Ops |
+| `letters-api` | Validates letters (Turnstile, Content Safety, per-IP rate limits), stores them, publishes `LetterReceived`; read APIs for the site |
+| `elf-reader` | Reads the letter with GPT-4o-mini (strict JSON schema) → gift title, image prompt, nice/naughty |
+| `workshop` | Paints the gift with gpt-image-1 under a hard daily cap, or draws from a cached pool for synthetic letters |
+| `logistics` | Puts gifts on regional shelves, runs the sleigh timetable, lands sleighs and marks gifts delivered |
+| `elf-writer` | Synthetic traffic: Poisson arrivals with a daily rhythm and bursts; seeds 24 h of history on first start |
+
+The spec is [`HANDOFF.md`](HANDOFF.md); conventions are in [`CLAUDE.md`](CLAUDE.md).
+
+## Run it locally
+
+Requirements: Docker, .NET 10 SDK (for build/test only).
+
+```bash
+docker compose up --build
+```
+
+- Site: http://localhost:8080 — write a letter and follow it on `/track/{id}`.
+- API: http://localhost:5080/api/stats
+- Telemetry: http://localhost:18888 (Aspire dashboard — traces, metrics, structured logs over OTLP).
+
+Locally everything runs on emulators (Postgres, Azurite, Service Bus emulator). Timings are compressed
+(sleighs every 2 minutes, short flights, 20 s painting) so a letter is delivered in a few minutes. Without
+`AZURE_OPENAI_ENDPOINT`, an offline elf and the bundled sample pictures stand in for the models.
+
+```bash
+dotnet build && dotnet test      # unit tests + one pipeline integration test (needs Docker)
+```
+
+Set `FACTORY_SKIP_INTEGRATION=1` to skip the integration test.
+
+## Deploy to Azure
+
+Bicep only (`infra/`), driven by PowerShell:
+
+```bash
+pwsh tools/deploy.ps1 -Stage all          # core | messaging | data | ai | apps | observability | agent | all
+pwsh tools/destroy.ps1
+```
+
+Deploy `observability` only after about 24 h of traffic: dynamic thresholds need history.
+
+## Break it on purpose
+
+```bash
+pwsh tools/chaos.ps1 -Scenario F1 -Action inject
+pwsh tools/chaos.ps1 -Scenario F1 -Action revert
+```
+
+| # | Scenario | What you should see |
+| --- | --- | --- |
+| F1 | Image model quota too small for the peak | 429s, `gift-specs` grows, Workshop Degraded → Unhealthy |
+| F2 | Bad workshop revision → OOM kills | Restarts climbing, OOMKilled, throughput → 0 |
+| F3 | Storage firewall drift | 403 on blob upload, backlog grows, Activity Log shows who changed it |
+| F4 | Flaky elf-reader model | dependency failures, tracking shows "waiting for an elf" |
+| F5 | Daily image budget exhausted | everything green, but `waiting_budget` events and on-time burning |
+| F6 | The fix that breaks | too many Postgres connections after scaling out |
+
+Every inject/revert is appended to `chaos.log` with a UTC timestamp.
+
+## Configuration
+
+All services read environment variables; names live in [`src/Factory.Shared/FactoryEnv.cs`](src/Factory.Shared/FactoryEnv.cs)
+and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healthy default and changes nothing unless set.
+
+| Service | Knobs (default) |
+| --- | --- |
+| letters-api | `CHAOS_LATENCY_MS` (0), `CHAOS_ERROR_RATE` (0) |
+| elf-reader | `ER_LATENCY_MS` (0), `ER_FAIL_RATE` (0) |
+| workshop | `ELF_COUNT` (4), `PRODUCTION_SECONDS` (90), `DEFECT_RATE` (0.03), `IMAGE_DAILY_CAP` (150), `WS_IMAGE_BUFFER_MB` (0), `POOL_SIZE` (200) |
+| logistics | `SLEIGH_GROUNDED` (false), `SLEIGH_INTERVAL_MIN` (10), `SLEIGH_CAPACITY` (40), `FLIGHT_MINUTES` (5/8/15) |
+| elf-writer | `RATE_PER_MIN` (20), `DAILY_PROFILE` (on), `BURST` (off \| school-is-out \| christmas-eve), `NAUGHTY_RATIO` (0.05), `CLIENT_ERRORS` (0.02), `REAL_IMAGE_RATIO` (0.01) |
+| all | `POSTGRES_MAX_POOL_SIZE` (10), `DEADLINE_MIN` (45) |
+
+## Telemetry
+
+- One OpenTelemetry setup for every service (`AddFactoryTelemetry`): Azure Monitor distro when
+  `APPLICATIONINSIGHTS_CONNECTION_STRING` is set, OTLP when `OTEL_EXPORTER_OTLP_ENDPOINT` is set.
+- Resource: `service.name` (= Container App name = health model entity), `service.namespace=santa-factory`,
+  `service.version` = Container Apps revision, `deployment.environment=demo`.
+- Queue consumers link to the producer span, so queue wait shows as a gap.
+- Business metrics on meter `Factory`: letters received / naughty, gifts painted by source, image budget used / cap,
+  elves busy, throughput, defect rate, sleigh dispatches / load factor / departure delay, gifts delivered (on time),
+  time to delivery, OpenAI requests by status code.
+- Privacy: only `letter.id`, `letter.region`, `letter.synthetic` go into telemetry. Letter text and names are never logged.
+
+## Data and privacy
+
+Only an optional first name and the country are stored with a letter; letters older than 30 days are purged.
+The gallery shows the gift, the first name (or "someone") and the country. Synthetic letters written by
+`elf-writer` carry a small "elf-written" badge.
+
+`data/letters-pool.json` and `data/pool-gifts.json` are a templated bootstrap (`tools/gen-pools-offline.py`);
+`tools/gen-letter-pool.ps1` and `tools/gen-image-pool.ps1` regenerate them with the models.
