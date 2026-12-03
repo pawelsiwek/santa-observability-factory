@@ -1,0 +1,184 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Write a letter";
+    ViewData["Nav"] = "home";
+    ViewData["MainClass"] = "main--home";
+    ViewData["BannerFooter"] = true;
+    var s = Model.Stats;
+    string Err(string key) => ModelState.TryGetValue(key, out var e) && e.Errors.Count > 0 ? e.Errors[0].ErrorMessage : "";
+    string? Invalid(string key) => Err(key).Length > 0 ? "true" : null;
+}
+@section Head {
+    @if (Model.TurnstileSiteKey is not null)
+    {
+        <link rel="preconnect" href="https://challenges.cloudflare.com" />
+    }
+}
+
+<section class="hero">
+    <svg class="sleigh" width="300" height="90" viewBox="0 0 60 18" shape-rendering="crispEdges" aria-hidden="true">
+        <g fill="#5A3A1E"><rect x="2" y="7" width="2" height="2"/><rect x="4" y="6" width="5" height="3"/><rect x="5" y="9" width="1" height="3"/><rect x="8" y="9" width="1" height="3"/><rect x="4" y="3" width="1" height="3"/><rect x="2" y="3" width="2" height="1"/><rect x="12" y="7" width="2" height="2"/><rect x="14" y="6" width="5" height="3"/><rect x="15" y="9" width="1" height="3"/><rect x="18" y="9" width="1" height="3"/><rect x="14" y="3" width="1" height="3"/><rect x="12" y="3" width="2" height="1"/><rect x="22" y="7" width="2" height="2"/><rect x="24" y="6" width="5" height="3"/><rect x="25" y="9" width="1" height="3"/><rect x="28" y="9" width="1" height="3"/><rect x="24" y="3" width="1" height="3"/><rect x="22" y="3" width="2" height="1"/></g>
+        <rect x="1" y="7" width="1" height="1" fill="#E4553B"/>
+        <rect x="9" y="8" width="25" height="1" fill="#14213D"/>
+        <g><rect x="34" y="6" width="16" height="6" fill="#B3261E"/><rect x="33" y="8" width="1" height="4" fill="#B3261E"/><rect x="50" y="4" width="2" height="8" fill="#B3261E"/><rect x="36" y="12" width="16" height="1" fill="#F5C043"/><rect x="34" y="13" width="2" height="1" fill="#F5C043"/><rect x="37" y="2" width="4" height="4" fill="#1F5B3A"/><rect x="42" y="3" width="3" height="3" fill="#F5C043"/><rect x="46" y="2" width="4" height="4" fill="#7FB2FF"/></g>
+        <g><rect x="39" y="0" width="3" height="3" fill="#F6D3B5"/><rect x="39" y="-1" width="3" height="1" fill="#B3261E"/><rect x="39" y="3" width="3" height="3" fill="#B3261E"/><rect x="40" y="3" width="2" height="2" fill="#FFF6E5"/></g>
+    </svg>
+
+    <div class="hero-copy">
+        <p class="eyebrow">★ NORTH POLE · DECEMBER 2026 ★</p>
+        <h1>Dear Santa, this year I wish for…</h1>
+        <p class="intro">Write it in your own words. An elf reads your letter, the workshop paints your gift, and a sleigh takes it out — and you can watch every single step.</p>
+        <div class="stats" id="home-stats">
+            <div class="patch green stat"><span class="stat-n" data-stat="lettersToday">@(s is null ? "—" : Format.Count(s.LettersToday))</span><span class="stat-l">letters today</span></div>
+            <div class="patch green stat"><span class="stat-n" data-stat="inWorkshop">@(s is null ? "—" : Format.Count(s.InWorkshop))</span><span class="stat-l">in the workshop</span></div>
+            <div class="patch green stat"><span class="stat-n" data-stat="sleighsDepartedToday">@(s is null ? "—" : Format.Count(s.SleighsDepartedToday))</span><span class="stat-l">sleighs departed</span></div>
+        </div>
+    </div>
+
+    <form class="letter" method="post" id="letter-form" novalidate>
+        <svg class="candy" width="120" height="28" viewBox="0 0 30 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="30" height="7" fill="#B3261E"/><g fill="#FFF6E5"><rect x="2" y="0" width="2" height="7"/><rect x="8" y="0" width="2" height="7"/><rect x="14" y="0" width="2" height="7"/><rect x="20" y="0" width="2" height="7"/><rect x="26" y="0" width="2" height="7"/></g></svg>
+        <div class="letter-head">
+            <h2>Your letter</h2>
+            @if (s is not null)
+            {
+                <span>No. @Format.Count(s.LettersToday + 1)</span>
+            }
+        </div>
+        @if (Model.FormError is not null)
+        {
+            <p class="form-alert" role="alert">@Model.FormError</p>
+        }
+        <div class="field">
+            <label for="letter">Dear Santa…</label>
+            <textarea id="letter" name="Input.LetterText" rows="7" maxlength="@LetterValidation.MaxLetterLength" required aria-describedby="letter-count letter-err" aria-invalid="@Invalid("Input.LetterText")" placeholder="This year I would really love a red bicycle with a bell, because my old one is too small. I promise to ride it to school.">@Model.Input.LetterText</textarea>
+            <div class="field-foot">
+                <span class="field-error" id="letter-err">@Err("Input.LetterText")</span>
+                <span class="counter" id="letter-count" aria-live="polite"><span data-count>@(Model.Input.LetterText?.Length ?? 0)</span> / @LetterValidation.MaxLetterLength</span>
+            </div>
+        </div>
+        <div class="fields-2">
+            <div class="field">
+                <label for="name">First name <span class="opt">(optional)</span></label>
+                <input id="name" name="Input.ChildName" type="text" value="@Model.Input.ChildName" maxlength="@LetterValidation.MaxNameLength" autocomplete="off" placeholder="Zosia" aria-describedby="name-err" aria-invalid="@Invalid("Input.ChildName")" />
+                <span class="field-error" id="name-err">@Err("Input.ChildName")</span>
+            </div>
+            <div class="field">
+                <label for="country">Country</label>
+                <select id="country" name="Input.Country" aria-describedby="country-err" aria-invalid="@Invalid("Input.Country")">
+                    @foreach (var (code, name) in Regions.Countries)
+                    {
+                        <option value="@code" selected="@(string.Equals(code, Model.Input.Country, StringComparison.OrdinalIgnoreCase))">@name</option>
+                    }
+                </select>
+                <span class="field-error" id="country-err">@Err("Input.Country")</span>
+            </div>
+        </div>
+        <label class="check"><input type="checkbox" name="Input.Nice" value="true" checked="@Model.Input.Nice" /> I have been nice this year (mostly)</label>
+        <input type="hidden" name="Input.Nice" value="false" />
+        @if (Model.TurnstileSiteKey is not null)
+        {
+            <div class="cf-turnstile turnstile" data-sitekey="@Model.TurnstileSiteKey" data-theme="light" data-size="flexible"></div>
+        }
+        <button type="submit" class="btn-send">
+            Send to the North Pole
+            <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="#FFF6E5" aria-hidden="true"><rect x="0" y="4" width="7" height="2"/><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="5" y="6" width="2" height="2"/></svg>
+        </button>
+        <p class="fine">We keep only your first name and country. An elf (an AI) reads the letter and the workshop paints the gift — nothing real is shipped, and every gift appears in the public gallery.</p>
+    </form>
+</section>
+
+@if (Model.ApiDown)
+{
+    <partial name="_ApiDown" model="@(" The live counters are taking a nap. You can still write your letter — if it does not go through, try again in a minute.")" />
+}
+
+<figure class="patch hero-band">
+    <img src="/img/hero-workshop-800.webp" srcset="/img/hero-workshop-800.webp 800w, /img/hero-workshop-1536.webp 1536w" sizes="(max-width: 1180px) 100vw, 1108px" width="1536" height="704" loading="lazy" decoding="async" alt="Santa's sleigh flying over the North Pole elf workshop at night" />
+    <figcaption>
+        <span class="eyebrow">TONIGHT AT THE NORTH POLE</span>
+        @if (s is not null)
+        {
+            <strong>@Format.Count(s.SleighsInAir) @(s.SleighsInAir == 1 ? "sleigh" : "sleighs") in the air, @Format.Count(s.InWorkshop) @(s.InWorkshop == 1 ? "gift" : "gifts") on the easels</strong>
+            <span>
+                @if (s.NextDepartureAt is { } next)
+                {
+                    <text>Next departure @Format.Time(next) for @(s.NextDepartureRegion ?? "the next region"). </text>
+                }
+                <a href="/ops">Watch it live in North Pole Ops.</a>
+            </span>
+        }
+        else
+        {
+            <strong>Sleighs are warming up their runners</strong>
+            <span><a href="/ops">Watch it live in North Pole Ops.</a></span>
+        }
+    </figcaption>
+</figure>
+
+<section class="section" aria-labelledby="how">
+    <div class="section-head">
+        <h2 id="how">How the factory works</h2>
+        <a href="/ops">Watch it live in North Pole Ops →</a>
+    </div>
+    <ol class="steps">
+        <li class="patch green">
+            <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="8" height="6" fill="#FFF6E5"/><rect x="2" y="3" width="6" height="1" fill="#B3261E"/><rect x="3" y="4" width="4" height="1" fill="#B3261E"/><rect x="4" y="5" width="2" height="1" fill="#B3261E"/></svg>
+            <span class="num">01</span><strong>Letter received</strong><span>Your words land in the mailroom and get a number.</span>
+        </li>
+        <li class="patch green">
+            <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="4" height="2" fill="#1F5B3A"/><rect x="2" y="2" width="6" height="1" fill="#B3261E"/><rect x="3" y="3" width="4" height="3" fill="#F6D3B5"/><rect x="4" y="4" width="1" height="1" fill="#14213D"/><rect x="6" y="4" width="1" height="1" fill="#14213D"/><rect x="2" y="6" width="6" height="4" fill="#5FD39A"/><rect x="0" y="6" width="2" height="2" fill="#F6D3B5"/><rect x="8" y="6" width="2" height="2" fill="#F6D3B5"/></svg>
+            <span class="num">02</span><strong>An elf reads it</strong><span>Works out the gift you mean and whether you were nice.</span>
+        </li>
+        <li class="patch green">
+            <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="8" width="2" height="2" fill="#F5C043"/><rect x="3" y="6" width="2" height="2" fill="#FFF6E5"/><rect x="5" y="4" width="2" height="2" fill="#FFF6E5"/><rect x="7" y="2" width="2" height="2" fill="#FFF6E5"/><rect x="8" y="0" width="2" height="2" fill="#B3261E"/></svg>
+            <span class="num">03</span><strong>Workshop paints it</strong><span>Elf agents paint your gift and put it on the shelf.</span>
+        </li>
+        <li class="patch green">
+            <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="8" height="5" fill="#B3261E"/><rect x="4" y="4" width="2" height="5" fill="#F5C043"/><rect x="1" y="5" width="8" height="1" fill="#F5C043"/><rect x="2" y="2" width="2" height="2" fill="#F5C043"/><rect x="6" y="2" width="2" height="2" fill="#F5C043"/><rect x="4" y="3" width="2" height="1" fill="#F5C043"/></svg>
+            <span class="num">04</span><strong>Packed on a sleigh</strong><span>Sleighs leave every 10 minutes, or sooner when full.</span>
+        </li>
+        <li class="patch green">
+            <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="1" fill="#B3261E"/><rect x="3" y="2" width="4" height="1" fill="#B3261E"/><rect x="2" y="3" width="6" height="1" fill="#B3261E"/><rect x="1" y="4" width="8" height="1" fill="#B3261E"/><rect x="2" y="5" width="6" height="4" fill="#FFF6E5"/><rect x="4" y="7" width="2" height="2" fill="#14213D"/><rect x="7" y="0" width="1" height="2" fill="#F5C043"/></svg>
+            <span class="num">05</span><strong>Delivered</strong><span>Santa lands, your gift joins the gallery with your name.</span>
+        </li>
+    </ol>
+</section>
+
+<section class="section" aria-labelledby="fresh">
+    <div class="section-head">
+        <h2 id="fresh">Fresh off the sleigh</h2>
+        <a href="/gifts">@(s is null ? "See all gifts →" : $"See all {Format.Count(s.GiftsDelivered)} gifts →")</a>
+    </div>
+    @if (Model.Fresh.Count == 0)
+    {
+        <div class="notice"><div><strong>No sleigh has landed yet</strong>The first gifts appear here as soon as Santa touches down. Yours could be one of them!</div></div>
+    }
+    else
+    {
+        <div class="fresh">
+            @foreach (var (gift, run) in Model.Fresh)
+            {
+                <article class="fresh-card">
+                    <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle))" />
+                    <div class="txt">
+                        <strong>@gift.GiftTitle</strong>
+                        <span>for @Format.Name(gift.ChildName) · @Format.Country(gift.Country) · sleigh @run</span>
+                        @if (gift.Synthetic)
+                        {
+                            <span class="badge-elf" title="Written by the elf-writer traffic generator">elf-written</span>
+                        }
+                    </div>
+                </article>
+            }
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/letter.js" asp-append-version="true"></script>
+    @if (Model.TurnstileSiteKey is not null)
+    {
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    }
+}

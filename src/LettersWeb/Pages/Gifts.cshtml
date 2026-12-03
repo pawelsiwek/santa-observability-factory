@@ -1,0 +1,132 @@
+@page "/gifts"
+@model GiftsModel
+@{
+    ViewData["Title"] = "Gifts delivered";
+    ViewData["Nav"] = "gifts";
+    ViewData["MainClass"] = "main--gifts";
+    var s = Model.Stats;
+    var g = Model.Gifts;
+}
+
+<div class="gallery-head">
+    <div class="copy">
+        <p class="eyebrow">★ EVERY GIFT THAT LEFT THE NORTH POLE ★</p>
+        <h1>@(s is null ? "Gifts delivered" : $"{Format.Count(s.GiftsDelivered)} gifts delivered"), each one painted for someone.</h1>
+        <p class="lead">Newest first. Every picture was painted by the workshop from a child’s own words; the first name and country are the only things we know about them.</p>
+    </div>
+    <div class="stats">
+        <div class="patch green stat"><span class="stat-n">@(s is null ? "—" : Format.Percent(s.OnTimeRatio))</span><span class="stat-l">on time</span></div>
+        <div class="patch green stat"><span class="stat-n">@(s is null ? "—" : Format.Count(s.SleighRuns))</span><span class="stat-l">sleigh runs</span></div>
+        <div class="patch green stat"><span class="stat-n">@(s is null ? "—" : Format.Count(s.Countries))</span><span class="stat-l">countries</span></div>
+    </div>
+</div>
+
+<form class="filters" method="get" action="/gifts" role="search">
+    <label for="q" class="sr-only">Search gifts</label>
+    <input id="q" name="q" type="search" value="@Model.Q" maxlength="60" placeholder="Search gifts or names…" />
+    @if (Model.Region is not null)
+    {
+        <input type="hidden" name="region" value="@Model.Region" />
+    }
+    @if (Model.Day != "today")
+    {
+        <input type="hidden" name="day" value="@Model.Day" />
+    }
+    <button type="submit" class="sr-only">Search</button>
+    <span class="gap" aria-hidden="true"></span>
+    <span class="chips" role="group" aria-label="Region">
+        <a class="chip @(Model.Region is null ? "on" : "")" href="@Model.Link(region: null)" aria-current="@(Model.Region is null ? "true" : null)">All regions</a>
+        @foreach (var r in Regions.All)
+        {
+            <a class="chip @(Model.Region == r ? "on" : "")" href="@Model.Link(region: r)" aria-current="@(Model.Region == r ? "true" : null)">@r</a>
+        }
+    </span>
+    <span class="gap" aria-hidden="true"></span>
+    <span class="chips" role="group" aria-label="Day">
+        @foreach (var (value, label) in GiftsModel.Days)
+        {
+            <a class="chip @(Model.Day == value ? "on" : "")" href="@Model.Link(day: value)" aria-current="@(Model.Day == value ? "true" : null)">@label</a>
+        }
+    </span>
+    @if (g is not null)
+    {
+        <span class="showing">Showing @Format.Count(g.Total) @(g.Total == 1 ? "gift" : "gifts")</span>
+    }
+</form>
+
+@if (Model.ApiDown)
+{
+    <partial name="_ApiDown" model="@(" The gallery elves cannot reach the archive right now. Please try again in a minute.")" />
+}
+else if (g is null || g.Groups.Count == 0)
+{
+    <div class="patch green empty">
+        <h2>No gifts here yet</h2>
+        @if (Model.Q is not null)
+        {
+            <p class="lead">Nothing matches “@Model.Q”. Try a different word, or <a href="@Model.Link(q: null)" style="color:var(--gold);font-weight:800">clear the search</a>.</p>
+        }
+        else if (Model.Day != "all")
+        {
+            <p class="lead">No sleigh has landed with these filters yet. <a href="@Model.Link(day: "all")" style="color:var(--gold);font-weight:800">See all of December →</a></p>
+        }
+        else
+        {
+            <p class="lead">The first sleigh has not landed yet. <a href="/" style="color:var(--gold);font-weight:800">Write a letter</a> and your gift could be the first one here!</p>
+        }
+    </div>
+}
+else
+{
+    foreach (var group in g.Groups)
+    {
+        <section class="sleigh-group" aria-label="Sleigh @group.SleighRunId">
+            <div class="sleigh-group-head">
+                <svg class="mini-sleigh" width="54" height="24" viewBox="0 0 27 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="2" height="2" fill="#5A3A1E"/><rect x="3" y="3" width="5" height="3" fill="#5A3A1E"/><rect x="4" y="6" width="1" height="3" fill="#5A3A1E"/><rect x="7" y="6" width="1" height="3" fill="#5A3A1E"/><rect x="8" y="5" width="6" height="1" fill="#14213D"/><rect x="14" y="3" width="10" height="5" fill="#FFF6E5"/><rect x="24" y="1" width="2" height="7" fill="#FFF6E5"/><rect x="15" y="8" width="11" height="1" fill="#F5C043"/><rect x="16" y="0" width="3" height="3" fill="#1F5B3A"/><rect x="20" y="1" width="3" height="2" fill="#F5C043"/></svg>
+                <h2>Sleigh @group.SleighRunId · @group.Region</h2>
+                <span class="mono-gold">
+                    @if (group.LandedAt is { } landed)
+                    {
+                        <text>landed @Format.Time(landed)</text>
+                    }
+                    else
+                    {
+                        <text>in flight</text>
+                    }
+                    · @Format.Count(group.Gifts) @(group.Gifts == 1 ? "gift" : "gifts") · @(group.LateMinutes > 0 ? $"{group.LateMinutes} min late" : "on time")
+                </span>
+            </div>
+            <div class="cards">
+                @foreach (var gift in group.Items)
+                {
+                    <article class="card">
+                        <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle, Size: 512, Note: "Painting on its way"))" />
+                        <div class="meta">
+                            <strong>@gift.GiftTitle</strong>
+                            <span>for @Format.Name(gift.ChildName) · @Format.Country(gift.Country)</span>
+                            @if (gift.Synthetic)
+                            {
+                                <span class="badge-elf" title="Written by the elf-writer, the factory's traffic generator">elf-written</span>
+                            }
+                        </div>
+                    </article>
+                }
+            </div>
+        </section>
+    }
+
+    @if (Model.Pages > 1)
+    {
+        <nav class="pager" aria-label="Pages">
+            @if (Model.PageNo > 1)
+            {
+                <a class="btn-outline" href="@Model.Link(page: Model.PageNo - 1)" rel="prev">← Newer gifts</a>
+            }
+            <span class="pos">page @Model.PageNo of @Model.Pages</span>
+            @if (Model.PageNo < Model.Pages)
+            {
+                <a class="btn-outline" href="@Model.Link(page: Model.PageNo + 1)" rel="next">Older gifts →</a>
+            }
+        </nav>
+    }
+}

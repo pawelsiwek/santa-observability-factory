@@ -1,0 +1,15 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = Model.Code == 404 ? "Not found" : "Oops";
+}
+<section class="oops">
+    <p class="eyebrow">★ @(Model.Code == 404 ? "LOST IN THE SNOW" : "A SNOWBALL HIT THE MACHINE") ★</p>
+    <h1>@(Model.Code == 404 ? "This page wandered off with a reindeer." : "Something in the workshop went bump.")</h1>
+    <p class="lead">@(Model.Code == 404 ? "Check the address, or head back to the mailroom." : "The elves are on it. Please try again in a minute.")</p>
+    <p><a class="btn btn-gold" href="/">Write a letter</a></p>
+    @if (Model.ShowRequestId)
+    {
+        <p style="font-size:12px;opacity:.75">Request id: <code>@Model.RequestId</code></p>
+    }
+</section>

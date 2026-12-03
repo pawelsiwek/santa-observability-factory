@@ -1,0 +1,128 @@
+@page "/ops"
+@model OpsModel
+@{
+    ViewData["Title"] = "North Pole Ops";
+    ViewData["Nav"] = "ops";
+    ViewData["MainClass"] = "main--ops";
+    var o = Model.Ops;
+    var st = o?.Stages;
+    var w = o?.Workshop;
+    var boarding = Model.Boarding;
+    var returning = Model.Returning;
+    var elfTiles = Math.Clamp(w?.ElfCount ?? 8, 1, 32);
+}
+
+<div class="ops-head">
+    <div class="copy">
+        <p class="eyebrow">★ LIVE FROM THE NORTH POLE ★</p>
+        <h1>North Pole Ops</h1>
+    </div>
+    <div class="health" id="ops-health" data-health="@(o?.Health ?? "offline")" role="status" aria-live="polite">
+        <span class="dot"></span>
+        <span data-health-text>@OpsModel.HealthText(o?.Health)</span> · <span data-now>@(o is null ? "—" : Format.Time(o.Now, "hms"))</span>
+    </div>
+</div>
+
+@if (Model.ApiDown)
+{
+    <partial name="_ApiDown" model="@(" The ops board cannot reach the factory right now. It will refresh by itself every 10 seconds.")" />
+}
+
+<div id="ops-live" data-has-data="@(o is null ? "0" : "1")">
+<section class="patch scene" aria-label="Flight scene">
+    <svg viewBox="0 0 1100 220" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="scene-desc">
+        <desc id="scene-desc" data-scene-desc>@(o is null ? "Sleighs waiting for news from the factory" : $"{Model.InFlight.Count()} sleighs in flight")</desc>
+        <g class="stars" fill="#FFF6E5" opacity="0.9"><rect x="60" y="30" width="3" height="3"/><rect x="220" y="70" width="2" height="2"/><rect x="380" y="20" width="3" height="3"/><rect x="520" y="90" width="2" height="2"/><rect x="700" y="40" width="3" height="3"/><rect x="860" y="80" width="2" height="2"/><rect x="1020" y="25" width="3" height="3"/><rect x="150" y="120" width="2" height="2"/><rect x="940" y="130" width="2" height="2"/></g>
+        <circle cx="990" cy="60" r="34" fill="#F5C043"/><circle cx="1004" cy="52" r="30" fill="#14213D"/>
+        <path class="route" d="M80 190 Q300 60 560 110 T1040 150" fill="none" stroke="#F5C043" stroke-width="3" stroke-dasharray="8 10"/>
+        <g shape-rendering="crispEdges">
+            <g class="bob" transform="translate(40,150) scale(2.2)"><rect x="0" y="12" width="20" height="4" fill="#5A3A1E"/><rect x="2" y="16" width="16" height="2" fill="#5A3A1E"/><rect x="6" y="4" width="12" height="8" fill="#1F5B3A"/><rect x="8" y="0" width="8" height="4" fill="#B3261E"/><rect x="22" y="8" width="6" height="6" fill="#F5C043"/></g>
+            <text class="scene-label" x="40" y="212" data-workshop-label>@(boarding is null ? "WORKSHOP" : $"WORKSHOP · {boarding.Id} loading {boarding.Gifts}/{boarding.Capacity}")</text>
+        </g>
+        <g data-flights>
+            @foreach (var run in Model.InFlight)
+            {
+                <g class="ride" data-run="@run.Id" style="offset-distance:@(Model.Progress(run).ToString(System.Globalization.CultureInfo.InvariantCulture))%">
+                    <g shape-rendering="crispEdges" transform="translate(-52,-14) scale(2.4)">
+                        <g fill="#5A3A1E"><rect x="0" y="7" width="2" height="2"/><rect x="2" y="6" width="5" height="3"/><rect x="3" y="9" width="1" height="3"/><rect x="6" y="9" width="1" height="3"/><rect x="2" y="3" width="1" height="3"/><rect x="0" y="3" width="2" height="1"/><rect x="10" y="7" width="2" height="2"/><rect x="12" y="6" width="5" height="3"/><rect x="13" y="9" width="1" height="3"/><rect x="16" y="9" width="1" height="3"/><rect x="12" y="3" width="1" height="3"/><rect x="10" y="3" width="2" height="1"/></g>
+                        <rect x="17" y="8" width="8" height="1" fill="#F5C043"/>
+                        <rect x="25" y="6" width="16" height="6" fill="#B3261E"/><rect x="41" y="4" width="2" height="8" fill="#B3261E"/><rect x="27" y="12" width="16" height="1" fill="#F5C043"/>
+                        <rect x="28" y="2" width="4" height="4" fill="#1F5B3A"/><rect x="33" y="3" width="3" height="3" fill="#F5C043"/><rect x="37" y="2" width="4" height="4" fill="#7FB2FF"/>
+                        <rect x="30" y="-1" width="3" height="3" fill="#F6D3B5"/><rect x="30" y="-2" width="3" height="1" fill="#B3261E"/>
+                    </g>
+                    @{
+                        var late = Model.Progress(run) > 60;
+                        var etaIso = run.ExpectedLandingAt?.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture);
+                        var etaText = run.ExpectedLandingAt?.ToUniversalTime().ToString("HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                    }
+                    <text class="scene-label gold" x="@(late ? 60 : -40)" y="-28" text-anchor="@(late ? "end" : "start")">@run.Id · @run.Region · @run.Gifts gifts@(etaIso is null ? "" : " · lands ")<tspan data-datetime="@etaIso" data-fmt="hm">@etaText</tspan></text>
+                </g>
+            }
+        </g>
+        <g data-returning style="@(returning is null ? "display:none" : null)">
+            <g class="drift" shape-rendering="crispEdges" transform="translate(900,120) scale(1.6)" opacity="0.8">
+                <rect x="0" y="6" width="16" height="6" fill="#B3261E"/><rect x="16" y="4" width="2" height="8" fill="#B3261E"/><rect x="2" y="12" width="16" height="1" fill="#F5C043"/>
+            </g>
+            <text class="scene-label" x="1080" y="170" text-anchor="end" opacity="0.8" data-returning-label>@(returning is null ? "" : $"{returning.Id} · returning empty · {Math.Max(0, (int)(o!.Now - returning.LandedAt!.Value).TotalMinutes)} min ago")</text>
+        </g>
+    </svg>
+</section>
+
+<section class="counters" aria-label="Factory stages">
+    <div class="patch green q"><span class="n" data-q="lettersToday">@(o is null ? "—" : Format.Count(o.LettersToday))</span><span class="l">letters today</span><div class="bar" aria-hidden="true"><span data-bar="lettersToday" style="width:@(o is null ? 0 : OpsModel.Pct(o.LettersToday, OpsModel.LettersPerDayRef))%"></span></div></div>
+    <div class="patch green q"><span class="n" data-q="waitingForElf">@(st is null ? "—" : Format.Count(st.WaitingForElf))</span><span class="l">waiting for an elf</span><div class="bar" aria-hidden="true"><span data-bar="waitingForElf" style="width:@(st is null ? 0 : OpsModel.Pct(st.WaitingForElf, OpsModel.ElfQueueRef))%"></span></div></div>
+    <div class="patch green q"><span class="n" data-q="inWorkshop">@(st is null ? "—" : Format.Count(st.InWorkshop))</span><span class="l">painting in workshop</span><div class="bar" aria-hidden="true"><span data-bar="inWorkshop" style="width:@(st is null ? 0 : OpsModel.Pct(st.InWorkshop, OpsModel.WorkshopRef))%"></span></div></div>
+    <div class="patch green q"><span class="n" data-q="onShelf">@(st is null ? "—" : Format.Count(st.OnShelf))</span><span class="l">on the shelf, next sleigh</span><div class="bar" aria-hidden="true"><span data-bar="onShelf" style="width:@(st is null ? 0 : OpsModel.Pct(st.OnShelf, Model.ShelfCapacity))%"></span></div></div>
+    <div class="patch green q"><span class="n" data-q="onTime">@(o is null ? "—" : Format.Percent(o.OnTimeRatio))</span><span class="l">delivered on time</span><div class="bar" aria-hidden="true"><span data-bar="onTime" style="width:@(o is null ? 0 : OpsModel.Pct(o.OnTimeRatio, 1))%"></span></div></div>
+</section>
+
+<section class="ops-cols">
+    <div>
+        <h2>Sleigh departures</h2>
+        <div class="patch board-wrap">
+            <table class="board">
+                <thead><tr><th scope="col">Run</th><th scope="col">Region</th><th scope="col">Gifts</th><th scope="col">Scheduled</th><th scope="col">Departed</th><th scope="col">Status</th></tr></thead>
+                <tbody data-board>
+                    @if (o is null || o.Departures.Count == 0)
+                    {
+                        <tr><td colspan="6" class="dim">@(o is null ? "Waiting for the timetable…" : "No sleighs on the board yet.")</td></tr>
+                    }
+                    else
+                    {
+                        foreach (var r in o.Departures)
+                        {
+                            var (_, css) = OpsModel.BoardStatus(r);
+                            <tr><td>@r.Id</td><td>@r.Region</td><td>@OpsModel.GiftsCell(r)</td><td>@Format.Time(r.ScheduledAt)</td><td>@Format.Time(r.DepartedAt)</td><td class="@css">@OpsModel.BoardStatusHtml(r)</td></tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div>
+        <h2>The workshop floor</h2>
+        <div class="patch floor">
+            <div class="floor-head"><strong>Elf agents painting</strong><span data-elves-text>@(w is null ? "—" : $"{w.ElvesBusy} of {w.ElfCount} busy")</span></div>
+            <div class="elves" data-elves role="img" aria-label="@(w is null ? "Elf agents" : $"Elf agents: {w.ElvesBusy} busy, {Math.Max(0, w.ElfCount - w.ElvesBusy)} idle")">
+                @for (var i = 0; i < elfTiles; i++)
+                {
+                    <span class="@(w is not null && i < w.ElvesBusy ? "busy" : null)"></span>
+                }
+            </div>
+            <dl class="floor-facts">
+                <dt>Paint time</dt><dd data-f="paint">@(w is null ? "—" : $"{Format.Seconds(w.PaintSecondsAvg)} per gift (p95 {Format.Seconds(w.PaintSecondsP95)})")</dd>
+                <dt>Today’s budget</dt><dd data-f="budget">@(w is null ? "—" : $"{Format.Count(w.BudgetUsed)} of {Format.Count(w.BudgetCap)} pictures painted")</dd>
+                <dt>Retries</dt><dd data-f="retries">@(w is null ? "—" : $"{w.RetriesLastHour} this hour" + (w.WaitingBudgetLastHour > 0 ? $" · {w.WaitingBudgetLastHour} waiting for paint budget" : w.RetriesLastHour > 0 ? " (paint shop busy)" : ""))</dd>
+                <dt>Shelf</dt><dd data-f="shelf">@(o is null ? "—" : o.ShelfByRegion.Count == 0 ? "empty — every gift is on a sleigh" : string.Join(" · ", o.ShelfByRegion.OrderBy(kv => kv.Key).Select(kv => $"{kv.Key} {kv.Value}")))</dd>
+            </dl>
+            <img src="~/img/workshop-elves.webp" width="800" height="533" loading="lazy" decoding="async" alt="Elves painting toys at the workshop bench" />
+        </div>
+    </div>
+</section>
+<p class="stale" data-stale hidden>Lost touch with the factory — showing the last numbers we got.</p>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/ops.js" asp-append-version="true"></script>
+}
