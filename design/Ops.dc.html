@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santa Claus Factory — North Pole Ops</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#B3261E;font-family:Nunito,system-ui,sans-serif;color:#FFF6E5;-webkit-font-smoothing:antialiased}
+a{color:#FFF6E5;text-decoration:none}a:hover{color:#F5C043}
+h1,h2,h3{font-family:'Pixelify Sans',monospace;font-weight:700;margin:0}
+.knit{background-color:#B3261E;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.10) 0 3px,rgba(255,255,255,0) 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,0.06) 0 2px,rgba(255,255,255,0) 2px 9px)}
+.green{background-color:#1F5B3A;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.12) 0 3px,rgba(255,255,255,0) 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,0.05) 0 2px,rgba(255,255,255,0) 2px 9px)}
+.nav a{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:0.06em}
+.patch{border:4px solid #FFF6E5;box-shadow:0 0 0 4px #1F5B3A;border-radius:4px}
+.board{width:100%;border-collapse:collapse;font-family:'Pixelify Sans',monospace;font-size:18px}
+.board th{text-align:left;font-size:13px;font-family:Nunito,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;color:#F5C043;padding:10px 14px;border-bottom:3px solid #F5C043}
+.board td{padding:12px 14px;border-bottom:2px dotted rgba(255,246,229,0.35);white-space:nowrap}
+.ok{color:#5FD39A}.late{color:#F5C043}.now{color:#FF7A59}
+.q{display:flex;flex-direction:column;gap:6px;padding:16px 18px}
+.q .n{font-family:'Pixelify Sans',monospace;font-size:34px;font-weight:700;color:#F5C043;line-height:1}
+.q .l{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em}
+.bar{height:10px;background:rgba(0,0,0,0.35);border:2px solid #14213D}
+.bar span{display:block;height:100%;background:#5FD39A;animation:grow 1.4s ease-out both}
+@keyframes grow{from{width:0}}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+.bulb:nth-of-type(2n){animation-delay:.4s}.bulb:nth-of-type(3n){animation-delay:.9s}.bulb:nth-of-type(5n){animation-duration:2.3s}
+.stars rect{animation:twinkle 2.2s ease-in-out infinite}
+.stars rect:nth-of-type(2n){animation-delay:.7s}.stars rect:nth-of-type(3n){animation-delay:1.3s}.stars rect:nth-of-type(4n){animation-duration:3.1s}
+@keyframes snow{from{transform:translateY(-24px)}to{transform:translateY(1700px)}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-24px;width:6px;height:6px;background:#FFF6E5;opacity:.85;animation:snow linear infinite}
+@keyframes ride{from{offset-distance:0%}to{offset-distance:100%}}
+.ride{offset-path:path('M80 190 Q300 60 560 110 T1040 150');offset-rotate:0deg;animation:ride 22s linear infinite}
+@keyframes march{to{stroke-dashoffset:-18}}
+.route{animation:march 1.2s linear infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-50px) translateY(6px)}}
+.drift{animation:drift 9s ease-in-out infinite}
+@keyframes work{0%,100%{background:#5FD39A}50%{background:#F5C043}}
+.elf{animation:work 2.4s steps(1) infinite}
+.elf:nth-child(2){animation-delay:.3s}.elf:nth-child(3){animation-delay:.6s}.elf:nth-child(4){animation-delay:.9s}.elf:nth-child(5){animation-delay:1.2s}.elf:nth-child(6){animation-delay:1.5s}.elf:nth-child(7){animation-delay:1.8s}
+@keyframes blink{0%,100%{background:#5FD39A}50%{background:#F5C043}}
+.live{animation:blink 2s steps(1) infinite}
+@keyframes rowin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.board tbody tr{animation:rowin .4s ease-out both}
+.board tbody tr:nth-child(2){animation-delay:.1s}.board tbody tr:nth-child(3){animation-delay:.2s}.board tbody tr:nth-child(4){animation-delay:.3s}.board tbody tr:nth-child(5){animation-delay:.4s}.board tbody tr:nth-child(6){animation-delay:.5s}
+</style>
+</helmet>
+<div class="knit" style="min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div class="snow" aria-hidden="true">
+    <span class="flake" style="left: 4%; animation-duration: 13s; animation-delay: -2s"></span><span class="flake" style="left: 11%; animation-duration: 17s; animation-delay: -9s; width: 4px; height: 4px"></span><span class="flake" style="left: 19%; animation-duration: 12s; animation-delay: -5s"></span><span class="flake" style="left: 27%; animation-duration: 19s; animation-delay: -1s; width: 4px; height: 4px"></span><span class="flake" style="left: 34%; animation-duration: 14s; animation-delay: -11s"></span><span class="flake" style="left: 42%; animation-duration: 16s; animation-delay: -7s"></span><span class="flake" style="left: 51%; animation-duration: 12s; animation-delay: -3s; width: 4px; height: 4px"></span><span class="flake" style="left: 58%; animation-duration: 18s; animation-delay: -13s"></span><span class="flake" style="left: 66%; animation-duration: 15s; animation-delay: -6s"></span><span class="flake" style="left: 73%; animation-duration: 13s; animation-delay: -10s; width: 4px; height: 4px"></span><span class="flake" style="left: 81%; animation-duration: 17s; animation-delay: -4s"></span><span class="flake" style="left: 88%; animation-duration: 14s; animation-delay: -12s"></span><span class="flake" style="left: 95%; animation-duration: 16s; animation-delay: -8s; width: 4px; height: 4px"></span>
+  </div>
+
+  <svg viewBox="0 0 1280 28" preserveAspectRatio="none" style="display: block; width: 100%; height: 28px" aria-hidden="true">
+    <defs><pattern id="fairisle" width="64" height="28" patternUnits="userSpaceOnUse"><rect width="64" height="28" fill="#1F5B3A"/><g fill="#FFF6E5"><rect x="28" y="2" width="8" height="8"/><rect x="20" y="10" width="8" height="8"/><rect x="36" y="10" width="8" height="8"/><rect x="28" y="18" width="8" height="8"/><rect x="12" y="2" width="4" height="4"/><rect x="48" y="2" width="4" height="4"/><rect x="12" y="22" width="4" height="4"/><rect x="48" y="22" width="4" height="4"/><rect x="0" y="12" width="4" height="4"/><rect x="60" y="12" width="4" height="4"/></g></pattern></defs>
+    <rect width="1280" height="28" fill="url(#fairisle)"/>
+  </svg>
+
+  <header style="max-width: 1180px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 22px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px">
+      <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="2" fill="#FFF6E5"/><rect x="4" y="3" width="8" height="3" fill="#B3261E"/><rect x="3" y="6" width="10" height="2" fill="#FFF6E5"/><rect x="4" y="8" width="8" height="4" fill="#F6D3B5"/><rect x="5" y="9" width="2" height="1" fill="#14213D"/><rect x="9" y="9" width="2" height="1" fill="#14213D"/><rect x="3" y="12" width="10" height="3" fill="#FFF6E5"/><rect x="7" y="12" width="2" height="1" fill="#B3261E"/></svg>
+      <span style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 26px; display: flex; align-items: center; gap: 8px">Santa <span style="background: #0078D4; color: #FFFFFF; padding: 1px 9px; border: 3px solid #14213D; box-shadow: 3px 3px 0 #14213D">Observable</span> Factory</span>
+    </a>
+    <nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; margin-left: auto">
+      <a href="Main.dc.html">Write a letter</a>
+      <a href="Tracking.dc.html">Track</a>
+      <a href="Gallery.dc.html">Gifts delivered</a>
+      <a href="Ops.dc.html" style="color: #F5C043">North Pole Ops</a>
+    </nav>
+  </header>
+
+  <svg viewBox="0 0 1280 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 60px; overflow: visible" aria-hidden="true">
+    <defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M0 14 Q160 44 320 14 T640 14 T960 14 T1280 14" fill="none" stroke="#14213D" stroke-width="2"/>
+    <g filter="url(#glow)">
+      <ellipse class="bulb" cx="80" cy="38" rx="7" ry="10" fill="#F5C043"/><ellipse class="bulb" cx="240" cy="40" rx="7" ry="10" fill="#5FD39A"/><ellipse class="bulb" cx="400" cy="38" rx="7" ry="10" fill="#7FB2FF"/><ellipse class="bulb" cx="560" cy="40" rx="7" ry="10" fill="#F5C043"/><ellipse class="bulb" cx="720" cy="38" rx="7" ry="10" fill="#FF7A59"/><ellipse class="bulb" cx="880" cy="40" rx="7" ry="10" fill="#5FD39A"/><ellipse class="bulb" cx="1040" cy="38" rx="7" ry="10" fill="#F5C043"/><ellipse class="bulb" cx="1200" cy="40" rx="7" ry="10" fill="#7FB2FF"/>
+    </g>
+  </svg>
+
+  <main style="max-width: 1180px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 0; display: flex; flex-direction: column; gap: 40px">
+
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 0.08em; color: #F5C043">★ LIVE FROM THE NORTH POLE ★</p>
+        <h1 style="font-size: 56px; line-height: 1; text-shadow: 4px 4px 0 #1F5B3A">North Pole Ops</h1>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border: 3px solid #FFF6E5; font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em">
+        <span class="live" style="width: 12px; height: 12px; background: #5FD39A; border: 2px solid #14213D"></span>
+        Factory healthy · 17:58:12
+      </div>
+    </div>
+
+    <section class="patch" style="background: #14213D; padding: 28px 32px 20px; position: relative; overflow: hidden">
+      <svg viewBox="0 0 1100 220" preserveAspectRatio="xMidYMid meet" style="display: block; width: 100%; height: 220px" role="img" aria-label="Three sleighs in flight: SL-0119 over the Baltic, SL-0120 leaving the workshop, SL-0117 returning empty">
+        <g class="stars" fill="#FFF6E5" opacity="0.9"><rect x="60" y="30" width="3" height="3"/><rect x="220" y="70" width="2" height="2"/><rect x="380" y="20" width="3" height="3"/><rect x="520" y="90" width="2" height="2"/><rect x="700" y="40" width="3" height="3"/><rect x="860" y="80" width="2" height="2"/><rect x="1020" y="25" width="3" height="3"/><rect x="150" y="120" width="2" height="2"/><rect x="940" y="130" width="2" height="2"/></g>
+        <circle cx="990" cy="60" r="34" fill="#F5C043"/><circle cx="1004" cy="52" r="30" fill="#14213D"/>
+        <path class="route" d="M80 190 Q300 60 560 110 T1040 150" fill="none" stroke="#F5C043" stroke-width="3" stroke-dasharray="8 10"/>
+        <g shape-rendering="crispEdges">
+          <g class="bob" transform="translate(40,150) scale(2.2)"><rect x="0" y="12" width="20" height="4" fill="#5A3A1E"/><rect x="2" y="16" width="16" height="2" fill="#5A3A1E"/><rect x="6" y="4" width="12" height="8" fill="#1F5B3A"/><rect x="8" y="0" width="8" height="4" fill="#B3261E"/><rect x="22" y="8" width="6" height="6" fill="#F5C043"/></g>
+          <text x="40" y="206" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#FFF6E5">WORKSHOP · SL-0120 loading 31/40</text>
+        </g>
+        <g class="ride"><g shape-rendering="crispEdges" transform="translate(-52,-14) scale(2.4)">
+          <g fill="#5A3A1E"><rect x="0" y="7" width="2" height="2"/><rect x="2" y="6" width="5" height="3"/><rect x="3" y="9" width="1" height="3"/><rect x="6" y="9" width="1" height="3"/><rect x="2" y="3" width="1" height="3"/><rect x="0" y="3" width="2" height="1"/><rect x="10" y="7" width="2" height="2"/><rect x="12" y="6" width="5" height="3"/><rect x="13" y="9" width="1" height="3"/><rect x="16" y="9" width="1" height="3"/><rect x="12" y="3" width="1" height="3"/><rect x="10" y="3" width="2" height="1"/></g>
+          <rect x="17" y="8" width="8" height="1" fill="#F5C043"/>
+          <rect x="25" y="6" width="16" height="6" fill="#B3261E"/><rect x="41" y="4" width="2" height="8" fill="#B3261E"/><rect x="27" y="12" width="16" height="1" fill="#F5C043"/>
+          <rect x="28" y="2" width="4" height="4" fill="#1F5B3A"/><rect x="33" y="3" width="3" height="3" fill="#F5C043"/><rect x="37" y="2" width="4" height="4" fill="#7FB2FF"/>
+          <rect x="30" y="-1" width="3" height="3" fill="#F6D3B5"/><rect x="30" y="-2" width="3" height="1" fill="#B3261E"/>
+        </g>
+        <text x="-40" y="44" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#F5C043">SL-0119 · EU-North · 38 gifts · lands 17:56</text></g>
+        <g class="drift" shape-rendering="crispEdges" transform="translate(900,120) scale(1.6)" opacity="0.8">
+          <rect x="0" y="6" width="16" height="6" fill="#B3261E"/><rect x="16" y="4" width="2" height="8" fill="#B3261E"/><rect x="2" y="12" width="16" height="1" fill="#F5C043"/>
+        </g>
+        <text x="880" y="170" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#FFF6E5" opacity="0.8">SL-0117 · returning empty · 12 min</text>
+      </svg>
+      <div style="position: absolute; left: 16px; top: 12px; border: 3px dashed rgba(255,246,229,0.5); padding: 6px 10px; font-size: 12px; font-weight: 800; color: rgba(255,246,229,0.75)">Flight scene · placeholder for GPT image #4 (sleigh sprite) + CSS flight animation</div>
+    </section>
+
+    <section style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px; padding: 4px">
+      <div class="patch green q"><span class="n">1 284</span><span class="l">letters today</span><div class="bar" aria-hidden="true"><span style="width: 82%"></span></div></div>
+      <div class="patch green q"><span class="n">4</span><span class="l">waiting for an elf</span><div class="bar" aria-hidden="true"><span style="width: 8%"></span></div></div>
+      <div class="patch green q"><span class="n">37</span><span class="l">painting in workshop</span><div class="bar" aria-hidden="true"><span style="width: 46%"></span></div></div>
+      <div class="patch green q"><span class="n">31</span><span class="l">on the shelf, next sleigh</span><div class="bar" aria-hidden="true"><span style="width: 78%"></span></div></div>
+      <div class="patch green q"><span class="n">97.4%</span><span class="l">delivered on time</span><div class="bar" aria-hidden="true"><span style="width: 97%"></span></div></div>
+    </section>
+
+    <section style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
+      <div style="flex: 1 1 620px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 32px; text-shadow: 3px 3px 0 #1F5B3A">Sleigh departures</h2>
+        <div class="patch" style="background: #14213D; padding: 8px 6px; overflow-x: auto">
+          <table class="board">
+            <thead><tr><th>Run</th><th>Region</th><th>Gifts</th><th>Scheduled</th><th>Departed</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>SL-0121</td><td>EU-West</td><td>—</td><td>18:10</td><td>—</td><td>loading</td></tr>
+              <tr><td>SL-0120</td><td>EU-North</td><td>31/40</td><td>18:00</td><td>—</td><td class="now">boarding</td></tr>
+              <tr><td>SL-0119</td><td>EU-North</td><td>38</td><td>17:50</td><td>17:50</td><td class="ok">in flight · lands 17:56</td></tr>
+              <tr><td>SL-0118</td><td>Americas</td><td>40</td><td>17:40</td><td>17:43</td><td class="late">landed · 3 min late</td></tr>
+              <tr><td>SL-0117</td><td>EU-West</td><td>40</td><td>17:30</td><td>17:28</td><td class="ok">landed · full, left early</td></tr>
+              <tr><td>SL-0116</td><td>EU-North</td><td>36</td><td>17:20</td><td>17:20</td><td class="ok">landed · on time</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <h2 style="font-size: 32px; text-shadow: 3px 3px 0 #1F5B3A">The workshop floor</h2>
+        <div class="patch" style="background: #FFF6E5; color: #14213D; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-weight: 800">Elf agents painting</strong><span style="font-family: 'Pixelify Sans', monospace; font-size: 20px; color: #1F5B3A">7 of 8 busy</span></div>
+          <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px" aria-label="Elf agents: seven busy, one idle">
+            <span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span class="elf" style="aspect-ratio: 1 / 1; background: #5FD39A; border: 3px solid #14213D"></span><span style="aspect-ratio: 1 / 1; background: #F3E2C8; border: 3px dashed #14213D"></span>
+          </div>
+          <dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 16px; font-size: 14px">
+            <dt style="color: #6B7280; font-weight: 700">Paint time</dt><dd style="margin: 0; font-weight: 800">2 min 04 s per gift (p95 3 min 40 s)</dd>
+            <dt style="color: #6B7280; font-weight: 700">Today’s budget</dt><dd style="margin: 0; font-weight: 800">112 of 150 pictures painted</dd>
+            <dt style="color: #6B7280; font-weight: 700">Retries</dt><dd style="margin: 0; font-weight: 800">3 this hour (paint shop busy)</dd>
+            <dt style="color: #6B7280; font-weight: 700">Shelf</dt><dd style="margin: 0; font-weight: 800">31 gifts waiting for SL-0120</dd>
+          </dl>
+          <img src="assets/workshop-elves.png" alt="Elves painting toys at the workshop bench" style="display: block; width: 100%; height: 200px; object-fit: cover; object-position: center 40%; border: 3px solid #14213D">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top: 72px">
+    <div style="max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 24px; font-size: 13px; font-weight: 700">A demo factory for the Festive Tech Calendar 2026 · runs on Azure · every gift is painted by AI</div>
+    <svg viewBox="0 0 1280 28" preserveAspectRatio="none" style="display: block; width: 100%; height: 28px" aria-hidden="true"><rect width="1280" height="28" fill="url(#fairisle)"/></svg>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

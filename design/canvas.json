@@ -1,0 +1,18 @@
+{
+  "v": 3,
+  "createdOnFiles": {"v": 1, "at": "2026-12-03T23:40:00Z"},
+  "title": "Santa Observable Factory — design",
+  "launch": {"view": "canvas"},
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {"x": 0, "y": 0, "w": 1280, "h": 2200, "title": "Home — Write a letter", "expand": "fill"},
+    "Tracking.dc.html": {"x": 1360, "y": 0, "w": 1280, "h": 1320, "title": "Track your letter", "expand": "fill"},
+    "Gallery.dc.html": {"x": 2720, "y": 0, "w": 1280, "h": 1560, "title": "Gifts delivered", "expand": "fill"},
+    "Ops.dc.html": {"x": 4080, "y": 0, "w": 1280, "h": 1560, "title": "North Pole Ops", "expand": "fill"}
+  },
+  "order": ["Main.dc.html", "Tracking.dc.html", "Gallery.dc.html", "Ops.dc.html"],
+  "notes": {
+    "row-title": {"x": 0, "y": -300, "text": "Santa Observable Factory — letters-web", "kind": "title1", "maxW": 5360}
+  },
+  "designSystems": []
+}

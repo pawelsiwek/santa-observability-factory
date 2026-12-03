@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Santa Claus Factory — write a letter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#B3261E;font-family:Nunito,system-ui,sans-serif;color:#FFF6E5;-webkit-font-smoothing:antialiased}
+a{color:#FFF6E5;text-decoration:none}a:hover{color:#F5C043}
+h1,h2,h3{font-family:'Pixelify Sans',monospace;font-weight:700;margin:0}
+input,textarea,select,button{font:inherit}
+.knit{background-color:#B3261E;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.10) 0 3px,rgba(255,255,255,0) 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,0.06) 0 2px,rgba(255,255,255,0) 2px 9px)}
+.green{background-color:#1F5B3A;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,0.12) 0 3px,rgba(255,255,255,0) 3px 9px),repeating-linear-gradient(90deg,rgba(255,255,255,0.05) 0 2px,rgba(255,255,255,0) 2px 9px)}
+.nav a{font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:0.06em}
+.patch{border:4px solid #FFF6E5;box-shadow:0 0 0 4px #1F5B3A;border-radius:4px}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.3}}
+.bulb{animation:twinkle 1.6s ease-in-out infinite}
+.bulb:nth-of-type(2n){animation-delay:.4s}.bulb:nth-of-type(3n){animation-delay:.9s}.bulb:nth-of-type(5n){animation-duration:2.3s}
+@keyframes snow{from{transform:translateY(-24px)}to{transform:translateY(1700px)}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.flake{position:absolute;top:-24px;width:6px;height:6px;background:#FFF6E5;opacity:.85;animation:snow linear infinite}
+@keyframes fly{0%{transform:translateX(-760px) translateY(0)}25%{transform:translateX(-380px) translateY(-14px)}50%{transform:translateX(0) translateY(0)}75%{transform:translateX(380px) translateY(-14px)}100%{transform:translateX(760px) translateY(0)}}
+.sleigh{animation:fly 18s linear infinite}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.gift{animation:pop .6s ease-out both}.gift:nth-child(2){animation-delay:.15s}.gift:nth-child(3){animation-delay:.3s}.gift:nth-child(4){animation-delay:.45s}
+@keyframes blink{0%,100%{background:#5FD39A}50%{background:#F5C043}}
+.live{animation:blink 2s steps(1) infinite}
+@keyframes lampon{0%,45%{opacity:1}55%,100%{opacity:0}}
+@keyframes lampoff{0%,45%{opacity:0}55%,100%{opacity:.75}}
+.glow{position:absolute;width:56px;height:64px;margin:-32px 0 0 -28px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,236,160,1) 0%,rgba(255,210,90,.7) 28%,rgba(255,200,80,0) 62%);animation:lampon 1.6s steps(1) infinite}
+.glow::after{content:'';position:absolute;left:21px;top:20px;width:14px;height:24px;border-radius:50%;background:rgba(60,18,10,1);animation:lampoff 1.6s steps(1) infinite}
+.glow:nth-child(2n),.glow:nth-child(2n)::after{animation-delay:.8s}
+.glow:nth-child(3n),.glow:nth-child(3n)::after{animation-delay:.4s}
+.glow:nth-child(5n),.glow:nth-child(5n)::after{animation-delay:1.2s}
+</style>
+</helmet>
+<div class="knit" style="min-height: 100vh; display: flex; flex-direction: column; position: relative; overflow: hidden">
+  <div class="snow" aria-hidden="true">
+    <span class="flake" style="left: 4%; animation-duration: 13s; animation-delay: -2s"></span><span class="flake" style="left: 11%; animation-duration: 17s; animation-delay: -9s; width: 4px; height: 4px"></span><span class="flake" style="left: 19%; animation-duration: 12s; animation-delay: -5s"></span><span class="flake" style="left: 27%; animation-duration: 19s; animation-delay: -1s; width: 4px; height: 4px"></span><span class="flake" style="left: 34%; animation-duration: 14s; animation-delay: -11s"></span><span class="flake" style="left: 42%; animation-duration: 16s; animation-delay: -7s"></span><span class="flake" style="left: 51%; animation-duration: 12s; animation-delay: -3s; width: 4px; height: 4px"></span><span class="flake" style="left: 58%; animation-duration: 18s; animation-delay: -13s"></span><span class="flake" style="left: 66%; animation-duration: 15s; animation-delay: -6s"></span><span class="flake" style="left: 73%; animation-duration: 13s; animation-delay: -10s; width: 4px; height: 4px"></span><span class="flake" style="left: 81%; animation-duration: 17s; animation-delay: -4s"></span><span class="flake" style="left: 88%; animation-duration: 14s; animation-delay: -12s"></span><span class="flake" style="left: 95%; animation-duration: 16s; animation-delay: -8s; width: 4px; height: 4px"></span>
+  </div>
+
+  <svg viewBox="0 0 1280 28" preserveAspectRatio="none" style="display: block; width: 100%; height: 28px" aria-hidden="true">
+    <defs><pattern id="fairisle" width="64" height="28" patternUnits="userSpaceOnUse"><rect width="64" height="28" fill="#1F5B3A"/><g fill="#FFF6E5"><rect x="28" y="2" width="8" height="8"/><rect x="20" y="10" width="8" height="8"/><rect x="36" y="10" width="8" height="8"/><rect x="28" y="18" width="8" height="8"/><rect x="12" y="2" width="4" height="4"/><rect x="48" y="2" width="4" height="4"/><rect x="12" y="22" width="4" height="4"/><rect x="48" y="22" width="4" height="4"/><rect x="0" y="12" width="4" height="4"/><rect x="60" y="12" width="4" height="4"/></g></pattern></defs>
+    <rect width="1280" height="28" fill="url(#fairisle)"/>
+  </svg>
+
+  <header style="max-width: 1180px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 22px 32px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px">
+      <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="2" fill="#FFF6E5"/><rect x="4" y="3" width="8" height="3" fill="#B3261E"/><rect x="3" y="6" width="10" height="2" fill="#FFF6E5"/><rect x="4" y="8" width="8" height="4" fill="#F6D3B5"/><rect x="5" y="9" width="2" height="1" fill="#14213D"/><rect x="9" y="9" width="2" height="1" fill="#14213D"/><rect x="3" y="12" width="10" height="3" fill="#FFF6E5"/><rect x="7" y="12" width="2" height="1" fill="#B3261E"/></svg>
+      <span style="font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 26px; display: flex; align-items: center; gap: 8px">Santa <span style="background: #0078D4; color: #FFFFFF; padding: 1px 9px; border: 3px solid #14213D; box-shadow: 3px 3px 0 #14213D">Observable</span> Factory</span>
+    </a>
+    <nav class="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 26px; margin-left: auto">
+      <a href="Main.dc.html" style="color: #F5C043">Write a letter</a>
+      <a href="Tracking.dc.html">Track</a>
+      <a href="Gallery.dc.html">Gifts delivered</a>
+      <a href="Ops.dc.html">North Pole Ops</a>
+    </nav>
+  </header>
+
+  <svg viewBox="0 0 1280 60" preserveAspectRatio="none" style="display: block; width: 100%; height: 60px; overflow: visible" aria-hidden="true">
+    <defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <path d="M0 14 Q160 44 320 14 T640 14 T960 14 T1280 14" fill="none" stroke="#14213D" stroke-width="2"/>
+    <g filter="url(#glow)">
+      <rect x="76" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="80" cy="38" rx="7" ry="10" fill="#F5C043"/>
+      <rect x="236" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="240" cy="40" rx="7" ry="10" fill="#5FD39A"/>
+      <rect x="396" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="400" cy="38" rx="7" ry="10" fill="#7FB2FF"/>
+      <rect x="556" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="560" cy="40" rx="7" ry="10" fill="#F5C043"/>
+      <rect x="716" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="720" cy="38" rx="7" ry="10" fill="#FF7A59"/>
+      <rect x="876" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="880" cy="40" rx="7" ry="10" fill="#5FD39A"/>
+      <rect x="1036" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="1040" cy="38" rx="7" ry="10" fill="#F5C043"/>
+      <rect x="1196" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="1200" cy="40" rx="7" ry="10" fill="#7FB2FF"/>
+    </g>
+  </svg>
+
+  <main style="max-width: 1180px; width: 100%; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 0; display: flex; flex-direction: column; gap: 88px">
+
+    <section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; position: relative">
+      <svg class="sleigh" width="300" height="90" viewBox="0 0 60 18" shape-rendering="crispEdges" style="position: absolute; left: 50%; margin-left: -150px; top: -8px; opacity: 0.95" aria-hidden="true">
+        <g fill="#5A3A1E"><rect x="2" y="7" width="2" height="2"/><rect x="4" y="6" width="5" height="3"/><rect x="5" y="9" width="1" height="3"/><rect x="8" y="9" width="1" height="3"/><rect x="4" y="3" width="1" height="3"/><rect x="2" y="3" width="2" height="1"/><rect x="12" y="7" width="2" height="2"/><rect x="14" y="6" width="5" height="3"/><rect x="15" y="9" width="1" height="3"/><rect x="18" y="9" width="1" height="3"/><rect x="14" y="3" width="1" height="3"/><rect x="12" y="3" width="2" height="1"/><rect x="22" y="7" width="2" height="2"/><rect x="24" y="6" width="5" height="3"/><rect x="25" y="9" width="1" height="3"/><rect x="28" y="9" width="1" height="3"/><rect x="24" y="3" width="1" height="3"/><rect x="22" y="3" width="2" height="1"/></g>
+        <rect x="1" y="7" width="1" height="1" fill="#E4553B"/>
+        <rect x="9" y="8" width="25" height="1" fill="#14213D"/>
+        <g><rect x="34" y="6" width="16" height="6" fill="#B3261E"/><rect x="33" y="8" width="1" height="4" fill="#B3261E"/><rect x="50" y="4" width="2" height="8" fill="#B3261E"/><rect x="36" y="12" width="16" height="1" fill="#F5C043"/><rect x="34" y="13" width="2" height="1" fill="#F5C043"/><rect x="37" y="2" width="4" height="4" fill="#1F5B3A"/><rect x="42" y="3" width="3" height="3" fill="#F5C043"/><rect x="46" y="2" width="4" height="4" fill="#7FB2FF"/></g>
+        <g><rect x="39" y="0" width="3" height="3" fill="#F6D3B5"/><rect x="39" y="-1" width="3" height="1" fill="#B3261E"/><rect x="39" y="3" width="3" height="3" fill="#B3261E"/><rect x="40" y="3" width="2" height="2" fill="#FFF6E5"/></g>
+      </svg>
+
+      <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 26px; padding-top: 84px">
+        <p style="margin: 0; font-family: 'Pixelify Sans', monospace; font-size: 16px; letter-spacing: 0.08em; color: #F5C043">★ NORTH POLE · DECEMBER 2026 ★</p>
+        <h1 style="font-size: 72px; line-height: 0.98; text-shadow: 4px 4px 0 #1F5B3A">Dear Santa, this year I wish for…</h1>
+        <p style="margin: 0; font-size: 19px; line-height: 1.5; font-weight: 500; max-width: 520px">Write it in your own words. An elf reads your letter, the workshop paints your gift, and a sleigh takes it out — and you can watch every single step.</p>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 560px; padding: 4px">
+          <div class="patch green" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; font-weight: 700; color: #F5C043">1 284</span>
+            <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em">letters today</span>
+          </div>
+          <div class="patch green" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; font-weight: 700; color: #F5C043">37</span>
+            <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em">in the workshop</span>
+          </div>
+          <div class="patch green" style="padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+            <span style="font-family: 'Pixelify Sans', monospace; font-size: 36px; font-weight: 700; color: #F5C043">118</span>
+            <span style="font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em">sleighs departed</span>
+          </div>
+        </div>
+      </div>
+
+      <form style="flex: 1 1 440px; max-width: 560px; min-width: 0; box-sizing: border-box; margin-top: 56px; background: #FFF6E5; color: #14213D; border: 6px solid #1F5B3A; box-shadow: 10px 10px 0 #7A1A14; padding: 30px; display: flex; flex-direction: column; gap: 18px; position: relative">
+        <svg width="120" height="28" viewBox="0 0 30 7" shape-rendering="crispEdges" style="position: absolute; top: -20px; left: 50%; margin-left: -60px" aria-hidden="true"><rect x="0" y="0" width="30" height="7" fill="#B3261E"/><g fill="#FFF6E5"><rect x="2" y="0" width="2" height="7"/><rect x="8" y="0" width="2" height="7"/><rect x="14" y="0" width="2" height="7"/><rect x="20" y="0" width="2" height="7"/><rect x="26" y="0" width="2" height="7"/></g></svg>
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 4px">
+          <h2 style="font-size: 30px; color: #B3261E">Your letter</h2>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 15px; color: #1F5B3A">No. 4711</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="letter" style="font-size: 14px; font-weight: 800">Dear Santa…</label>
+          <textarea id="letter" rows="7" placeholder="This year I would really love a red bicycle with a bell, because my old one is too small. I promise to ride it to school." style="box-sizing: border-box; width: 100%; resize: vertical; padding: 14px 16px; border: 3px solid #14213D; background: #FFFFFF; color: #14213D; line-height: 1.5; font-size: 15px"></textarea>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label for="name" style="font-size: 14px; font-weight: 800">First name <span style="font-weight: 500; color: #6B7280">(optional)</span></label>
+            <input id="name" type="text" placeholder="Zosia" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #14213D; background: #FFFFFF; color: #14213D">
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label for="country" style="font-size: 14px; font-weight: 800">Country</label>
+            <select id="country" style="box-sizing: border-box; width: 100%; padding: 12px 14px; border: 3px solid #14213D; background: #FFFFFF; color: #14213D">
+              <option>Poland</option><option>Germany</option><option>United Kingdom</option><option>Norway</option><option>United States</option><option>Somewhere else</option>
+            </select>
+          </div>
+        </div>
+        <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700"><input type="checkbox" checked style="width: 18px; height: 18px"> I have been nice this year (mostly)</label>
+        <button type="submit" style="min-height: 56px; border: 3px solid #14213D; box-shadow: 4px 4px 0 #14213D; background: #B3261E; color: #FFF6E5; font-family: 'Pixelify Sans', monospace; font-weight: 700; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px">
+          Send to the North Pole
+          <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="#FFF6E5" aria-hidden="true"><rect x="0" y="4" width="7" height="2"/><rect x="5" y="2" width="2" height="2"/><rect x="7" y="4" width="2" height="2"/><rect x="5" y="6" width="2" height="2"/></svg>
+        </button>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #4B5563">We keep only your first name and country. An elf (an AI) reads the letter and the workshop paints the gift — nothing real is shipped, and every gift appears in the public gallery.</p>
+      </form>
+    </section>
+
+    <figure class="patch" style="margin: 0 4px; height: 440px; overflow: hidden; background: #14213D; position: relative">
+      <img src="assets/hero-workshop.png" alt="Santa's sleigh flying over the North Pole elf workshop at night" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center">
+      <figcaption style="position: absolute; right: 24px; bottom: 24px; max-width: 360px; background: #FFF6E5; color: #14213D; border: 4px solid #14213D; box-shadow: 6px 6px 0 #1F5B3A; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; letter-spacing: 0.08em; color: #B3261E">TONIGHT AT THE NORTH POLE</span>
+        <strong style="font-size: 18px; font-weight: 800">3 sleighs in the air, 37 gifts on the easels</strong>
+        <span style="font-size: 13px; color: #4B5563">Next departure 18:00 for EU-North. Watch it live in North Pole Ops.</span>
+      </figcaption>
+    </figure>
+
+    <section style="display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+        <h2 style="font-size: 44px; text-shadow: 3px 3px 0 #1F5B3A">How the factory works</h2>
+        <a href="Ops.dc.html" style="font-weight: 800; color: #F5C043">Watch it live in North Pole Ops →</a>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+        <li class="patch green" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="8" height="6" fill="#FFF6E5"/><rect x="2" y="3" width="6" height="1" fill="#B3261E"/><rect x="3" y="4" width="4" height="1" fill="#B3261E"/><rect x="4" y="5" width="2" height="1" fill="#B3261E"/></svg>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; color: #F5C043">01</span>
+          <strong style="font-size: 17px; font-weight: 800">Letter received</strong>
+          <span style="font-size: 14px; line-height: 1.45">Your words land in the mailroom and get a number.</span>
+        </li>
+        <li class="patch green" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="0" width="4" height="2" fill="#1F5B3A"/><rect x="2" y="2" width="6" height="1" fill="#B3261E"/><rect x="3" y="3" width="4" height="3" fill="#F6D3B5"/><rect x="4" y="4" width="1" height="1" fill="#14213D"/><rect x="6" y="4" width="1" height="1" fill="#14213D"/><rect x="2" y="6" width="6" height="4" fill="#5FD39A"/><rect x="0" y="6" width="2" height="2" fill="#F6D3B5"/><rect x="8" y="6" width="2" height="2" fill="#F6D3B5"/></svg>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; color: #F5C043">02</span>
+          <strong style="font-size: 17px; font-weight: 800">An elf reads it</strong>
+          <span style="font-size: 14px; line-height: 1.45">Works out the gift you mean and whether you were nice.</span>
+        </li>
+        <li class="patch green" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="8" width="2" height="2" fill="#F5C043"/><rect x="3" y="6" width="2" height="2" fill="#FFF6E5"/><rect x="5" y="4" width="2" height="2" fill="#FFF6E5"/><rect x="7" y="2" width="2" height="2" fill="#FFF6E5"/><rect x="8" y="0" width="2" height="2" fill="#B3261E"/></svg>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; color: #F5C043">03</span>
+          <strong style="font-size: 17px; font-weight: 800">Workshop paints it</strong>
+          <span style="font-size: 14px; line-height: 1.45">Elf agents paint your gift and put it on the shelf.</span>
+        </li>
+        <li class="patch green" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="4" width="8" height="5" fill="#B3261E"/><rect x="4" y="4" width="2" height="5" fill="#F5C043"/><rect x="1" y="5" width="8" height="1" fill="#F5C043"/><rect x="2" y="2" width="2" height="2" fill="#F5C043"/><rect x="6" y="2" width="2" height="2" fill="#F5C043"/><rect x="4" y="3" width="2" height="1" fill="#F5C043"/></svg>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; color: #F5C043">04</span>
+          <strong style="font-size: 17px; font-weight: 800">Packed on a sleigh</strong>
+          <span style="font-size: 14px; line-height: 1.45">Sleighs leave every 10 minutes, or sooner when full.</span>
+        </li>
+        <li class="patch green" style="padding: 20px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="40" height="40" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="1" width="2" height="1" fill="#B3261E"/><rect x="3" y="2" width="4" height="1" fill="#B3261E"/><rect x="2" y="3" width="6" height="1" fill="#B3261E"/><rect x="1" y="4" width="8" height="1" fill="#B3261E"/><rect x="2" y="5" width="6" height="4" fill="#FFF6E5"/><rect x="4" y="7" width="2" height="2" fill="#14213D"/><rect x="7" y="0" width="1" height="2" fill="#F5C043"/></svg>
+          <span style="font-family: 'Pixelify Sans', monospace; font-size: 14px; color: #F5C043">05</span>
+          <strong style="font-size: 17px; font-weight: 800">Delivered</strong>
+          <span style="font-size: 14px; line-height: 1.45">Santa lands, your gift joins the gallery with your name.</span>
+        </li>
+      </ol>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 28px">
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px">
+        <h2 style="font-size: 44px; text-shadow: 3px 3px 0 #1F5B3A">Fresh off the sleigh</h2>
+        <a href="Gallery.dc.html" style="font-weight: 800; color: #F5C043">See all 3 912 gifts →</a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding: 4px">
+        <article style="background: #FFF6E5; color: #14213D; border: 4px solid #14213D; box-shadow: 6px 6px 0 #1F5B3A; display: flex; flex-direction: column">
+          <img src="assets/gift-bicycle.png" alt="Painted gift: a red bicycle with a bell" style="display: block; aspect-ratio: 1 / 1; width: calc(100% - 20px); margin: 10px; object-fit: cover; border: 3px solid #14213D">
+          <div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+            <strong style="font-size: 16px; font-weight: 800">Red bicycle with a bell</strong>
+            <span style="font-size: 13px; color: #4B5563">for Zosia · Poland · sleigh SL-0118</span>
+          </div>
+        </article>
+        <article style="background: #FFF6E5; color: #14213D; border: 4px solid #14213D; box-shadow: 6px 6px 0 #1F5B3A; display: flex; flex-direction: column">
+          <img src="assets/gift-raccoon.png" alt="Painted gift: a plush raccoon in an Azure gi" style="display: block; aspect-ratio: 1 / 1; width: calc(100% - 20px); margin: 10px; object-fit: cover; border: 3px solid #14213D">
+          <div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+            <strong style="font-size: 16px; font-weight: 800">An Azure ninja raccoon plush</strong>
+            <span style="font-size: 13px; color: #4B5563">for Hania · Poland · sleigh SL-0118</span>
+          </div>
+        </article>
+        <article style="background: #FFF6E5; color: #14213D; border: 4px solid #14213D; box-shadow: 6px 6px 0 #1F5B3A; display: flex; flex-direction: column">
+          <img src="assets/gift-robot-dino.png" alt="Painted gift: a green robot dinosaur" style="display: block; aspect-ratio: 1 / 1; width: calc(100% - 20px); margin: 10px; object-fit: cover; border: 3px solid #14213D">
+          <div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+            <strong style="font-size: 16px; font-weight: 800">Robot dinosaur that roars</strong>
+            <span style="font-size: 13px; color: #4B5563">for Ola · Poland · sleigh SL-0117</span>
+          </div>
+        </article>
+        <article style="background: #FFF6E5; color: #14213D; border: 4px solid #14213D; box-shadow: 6px 6px 0 #1F5B3A; display: flex; flex-direction: column">
+          <img src="assets/gift-dragon-books.png" alt="Painted gift: a dragon on a stack of dragon books" style="display: block; aspect-ratio: 1 / 1; width: calc(100% - 20px); margin: 10px; object-fit: cover; border: 3px solid #14213D">
+          <div style="padding: 4px 16px 16px; display: flex; flex-direction: column; gap: 4px">
+            <strong style="font-size: 16px; font-weight: 800">Every book about dragons</strong>
+            <span style="font-size: 13px; color: #4B5563">for Ingrid · Norway · sleigh SL-0117</span>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer style="margin-top: 88px">
+    <div style="max-width: 1180px; margin: 0 auto; box-sizing: border-box; padding: 0 32px 24px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; font-size: 13px; font-weight: 700">
+      <span>A demo factory for the Festive Tech Calendar 2026 · runs on Azure · every gift is painted by AI</span>
+      <span style="display: flex; gap: 20px"><a href="Ops.dc.html">Status</a><a href="Gallery.dc.html">Gallery</a><a href="#top">Source on GitHub</a></span>
+    </div>
+    <div style="position: relative; height: 170px; overflow: hidden">
+      <img src="assets/fairisle-banner.png" alt="" aria-hidden="true" style="display: block; width: 100%; height: 170px; object-fit: cover; object-position: center 27%">
+      <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none">
+        <span class="glow" style="left: 6.5%; top: 88px"></span><span class="glow" style="left: 12.75%; top: 96px"></span><span class="glow" style="left: 19%; top: 88px"></span><span class="glow" style="left: 25.25%; top: 96px"></span><span class="glow" style="left: 31.5%; top: 88px"></span><span class="glow" style="left: 37.75%; top: 96px"></span><span class="glow" style="left: 44%; top: 88px"></span><span class="glow" style="left: 50.25%; top: 96px"></span><span class="glow" style="left: 56.5%; top: 88px"></span><span class="glow" style="left: 62.75%; top: 96px"></span><span class="glow" style="left: 69%; top: 88px"></span><span class="glow" style="left: 75.25%; top: 96px"></span><span class="glow" style="left: 81.5%; top: 88px"></span><span class="glow" style="left: 87.75%; top: 96px"></span><span class="glow" style="left: 94%; top: 88px"></span>
+      </div>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"yarn":{"editor":"color","default":"#B3261E","options":["#B3261E","#1F5B3A","#14213D","#7A1A14"]},"$preview":{"width":1280,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { yarn: this.props.yarn ?? '#B3261E' };
+  }
+}
+</script>
+</body>
+</html>
