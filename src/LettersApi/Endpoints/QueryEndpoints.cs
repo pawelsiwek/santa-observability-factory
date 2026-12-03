@@ -49,7 +49,7 @@ public static class QueryEndpoints
         var total = await conn.ExecuteScalarAsync<int>(new CommandDefinition($"select count(*) from factory.letters l {where}", args, cancellationToken: ct));
         var rows = (await conn.QueryAsync<GiftRow>(new CommandDefinition($"""
             select l.id as letter_id, case when l.nice = false then 'A lump of coal' else coalesce(l.gift_title, 'A wrapped present') end as gift_title, l.child_name, l.country, l.region, l.image_url, l.synthetic,
-                   l.delivered_at, l.on_time, l.sleigh_run_id, s.landed_at, s.gifts as run_gifts, s.scheduled_at, s.departed_at, s.eta_at
+                   l.delivered_at, l.on_time, coalesce(l.nice = false, false) as coal, l.sleigh_run_id, s.landed_at, s.gifts as run_gifts, s.scheduled_at, s.departed_at, s.eta_at
             from factory.letters l left join factory.sleigh_runs s on s.id = l.sleigh_run_id
             {where}
             order by l.delivered_at desc, l.id desc
@@ -63,7 +63,7 @@ public static class QueryEndpoints
                 ? (int)Math.Max(0, Math.Round((dep - sch).TotalMinutes)) : 0;
             return new SleighGroupDto(g.Key, f.Region, Time.Utc(f.LandedAt), f.RunGifts ?? g.Count(), late,
                 g.Select(r => new GiftDto(r.LetterId, r.GiftTitle, r.ChildName, Regions.CountryName(r.Country), r.Region, r.ImageUrl, r.Synthetic,
-                    Time.Utc(r.DeliveredAt), r.OnTime)).ToList());
+                    Time.Utc(r.DeliveredAt), r.OnTime, r.Coal)).ToList());
         }).ToList();
         return Results.Ok(new GiftPageDto(p, PageSize, total, groups));
     }
@@ -147,7 +147,7 @@ public static class QueryEndpoints
     }
 
     private sealed record GiftRow(string LetterId, string GiftTitle, string? ChildName, string Country, string Region, string? ImageUrl, bool Synthetic,
-        DateTime DeliveredAt, bool? OnTime, string? SleighRunId, DateTime? LandedAt, int? RunGifts, DateTime? ScheduledAt, DateTime? DepartedAt, DateTime? EtaAt);
+        DateTime DeliveredAt, bool? OnTime, bool Coal, string? SleighRunId, DateTime? LandedAt, int? RunGifts, DateTime? ScheduledAt, DateTime? DepartedAt, DateTime? EtaAt);
 
     private sealed record StatsRow(int LettersToday, int InWorkshop, int SleighsDepartedToday, int SleighsInAir, int GiftsDelivered, int Countries, int SleighRuns,
         double OnTimeRatio, DateTime? NextDepartureAt, string? NextDepartureRegion);

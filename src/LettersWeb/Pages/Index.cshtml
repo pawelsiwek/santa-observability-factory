@@ -160,7 +160,7 @@
             @foreach (var (gift, run) in Model.Fresh)
             {
                 <article class="fresh-card">
-                    <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle))" />
+                    <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle, Coal: gift.Coal))" />
                     <div class="txt">
                         <strong>@gift.GiftTitle</strong>
                         <span>for @Format.Name(gift.ChildName) · @Format.Country(gift.Country) · sleigh @run</span>

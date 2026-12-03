@@ -100,7 +100,7 @@ else
                 @foreach (var gift in group.Items)
                 {
                     <article class="card">
-                        <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle, Size: 512, Note: "Painting on its way"))" />
+                        <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle, Coal: gift.Coal, Size: 512, Note: gift.Coal ? null : "Painting on its way"))" />
                         <div class="meta">
                             <strong>@gift.GiftTitle</strong>
                             <span>for @Format.Name(gift.ChildName) · @Format.Country(gift.Country)</span>

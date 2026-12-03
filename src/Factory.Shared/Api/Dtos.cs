@@ -31,7 +31,8 @@ public sealed record LetterDto(
     bool? OnTime,
     IReadOnlyList<LetterEventDto> Events);
 
-public sealed record GiftDto(string LetterId, string GiftTitle, string? ChildName, string Country, string Region, string? ImageUrl, bool Synthetic, DateTimeOffset DeliveredAt, bool? OnTime);
+/// <summary>A delivered gift. <see cref="Coal"/> = naughty list (no picture, a lump of coal instead).</summary>
+public sealed record GiftDto(string LetterId, string GiftTitle, string? ChildName, string Country, string Region, string? ImageUrl, bool Synthetic, DateTimeOffset DeliveredAt, bool? OnTime, bool Coal = false);
 
 public sealed record SleighGroupDto(string SleighRunId, string Region, DateTimeOffset? LandedAt, int Gifts, int LateMinutes, IReadOnlyList<GiftDto> Items);
 
