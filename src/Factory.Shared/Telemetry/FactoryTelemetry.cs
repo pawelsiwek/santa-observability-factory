@@ -45,6 +45,11 @@ public static class FactoryTelemetry
                 .AddNpgsql())
             .WithMetrics(m => m
                 .AddMeter(MeterName)
+                // Built-in .NET meters (OTel semantic conventions), registered explicitly so the set is the same whatever
+                // exporter is on: http.server.* / kestrel.* (ASP.NET Core), http.client.* + dns.* (HttpClient), dotnet.* (runtime),
+                // db.client.connections.* (Npgsql pool — F6). The Azure Monitor distro adds most of these itself; OTLP does not.
+                .AddMeter("Microsoft.AspNetCore.Hosting", "Microsoft.AspNetCore.Server.Kestrel", "Microsoft.AspNetCore.Routing",
+                          "System.Net.Http", "System.Net.NameResolution", "System.Runtime", "Npgsql")
                 .AddView("time_to_delivery_seconds", new ExplicitBucketHistogramConfiguration { Boundaries = [60, 120, 300, 600, 900, 1200, 1800, 2700, 3600, 7200] })
                 .AddView("sleigh_departure_delay_seconds", new ExplicitBucketHistogramConfiguration { Boundaries = [0, 30, 60, 120, 300, 600, 1200] })
                 .AddView("sleigh_load_factor", new ExplicitBucketHistogramConfiguration { Boundaries = [0.1, 0.25, 0.5, 0.75, 0.9, 1.0] }));
@@ -97,8 +102,6 @@ public static class FactoryTelemetry
         o.Protocol = OpenTelemetry.Exporter.OtlpExportProtocol.HttpProtobuf;
         if (!string.IsNullOrEmpty(token)) o.Headers = $"Authorization=Api-Token {token}";
     }
-
-    private static MeterProviderBuilder AddRuntimeInstrumentationIfAvailable(this MeterProviderBuilder b) => b.AddMeter("System.Runtime");
 
     /// <summary>
     /// Start the consumer span for one message. The Service Bus processor span (Activity.Current) already carries a link to the
