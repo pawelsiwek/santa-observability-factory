@@ -17,7 +17,7 @@ function setStale(on) {
 
 function updateCountdown() {
   const badge = live?.querySelector('[data-badge][data-eta]');
-  if (!badge) return;
+  if (!badge || !badge.dataset.eta) return; // no ETA until the sleigh departs
   const mins = Math.max(0, Math.ceil((new Date(badge.dataset.eta).getTime() - Date.now()) / 60000));
   const when = mins <= 0 ? 'landing now' : `lands in ${mins} min`;
   badge.textContent = `${badge.dataset.ontime === '1' ? 'On time' : 'Running late'} · ${when}`;

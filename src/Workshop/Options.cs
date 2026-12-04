@@ -4,8 +4,10 @@ namespace Workshop;
 
 public sealed class WorkshopOptions
 {
-    public int ElfCount { get; init; } = Math.Max(1, Env.Int("ELF_COUNT", 4));
-    public double ProductionSeconds { get; init; } = Env.Double("PRODUCTION_SECONDS", 90);
+    public int ElfCount { get; init; } = Math.Max(1, Env.Int("ELF_COUNT", 8));
+    /// <summary>Elves reserved for real letters (gift-specs-priority).</summary>
+    public int PriorityElfCount { get; init; } = Math.Max(1, Env.Int("PRIORITY_ELF_COUNT", 2));
+    public double ProductionSeconds { get; init; } = Env.Double("PRODUCTION_SECONDS", 20);
     public double DefectRate { get; init; } = Env.Double("DEFECT_RATE", 0.03);
     public int ImageDailyCap { get; init; } = Env.Int("IMAGE_DAILY_CAP", 150);
     public int ImageBufferMb { get; init; } = Env.Int("WS_IMAGE_BUFFER_MB", 0);

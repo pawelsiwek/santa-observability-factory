@@ -10,18 +10,21 @@ using Workshop.Painting;
 
 namespace Workshop.Workers;
 
-/// <summary>queue gift-specs → (gpt-image-1 | cached pool) → Blob → queue finished-goods. ELF_COUNT concurrent elf agents.</summary>
-public sealed class GiftPainter(
+/// <summary>queue gift-specs → (image model | cached pool) → Blob → queue finished-goods. ELF_COUNT concurrent elf agents.</summary>
+public class GiftPainter(
     ServiceBusClient client, NpgsqlDataSource db, ImageBudget budget, GiftStore store, IServiceProvider services,
     WorkshopOptions options, ElfFloor floor, FactoryMetrics metrics, ILogger<GiftPainter> logger)
     : QueueWorker<GiftSpecReady>(client, logger)
 {
     private readonly ServiceBusSender _specs = client.CreateSender(Entities.GiftSpecsQueue);
+    private readonly ServiceBusSender _specsPriority = client.CreateSender(Entities.GiftSpecsPriorityQueue);
+    private ServiceBusSender SpecsFor(bool synthetic) => synthetic ? _specs : _specsPriority;
     private readonly ServiceBusSender _goods = client.CreateSender(Entities.FinishedGoodsQueue);
 
     protected override string Stage => "painted";
     protected override string EntityPath => Entities.GiftSpecsQueue;
     protected override int Concurrency => options.ElfCount;
+    protected WorkshopOptions Options => options;
 
     protected override (string, string?, bool) Describe(GiftSpecReady m) => (m.LetterId, m.Region, m.Synthetic);
 
@@ -57,7 +60,7 @@ public sealed class GiftPainter(
             metrics.DefectRate.Record(1);
             await Event(conn, m.LetterId, LetterStatus.Defect, "Wobbly wheel — back to the easel.", ct);
             Logger.LogWarning("Letter {LetterId} defect at {Stage} in {Region}; re-queued", m.LetterId, Stage, region);
-            await _specs.SendMessageAsync(FactoryBus.ToMessage(m with { Attempt = m.Attempt + 1, OccurredAt = DateTimeOffset.UtcNow }, m.LetterId, m.Synthetic, region), ct);
+            await SpecsFor(m.Synthetic).SendMessageAsync(FactoryBus.ToMessage(m with { Attempt = m.Attempt + 1, OccurredAt = DateTimeOffset.UtcNow }, m.LetterId, m.Synthetic, region), ct);
             return Handled.Complete;
         }
 
@@ -102,7 +105,7 @@ public sealed class GiftPainter(
                 if (m.ImagePrompt != PromptTemplate.GenericGift)
                 {
                     await Event(conn, m.LetterId, LetterStatus.Defect, "content_filter", ct);
-                    await _specs.SendMessageAsync(FactoryBus.ToMessage(m with { ImagePrompt = PromptTemplate.GenericGift, GiftTitle = "A wrapped present", Attempt = m.Attempt + 1 }, m.LetterId, m.Synthetic, region), ct);
+                    await SpecsFor(m.Synthetic).SendMessageAsync(FactoryBus.ToMessage(m with { ImagePrompt = PromptTemplate.GenericGift, GiftTitle = "A wrapped present", Attempt = m.Attempt + 1 }, m.LetterId, m.Synthetic, region), ct);
                     return Handled.Complete;
                 }
                 await MarkCoalAsync(conn, m, region, ct);
@@ -141,4 +144,14 @@ public sealed class GiftPainter(
         conn.ExecuteAsync(new CommandDefinition("insert into factory.letter_events(letter_id, stage, detail) values (@id, @stage, @detail)", new { id, stage, detail }, cancellationToken: ct));
 
     private static string Format(TimeSpan t) => t.TotalMinutes >= 1 ? $"{(int)t.TotalMinutes} min {t.Seconds} s" : $"{Math.Max(1, t.Seconds)} s";
+}
+
+/// <summary>Same painter on gift-specs-priority: real children's letters get their own elves and never queue behind synthetic load.</summary>
+public sealed class PriorityGiftPainter(
+    ServiceBusClient client, NpgsqlDataSource db, ImageBudget budget, GiftStore store, IServiceProvider services,
+    WorkshopOptions options, ElfFloor floor, FactoryMetrics metrics, ILogger<GiftPainter> logger)
+    : GiftPainter(client, db, budget, store, services, options, floor, metrics, logger)
+{
+    protected override string EntityPath => Entities.GiftSpecsPriorityQueue;
+    protected override int Concurrency => Math.Max(1, Options.PriorityElfCount);
 }

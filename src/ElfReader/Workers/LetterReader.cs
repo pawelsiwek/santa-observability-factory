@@ -15,6 +15,8 @@ public sealed class LetterReader(
     : QueueWorker<LetterReceived>(client, logger)
 {
     private readonly ServiceBusSender _specs = client.CreateSender(Entities.GiftSpecsQueue);
+    private readonly ServiceBusSender _specsPriority = client.CreateSender(Entities.GiftSpecsPriorityQueue);
+    private ServiceBusSender SpecsFor(bool synthetic) => synthetic ? _specs : _specsPriority;
     private readonly ServiceBusSender _goods = client.CreateSender(Entities.FinishedGoodsQueue);
 
     protected override string Stage => "read";
@@ -39,7 +41,7 @@ public sealed class LetterReader(
         if (LetterStatus.AtOrBeyond(letter.Status, LetterStatus.Read))
         {
             if (letter.Status == LetterStatus.Read && letter.Nice == true && letter.GiftTitle is not null)
-                await _specs.SendMessageAsync(FactoryBus.ToMessage(new GiftSpecReady(m.LetterId, letter.GiftTitle, letter.GiftPrompt ?? letter.GiftTitle, true, m.Synthetic, DateTimeOffset.UtcNow, 0, letter.RealImage, m.Region), m.LetterId, m.Synthetic, m.Region), ct);
+                await SpecsFor(m.Synthetic).SendMessageAsync(FactoryBus.ToMessage(new GiftSpecReady(m.LetterId, letter.GiftTitle, letter.GiftPrompt ?? letter.GiftTitle, true, m.Synthetic, DateTimeOffset.UtcNow, 0, letter.RealImage, m.Region), m.LetterId, m.Synthetic, m.Region), ct);
             return Handled.Complete;
         }
 
@@ -79,7 +81,7 @@ public sealed class LetterReader(
 
         if (nice)
         {
-            await _specs.SendMessageAsync(FactoryBus.ToMessage(new GiftSpecReady(m.LetterId, title, prompt, true, m.Synthetic, DateTimeOffset.UtcNow, 0, letter.RealImage, m.Region), m.LetterId, m.Synthetic, m.Region), ct);
+            await SpecsFor(m.Synthetic).SendMessageAsync(FactoryBus.ToMessage(new GiftSpecReady(m.LetterId, title, prompt, true, m.Synthetic, DateTimeOffset.UtcNow, 0, letter.RealImage, m.Region), m.LetterId, m.Synthetic, m.Region), ct);
         }
         else
         {

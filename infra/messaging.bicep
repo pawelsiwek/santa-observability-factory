@@ -59,7 +59,7 @@ resource elfReaderSub 'Microsoft.ServiceBus/namespaces/topics/subscriptions@2024
   }
 }
 
-resource queues 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = [for q in [ 'gift-specs', 'finished-goods' ]: {
+resource queues 'Microsoft.ServiceBus/namespaces/queues@2024-01-01' = [for q in [ 'gift-specs', 'gift-specs-priority', 'finished-goods' ]: {
   parent: sb
   name: q
   properties: {

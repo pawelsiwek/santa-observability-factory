@@ -14,5 +14,8 @@ public static class Entities
     public const string LettersTopic = "letters";
     public const string ElfReaderSubscription = "elf-reader";
     public const string GiftSpecsQueue = "gift-specs";
+    /// <summary>Real (non-synthetic) letters: a child must never wait behind the load generator. Served first by the workshop.</summary>
+    public const string GiftSpecsPriorityQueue = "gift-specs-priority";
+    public static string GiftSpecsQueueFor(bool synthetic) => synthetic ? GiftSpecsQueue : GiftSpecsPriorityQueue;
     public const string FinishedGoodsQueue = "finished-goods";
 }

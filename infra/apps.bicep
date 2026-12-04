@@ -92,8 +92,9 @@ var appSpecific = {
     { name: 'ER_FAIL_RATE', value: '0' }
   ]
   workshop: [
-    { name: 'ELF_COUNT', value: '4' }
-    { name: 'PRODUCTION_SECONDS', value: '90' }
+    { name: 'ELF_COUNT', value: '8' }           // synthetic lane; 8 x (60/20) = 24 gifts/min per replica vs 20 letters/min
+    { name: 'PRIORITY_ELF_COUNT', value: '2' }  // real letters lane (gift-specs-priority)
+    { name: 'PRODUCTION_SECONDS', value: '20' }
     { name: 'DEFECT_RATE', value: '0.03' }
     { name: 'IMAGE_DAILY_CAP', value: '150' }
     { name: 'WS_IMAGE_BUFFER_MB', value: '0' }
@@ -159,7 +160,7 @@ var scale = {
           metadata: {
             namespace: names.serviceBus
             queueName: 'gift-specs'
-            messageCount: '20' // ~ ELF_COUNT x 5
+            messageCount: '40' // ~ ELF_COUNT x 5
           }
           identity: sbScalerAuth
         }
