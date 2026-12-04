@@ -1,0 +1,175 @@
+// Subscription-scope entry point. Creates both resource groups (and the budget) and deploys one stage
+// or all of them. tools/deploy.ps1 calls it once per stage (-Stage core|messaging|data|ai|apps|observability|agent),
+// because images must be built between `ai` and `apps` and the Postgres role created after `data`.
+// Every stage file derives names from infra/modules/naming.bicep, so a stage only needs the earlier
+// stages to exist — not their outputs.
+//
+//   az deployment sub create -l swedencentral -f infra/main.bicep -p infra/main.parameters.json -p stage=core ...
+targetScope = 'subscription'
+
+@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'observability', 'agent', 'all' ])
+@description('"all" deploys core→apps (+observability/agent if their flags are set) and assumes images already exist in ACR.')
+param stage string = 'all'
+
+param location string = 'swedencentral'
+param factoryResourceGroupName string = 'rg-santa-factory'
+param observabilityResourceGroupName string = 'rg-santa-observability'
+param tags object = {
+  workload: 'santa-observable-factory'
+  event: 'festive-tech-calendar-2026'
+}
+
+// deployer (Postgres Entra admin, blob + OpenAI data access for the tools/gen-*.ps1 scripts)
+param deployerObjectId string
+param deployerPrincipalName string
+@allowed([ 'User', 'ServicePrincipal', 'Group' ])
+param deployerPrincipalType string = 'User'
+
+// ai
+param aiLocation string = location
+param imageCapacity int = 2
+
+// apps
+param imageTag string = 'latest'
+param turnstileSiteKey string = ''
+@secure()
+param turnstileSecret string = ''
+@secure()
+@description('Required for the apps stage (deploy.ps1 generates one).')
+param elfWriterKey string = ''
+
+// observability / agent
+param deployObservabilityWithAll bool = false
+param deployAgentWithAll bool = false
+param deployServiceGroup bool = true
+param enableSli bool = false
+
+// budget
+param budgetAmount int = 100
+param budgetStartDate string = '2026-12-01'
+param budgetContactEmails array = []
+
+var run = {
+  core: stage == 'core' || stage == 'all'
+  messaging: stage == 'messaging' || stage == 'all'
+  data: stage == 'data' || stage == 'all'
+  ai: stage == 'ai' || stage == 'all'
+  apps: stage == 'apps' || stage == 'all'
+  observability: stage == 'observability' || (stage == 'all' && deployObservabilityWithAll)
+  agent: stage == 'agent' || (stage == 'all' && deployAgentWithAll)
+}
+
+resource factoryRg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+  name: factoryResourceGroupName
+  location: location
+  tags: tags
+}
+
+resource observabilityRg 'Microsoft.Resources/resourceGroups@2024-03-01' = {
+  name: observabilityResourceGroupName
+  location: location
+  tags: tags
+}
+
+module budget 'modules/budget.bicep' = if (run.core) {
+  name: 'santa-budget'
+  params: {
+    amount: budgetAmount
+    startDate: budgetStartDate
+    contactEmails: budgetContactEmails
+  }
+}
+
+module core 'core.bicep' = if (run.core) {
+  name: 'santa-core'
+  scope: factoryRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+  }
+}
+
+module messaging 'messaging.bicep' = if (run.messaging) {
+  name: 'santa-messaging'
+  scope: factoryRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+  }
+  dependsOn: [ core ]
+}
+
+module data 'data.bicep' = if (run.data) {
+  name: 'santa-data'
+  scope: factoryRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    deployerObjectId: deployerObjectId
+    deployerPrincipalName: deployerPrincipalName
+    deployerPrincipalType: deployerPrincipalType
+  }
+  dependsOn: [ core ]
+}
+
+module ai 'ai.bicep' = if (run.ai) {
+  name: 'santa-ai'
+  scope: factoryRg
+  params: {
+    aiLocation: aiLocation
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    deployerObjectId: deployerObjectId
+    deployerPrincipalType: deployerPrincipalType
+    imageCapacity: imageCapacity
+  }
+  dependsOn: [ core ]
+}
+
+module apps 'apps.bicep' = if (run.apps) {
+  name: 'santa-apps'
+  scope: factoryRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    imageTag: imageTag
+    turnstileSiteKey: turnstileSiteKey
+    turnstileSecret: turnstileSecret
+    elfWriterKey: elfWriterKey
+  }
+  dependsOn: [ core, messaging, data, ai ]
+}
+
+module observability 'observability.bicep' = if (run.observability) {
+  name: 'santa-observability'
+  scope: observabilityRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    deployServiceGroup: deployServiceGroup
+    enableSli: enableSli
+  }
+  dependsOn: [ apps ]
+}
+
+module agent 'agent.bicep' = if (run.agent) {
+  name: 'santa-agent'
+  scope: observabilityRg
+  params: {
+    agentLocation: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+  }
+  dependsOn: [ observability ]
+}
+
+output factoryResourceGroup string = factoryRg.name
+output observabilityResourceGroup string = observabilityRg.name
+output acrName string = run.core ? core!.outputs.acrName : ''
+output lettersWebUrl string = run.apps ? apps!.outputs.lettersWebUrl : ''
+output lettersApiUrl string = run.apps ? apps!.outputs.lettersApiUrl : ''

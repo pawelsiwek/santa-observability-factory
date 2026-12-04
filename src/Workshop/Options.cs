@@ -1,0 +1,20 @@
+using Factory.Shared;
+
+namespace Workshop;
+
+public sealed class WorkshopOptions
+{
+    public int ElfCount { get; init; } = Math.Max(1, Env.Int("ELF_COUNT", 4));
+    public double ProductionSeconds { get; init; } = Env.Double("PRODUCTION_SECONDS", 90);
+    public double DefectRate { get; init; } = Env.Double("DEFECT_RATE", 0.03);
+    public int ImageDailyCap { get; init; } = Env.Int("IMAGE_DAILY_CAP", 150);
+    public int ImageBufferMb { get; init; } = Env.Int("WS_IMAGE_BUFFER_MB", 0);
+    public int PoolSize { get; init; } = Math.Max(1, Env.Int(FactoryEnv.PoolSize, 200));
+    public string? OpenAiEndpoint { get; init; } = Env.Str(FactoryEnv.OpenAiEndpoint);
+    public string ImageDeployment { get; init; } = Env.Str(FactoryEnv.OpenAiImageDeployment, "gpt-image-1");
+    public string ImageApiVersion { get; init; } = Env.Str("OPENAI_IMAGE_API_VERSION", "2025-04-01-preview");
+    public bool Offline { get; init; } = Env.Bool(FactoryEnv.OpenAiOffline) || Env.Str(FactoryEnv.OpenAiEndpoint) is null;
+    public string? GiftsPublicBaseUrl { get; init; } = Env.Str(FactoryEnv.GiftsPublicBaseUrl)?.TrimEnd('/');
+    public TimeSpan BudgetBackoff { get; init; } = TimeSpan.FromSeconds(Env.Int("BUDGET_BACKOFF_SECONDS", 60));
+    public int MaxDefectRequeues { get; init; } = 2;
+}

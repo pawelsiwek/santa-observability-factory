@@ -1,0 +1,126 @@
+# Local factory on emulators: Postgres, Azurite, Service Bus emulator (+ SQL Edge), Aspire dashboard for OTLP.
+# AI runs offline (offline elf + cached pool) unless AZURE_OPENAI_ENDPOINT is exported and the containers can get a token.
+# Timings are compressed so a letter goes received → delivered in a few minutes.
+#
+#   docker compose up --build
+#   site      http://localhost:8080        api  http://localhost:5080/api/stats
+#   telemetry http://localhost:18888       (Aspire dashboard: traces, metrics, logs)
+
+x-common-env: &common-env
+  POSTGRES_CONNECTION: "Host=postgres;Database=factory;Username=factory;Password=factory"
+  SERVICEBUS_CONNECTION: "Endpoint=sb://servicebus-emulator;SharedAccessKeyName=RootManageSharedAccessKey;SharedAccessKey=SAS_KEY_VALUE;UseDevelopmentEmulator=true;"
+  # Azurite's well-known development account key (public, emulator only).
+  STORAGE_CONNECTION: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;"
+  GIFTS_PUBLIC_BASE_URL: "http://localhost:10000/devstoreaccount1"
+  AZURE_OPENAI_ENDPOINT: "${AZURE_OPENAI_ENDPOINT:-}"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://aspire-dashboard:18889"
+  OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+  DEADLINE_MIN: "45"
+  POOL_SIZE: "40"
+  ELF_WRITER_KEY: "local-elf-writer-key"
+  SLEIGH_INTERVAL_MIN: "2"
+  FLIGHT_MINUTES: "1/1.5/2"
+  ASPNETCORE_ENVIRONMENT: "Development"
+
+x-app: &app
+  restart: unless-stopped
+  depends_on:
+    postgres: { condition: service_healthy }
+    servicebus-emulator: { condition: service_started }
+    azurite: { condition: service_started }
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: factory
+      POSTGRES_USER: factory
+      POSTGRES_PASSWORD: factory
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d factory"]
+      interval: 3s
+      retries: 20
+
+  azurite:
+    image: mcr.microsoft.com/azure-storage/azurite:latest
+    command: azurite-blob --blobHost 0.0.0.0 --loose --skipApiVersionCheck
+    ports: ["10000:10000"]
+
+  sqledge:
+    image: mcr.microsoft.com/azure-sql-edge:latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Local-Emulator-Only-1"
+
+  servicebus-emulator:
+    image: mcr.microsoft.com/azure-messaging/servicebus-emulator:latest
+    volumes:
+      - ./local/servicebus-config.json:/ServiceBus_Emulator/ConfigFiles/Config.json:ro
+    environment:
+      SQL_SERVER: sqledge
+      MSSQL_SA_PASSWORD: "Local-Emulator-Only-1"
+      ACCEPT_EULA: "Y"
+    depends_on: [sqledge]
+    ports: ["5672:5672"]
+
+  aspire-dashboard:
+    image: mcr.microsoft.com/dotnet/aspire-dashboard:latest
+    environment:
+      DOTNET_DASHBOARD_UNSECURED_ALLOW_ANONYMOUS: "true"
+    ports: ["18888:18888"]
+
+  letters-api:
+    <<: *app
+    build: { context: ., dockerfile: src/LettersApi/Dockerfile }
+    image: letters-api
+    environment:
+      <<: *common-env
+    ports: ["5080:8080"]
+
+  letters-web:
+    restart: unless-stopped
+    build: { context: ., dockerfile: src/LettersWeb/Dockerfile }
+    image: letters-web
+    environment:
+      <<: *common-env
+      LETTERS_API_URL: "http://letters-api:8080"
+    depends_on: [letters-api]
+    ports: ["8080:8080"]
+
+  elf-reader:
+    <<: *app
+    build: { context: ., dockerfile: src/ElfReader/Dockerfile }
+    image: elf-reader
+    environment:
+      <<: *common-env
+
+  workshop:
+    <<: *app
+    build: { context: ., dockerfile: src/Workshop/Dockerfile }
+    image: workshop
+    environment:
+      <<: *common-env
+      ELF_COUNT: "4"
+      PRODUCTION_SECONDS: "20"
+      DEFECT_RATE: "0.03"
+      IMAGE_DAILY_CAP: "150"
+
+  logistics:
+    <<: *app
+    build: { context: ., dockerfile: src/Logistics/Dockerfile }
+    image: logistics
+    environment:
+      <<: *common-env
+      SLEIGH_CAPACITY: "40"
+
+  elf-writer:
+    <<: *app
+    build: { context: ., dockerfile: src/ElfWriter/Dockerfile }
+    image: elf-writer
+    environment:
+      <<: *common-env
+      LETTERS_API_URL: "http://letters-api:8080"
+      RATE_PER_MIN: "6"
+      SEED_HOURS: "24"
+      LOCAL_POOL_DIR: "/app/local-pool"

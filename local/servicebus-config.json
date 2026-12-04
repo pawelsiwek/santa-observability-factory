@@ -1,0 +1,23 @@
+{
+  "UserConfig": {
+    "Namespaces": [
+      {
+        "Name": "sbemulatorns",
+        "Queues": [
+          { "Name": "gift-specs", "Properties": { "DeadLetteringOnMessageExpiration": true, "DefaultMessageTimeToLive": "PT1H", "LockDuration": "PT2M", "MaxDeliveryCount": 5, "RequiresDuplicateDetection": false, "RequiresSession": false } },
+          { "Name": "finished-goods", "Properties": { "DeadLetteringOnMessageExpiration": true, "DefaultMessageTimeToLive": "PT1H", "LockDuration": "PT2M", "MaxDeliveryCount": 5, "RequiresDuplicateDetection": false, "RequiresSession": false } }
+        ],
+        "Topics": [
+          {
+            "Name": "letters",
+            "Properties": { "DefaultMessageTimeToLive": "PT1H", "RequiresDuplicateDetection": false },
+            "Subscriptions": [
+              { "Name": "elf-reader", "Properties": { "DeadLetteringOnMessageExpiration": true, "DefaultMessageTimeToLive": "PT1H", "LockDuration": "PT2M", "MaxDeliveryCount": 5, "RequiresSession": false } }
+            ]
+          }
+        ]
+      }
+    ],
+    "Logging": { "Type": "File" }
+  }
+}

@@ -1,0 +1,108 @@
+# Build, test, docker build for the six services; push images to ACR on main.
+# Deploy stays manual (pwsh tools/deploy.ps1).
+#
+# Push needs OIDC federation for a service principal with AcrPush on the registry:
+#   secrets: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID
+#   vars:    ACR_NAME (e.g. acrsanta<suffix>)
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: "true"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "true"
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore SantaObservableFactory.sln
+
+      - name: Build
+        run: dotnet build SantaObservableFactory.sln -c Release --no-restore
+
+      # The integration test starts Postgres + the Service Bus emulator in containers (Docker is on the runner).
+      - name: Test
+        run: dotnet test SantaObservableFactory.sln -c Release --no-build --logger "trx;LogFileName=test-results.trx" --results-directory TestResults
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: TestResults
+
+  images:
+    needs: build-test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # OIDC for azure/login
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: letters-web
+            project: LettersWeb
+          - service: letters-api
+            project: LettersApi
+          - service: elf-reader
+            project: ElfReader
+          - service: workshop
+            project: Workshop
+          - service: logistics
+            project: Logistics
+          - service: elf-writer
+            project: ElfWriter
+    env:
+      PUSH: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Docker build ${{ matrix.service }}
+        run: |
+          docker build \
+            --file src/${{ matrix.project }}/Dockerfile \
+            --tag ${{ matrix.service }}:${{ github.sha }} \
+            --label org.opencontainers.image.revision=${{ github.sha }} \
+            .
+
+      - name: Azure login (OIDC)
+        if: env.PUSH == 'true'
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Push to ACR
+        if: env.PUSH == 'true'
+        env:
+          ACR_NAME: ${{ vars.ACR_NAME }}
+        run: |
+          if [ -z "$ACR_NAME" ]; then echo "::error::Repository variable ACR_NAME is not set"; exit 1; fi
+          az acr login --name "$ACR_NAME"
+          registry="$ACR_NAME.azurecr.io"
+          short_sha="${GITHUB_SHA::7}"
+          for tag in "$short_sha" latest; do
+            docker tag "${{ matrix.service }}:${{ github.sha }}" "$registry/${{ matrix.service }}:$tag"
+            docker push "$registry/${{ matrix.service }}:$tag"
+          done

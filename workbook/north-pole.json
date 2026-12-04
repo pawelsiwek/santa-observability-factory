@@ -1,0 +1,497 @@
+{
+  "version": "Notebook/1.0",
+  "items": [
+    {
+      "type": 1,
+      "content": {
+        "json": "# North Pole \u2014 Santa Observable Factory\nLetters in, gifts out. Pipeline: letters-web \u2192 letters-api \u2192 [letters] \u2192 elf-reader \u2192 [gift-specs] \u2192 workshop \u2192 [finished-goods] \u2192 logistics."
+      },
+      "name": "title"
+    },
+    {
+      "type": 9,
+      "name": "parameters",
+      "content": {
+        "version": "KqlParameterItem/1.0",
+        "parameters": [
+          {
+            "id": "p-time",
+            "version": "KqlParameterItem/1.0",
+            "name": "TimeRange",
+            "label": "Time range",
+            "type": 4,
+            "isRequired": true,
+            "value": {
+              "durationMs": 14400000
+            },
+            "typeSettings": {
+              "selectableValues": [
+                {
+                  "durationMs": 1800000
+                },
+                {
+                  "durationMs": 3600000
+                },
+                {
+                  "durationMs": 14400000
+                },
+                {
+                  "durationMs": 43200000
+                },
+                {
+                  "durationMs": 86400000
+                },
+                {
+                  "durationMs": 259200000
+                },
+                {
+                  "durationMs": 604800000
+                }
+              ],
+              "allowCustom": true
+            }
+          },
+          {
+            "id": "p-sub",
+            "version": "KqlParameterItem/1.0",
+            "name": "Subscription",
+            "type": 6,
+            "isRequired": true,
+            "query": "summarize by subscriptionId\r\n| project value = strcat('/subscriptions/', subscriptionId), label = subscriptionId, selected = true",
+            "crossComponentResources": [
+              "value::selected"
+            ],
+            "typeSettings": {
+              "additionalResourceOptions": [],
+              "showDefault": false
+            },
+            "queryType": 1,
+            "resourceType": "microsoft.resourcegraph/resources"
+          },
+          {
+            "id": "p-law",
+            "version": "KqlParameterItem/1.0",
+            "name": "Workspace",
+            "label": "Log Analytics",
+            "type": 5,
+            "isRequired": true,
+            "multiSelect": false,
+            "query": "resources | where type =~ 'microsoft.operationalinsights/workspaces' and name =~ 'law-santa-factory' | project id",
+            "crossComponentResources": [
+              "{Subscription}"
+            ],
+            "typeSettings": {
+              "additionalResourceOptions": [
+                "value::1"
+              ],
+              "showDefault": false
+            },
+            "defaultValue": "value::1",
+            "queryType": 1,
+            "resourceType": "microsoft.resourcegraph/resources"
+          },
+          {
+            "id": "p-sb",
+            "version": "KqlParameterItem/1.0",
+            "name": "ServiceBus",
+            "label": "Service Bus",
+            "type": 5,
+            "isRequired": true,
+            "multiSelect": false,
+            "query": "resources | where type =~ 'microsoft.servicebus/namespaces' and resourceGroup =~ 'rg-santa-factory' | project id",
+            "crossComponentResources": [
+              "{Subscription}"
+            ],
+            "typeSettings": {
+              "additionalResourceOptions": [
+                "value::1"
+              ],
+              "showDefault": false
+            },
+            "defaultValue": "value::1",
+            "queryType": 1,
+            "resourceType": "microsoft.resourcegraph/resources"
+          },
+          {
+            "id": "p-apps",
+            "version": "KqlParameterItem/1.0",
+            "name": "ContainerApps",
+            "label": "Container Apps",
+            "type": 5,
+            "isRequired": true,
+            "multiSelect": true,
+            "query": "resources | where type =~ 'microsoft.app/containerapps' and resourceGroup =~ 'rg-santa-factory' | project id",
+            "crossComponentResources": [
+              "{Subscription}"
+            ],
+            "typeSettings": {
+              "additionalResourceOptions": [
+                "value::all"
+              ],
+              "showDefault": false
+            },
+            "defaultValue": "value::all",
+            "queryType": 1,
+            "resourceType": "microsoft.resourcegraph/resources",
+            "quote": "'",
+            "delimiter": ","
+          },
+          {
+            "id": "p-ai",
+            "version": "KqlParameterItem/1.0",
+            "name": "AiAccount",
+            "label": "AI Foundry account",
+            "type": 5,
+            "isRequired": true,
+            "multiSelect": false,
+            "query": "resources | where type =~ 'microsoft.cognitiveservices/accounts' and resourceGroup =~ 'rg-santa-factory' | project id",
+            "crossComponentResources": [
+              "{Subscription}"
+            ],
+            "typeSettings": {
+              "additionalResourceOptions": [
+                "value::1"
+              ],
+              "showDefault": false
+            },
+            "defaultValue": "value::1",
+            "queryType": 1,
+            "resourceType": "microsoft.resourcegraph/resources"
+          }
+        ]
+      }
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "let letters = toscalar(AppMetrics | where TimeGenerated > ago(1h) | where Name == \"letters_received_total\" | summarize sum(Sum));\nlet painted = toscalar(AppMetrics | where TimeGenerated > ago(1h) | where Name == \"production_throughput\" | summarize sum(Sum));\nlet delivered = AppMetrics | where TimeGenerated > ago(1h) | where Name == \"gifts_delivered_total\"\n  | summarize total = sum(Sum), onTime = sumif(Sum, tostring(Properties.on_time) =~ \"true\");\nlet throttled = toscalar(AppMetrics | where TimeGenerated > ago(1h) | where Name == \"openai_requests_total\" and tostring(Properties.status_code) == \"429\" | summarize sum(Sum));\ndelivered\n| project [\"Letters\"] = coalesce(letters, 0.0), [\"Gifts painted\"] = coalesce(painted, 0.0), [\"Delivered\"] = total,\n          [\"On-time %\"] = round(iff(total == 0, 100.0, 100.0 * onTime / total), 1), [\"OpenAI 429s\"] = coalesce(throttled, 0.0)",
+        "size": 4,
+        "title": "Last hour",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "table"
+      },
+      "name": "kpi"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name == \"letters_received_total\"\n| summarize Letters = sum(Sum) by bin(TimeGenerated, 1m), Synthetic = tostring(Properties.synthetic)\n| order by TimeGenerated asc",
+        "size": 0,
+        "title": "Letters per minute (synthetic vs real)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "letters-per-min",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppRequests\n| where AppRoleName in (\"letters-web\", \"letters-api\")\n| extend Class = case(toint(ResultCode) >= 500, \"5xx\", toint(ResultCode) >= 400, \"4xx\", \"2xx/3xx\")\n| summarize Requests = count() by bin(TimeGenerated, 1m), Class",
+        "size": 0,
+        "title": "letters-api / letters-web requests per minute by class",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "intake-5xx",
+      "customWidth": "50"
+    },
+    {
+      "type": 10,
+      "content": {
+        "chartId": "queue-depth",
+        "version": "MetricsItem/2.0",
+        "size": 0,
+        "chartType": 2,
+        "resourceType": "microsoft.servicebus/namespaces",
+        "metricScope": 0,
+        "resourceParameter": "ServiceBus",
+        "resourceIds": [
+          "{ServiceBus}"
+        ],
+        "timeContextFromParameter": "TimeRange",
+        "timeContext": {
+          "durationMs": 3600000
+        },
+        "metrics": [
+          {
+            "namespace": "microsoft.servicebus/namespaces",
+            "metric": "microsoft.servicebus/namespaces--ActiveMessages",
+            "aggregation": 4,
+            "splitBy": "EntityName"
+          }
+        ],
+        "title": "Queue depths (active messages)",
+        "gridSettings": {
+          "rowLimit": 10000
+        }
+      },
+      "name": "queue-depth",
+      "customWidth": "50"
+    },
+    {
+      "type": 10,
+      "content": {
+        "chartId": "dlq-depth",
+        "version": "MetricsItem/2.0",
+        "size": 0,
+        "chartType": 2,
+        "resourceType": "microsoft.servicebus/namespaces",
+        "metricScope": 0,
+        "resourceParameter": "ServiceBus",
+        "resourceIds": [
+          "{ServiceBus}"
+        ],
+        "timeContextFromParameter": "TimeRange",
+        "timeContext": {
+          "durationMs": 3600000
+        },
+        "metrics": [
+          {
+            "namespace": "microsoft.servicebus/namespaces",
+            "metric": "microsoft.servicebus/namespaces--DeadletteredMessages",
+            "aggregation": 4,
+            "splitBy": "EntityName"
+          }
+        ],
+        "title": "Dead-lettered messages",
+        "gridSettings": {
+          "rowLimit": 10000
+        }
+      },
+      "name": "dlq-depth",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name in (\"production_throughput\", \"gifts_painted_total\")\n| summarize Gifts = sum(Sum) by bin(TimeGenerated, 1m), Series = iff(Name == \"gifts_painted_total\", strcat(\"painted:\", tostring(Properties.source)), \"throughput\")",
+        "size": 0,
+        "title": "Workshop throughput (gifts / min) by source",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "throughput",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name in (\"elves_busy\", \"image_budget_used\", \"image_budget_cap\")\n| summarize Value = max(Max) by bin(TimeGenerated, 5m), Name",
+        "size": 0,
+        "title": "Elves busy / image budget used vs cap",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "elves",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name == \"gifts_delivered_total\"\n| summarize total = sum(Sum), onTime = sumif(Sum, tostring(Properties.on_time) =~ \"true\") by bin(TimeGenerated, 15m), Region = tostring(Properties.region)\n| project TimeGenerated, Region, OnTimePct = iff(total == 0, real(null), 100.0 * onTime / total)",
+        "size": 0,
+        "title": "On-time delivery % by region (15 min)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "on-time",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name in (\"sleigh_dispatches_total\", \"sleigh_departure_delay_seconds\")\n| summarize s = sum(Sum), m = max(Max) by bin(TimeGenerated, 10m), Name\n| project TimeGenerated, Name, Value = iff(Name == \"sleigh_dispatches_total\", s, m)",
+        "size": 0,
+        "title": "Sleigh dispatches and max departure delay (s)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "sleighs",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppMetrics\n| where Name == \"openai_requests_total\"\n| summarize Requests = sum(Sum) by bin(TimeGenerated, 1m), Series = strcat(tostring(Properties.deployment), \" \", tostring(Properties.status_code))",
+        "size": 0,
+        "title": "OpenAI requests by deployment and status code",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "openai-status",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "AppDependencies\n| where Target has \"openai.azure.com\"\n| summarize Throttled = countif(ResultCode == \"429\"), Failed = countif(Success == false) by bin(TimeGenerated, 1m), AppRoleName",
+        "size": 0,
+        "title": "OpenAI 429s seen as dependencies (per app)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "timechart"
+      },
+      "name": "openai-429-deps",
+      "customWidth": "50"
+    },
+    {
+      "type": 10,
+      "content": {
+        "chartId": "ai-capacity",
+        "version": "MetricsItem/2.0",
+        "size": 0,
+        "chartType": 2,
+        "resourceType": "microsoft.cognitiveservices/accounts",
+        "metricScope": 0,
+        "resourceParameter": "AiAccount",
+        "resourceIds": [
+          "{AiAccount}"
+        ],
+        "timeContextFromParameter": "TimeRange",
+        "timeContext": {
+          "durationMs": 3600000
+        },
+        "metrics": [
+          {
+            "namespace": "microsoft.cognitiveservices/accounts",
+            "metric": "microsoft.cognitiveservices/accounts--AzureOpenAIRequests",
+            "aggregation": 1,
+            "splitBy": "StatusCode"
+          }
+        ],
+        "title": "Azure OpenAI: processed / throttled requests",
+        "gridSettings": {
+          "rowLimit": 10000
+        }
+      },
+      "name": "ai-capacity",
+      "customWidth": "50"
+    },
+    {
+      "type": 10,
+      "content": {
+        "chartId": "restarts",
+        "version": "MetricsItem/2.0",
+        "size": 0,
+        "chartType": 2,
+        "resourceType": "microsoft.app/containerapps",
+        "metricScope": 0,
+        "resourceParameter": "ContainerApps",
+        "resourceIds": [
+          "{ContainerApps}"
+        ],
+        "timeContextFromParameter": "TimeRange",
+        "timeContext": {
+          "durationMs": 3600000
+        },
+        "metrics": [
+          {
+            "namespace": "microsoft.app/containerapps",
+            "metric": "microsoft.app/containerapps--RestartCount",
+            "aggregation": 1
+          }
+        ],
+        "title": "Restarts per app (Container Apps metric)",
+        "gridSettings": {
+          "rowLimit": 10000
+        }
+      },
+      "name": "restarts",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "ContainerAppSystemLogs_CL\n| where Reason_s in (\"BackOff\", \"ContainerTerminated\", \"ContainerCrashing\", \"ProbeFailed\") or Log_s has_any (\"OOMKilled\", \"exit code 137\", \"137\")\n| summarize Events = count() by bin(TimeGenerated, 5m), App = ContainerAppName_s, Reason = coalesce(Reason_s, \"OOM\")",
+        "size": 0,
+        "title": "Restarts / OOM kills per app (system logs)",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "barchart"
+      },
+      "name": "restarts-logs",
+      "customWidth": "50"
+    },
+    {
+      "type": 3,
+      "content": {
+        "version": "KqlItem/1.0",
+        "query": "ContainerAppSystemLogs_CL\n| where TimeGenerated > ago(1h)\n| summarize LastSeen = max(TimeGenerated), Events = count() by App = ContainerAppName_s, Revision = RevisionName_s\n| order by App asc, LastSeen desc",
+        "size": 0,
+        "title": "Active revisions and replicas",
+        "timeContextFromParameter": "TimeRange",
+        "queryType": 0,
+        "resourceType": "microsoft.operationalinsights/workspaces",
+        "crossComponentResources": [
+          "{Workspace}"
+        ],
+        "visualization": "table"
+      },
+      "name": "revisions"
+    }
+  ],
+  "isLocked": false,
+  "fallbackResourceIds": [
+    "Azure Monitor"
+  ],
+  "$schema": "https://github.com/Microsoft/Application-Insights-Workbooks/blob/master/schema/workbook.json"
+}

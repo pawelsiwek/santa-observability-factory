@@ -1,0 +1,95 @@
+﻿@inject LettersWebOptions Options
+@{
+    var nav = ViewData["Nav"] as string ?? "";
+    var bannerFooter = ViewData["BannerFooter"] is true;
+    var title = ViewData["Title"] as string;
+    var mainClass = ViewData["MainClass"] as string ?? "";
+    string? Current(string key) => nav == key ? "page" : null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(string.IsNullOrEmpty(title) ? "Santa Observable Factory" : title + " · Santa Observable Factory")</title>
+    <meta name="description" content="Write a letter to Santa and watch the North Pole factory read it, paint your gift and fly it out on a sleigh." />
+    <meta name="theme-color" content="#B3261E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@500;700;800&display=swap" />
+    <link rel="stylesheet" href="~/css/sweater.css" asp-append-version="true" />
+    <link rel="icon" href="~/favicon.ico" />
+    <script type="importmap"></script>
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+<div class="knit shell">
+    <div class="snow" aria-hidden="true">
+        <span class="flake" style="left:4%;animation-duration:13s;animation-delay:-2s"></span><span class="flake s" style="left:11%;animation-duration:17s;animation-delay:-9s"></span><span class="flake" style="left:19%;animation-duration:12s;animation-delay:-5s"></span><span class="flake s" style="left:27%;animation-duration:19s;animation-delay:-1s"></span><span class="flake" style="left:34%;animation-duration:14s;animation-delay:-11s"></span><span class="flake" style="left:42%;animation-duration:16s;animation-delay:-7s"></span><span class="flake s" style="left:51%;animation-duration:12s;animation-delay:-3s"></span><span class="flake" style="left:58%;animation-duration:18s;animation-delay:-13s"></span><span class="flake" style="left:66%;animation-duration:15s;animation-delay:-6s"></span><span class="flake s" style="left:73%;animation-duration:13s;animation-delay:-10s"></span><span class="flake" style="left:81%;animation-duration:17s;animation-delay:-4s"></span><span class="flake" style="left:88%;animation-duration:14s;animation-delay:-12s"></span><span class="flake s" style="left:95%;animation-duration:16s;animation-delay:-8s"></span>
+    </div>
+
+    <svg class="band" viewBox="0 0 1280 28" preserveAspectRatio="none" aria-hidden="true">
+        <defs><pattern id="fairisle" width="64" height="28" patternUnits="userSpaceOnUse"><rect width="64" height="28" fill="#1F5B3A"/><g fill="#FFF6E5"><rect x="28" y="2" width="8" height="8"/><rect x="20" y="10" width="8" height="8"/><rect x="36" y="10" width="8" height="8"/><rect x="28" y="18" width="8" height="8"/><rect x="12" y="2" width="4" height="4"/><rect x="48" y="2" width="4" height="4"/><rect x="12" y="22" width="4" height="4"/><rect x="48" y="22" width="4" height="4"/><rect x="0" y="12" width="4" height="4"/><rect x="60" y="12" width="4" height="4"/></g></pattern></defs>
+        <rect width="1280" height="28" fill="url(#fairisle)"/>
+    </svg>
+
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="Santa Observable Factory, home">
+            <svg width="40" height="40" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="5" y="1" width="6" height="2" fill="#FFF6E5"/><rect x="4" y="3" width="8" height="3" fill="#B3261E"/><rect x="3" y="6" width="10" height="2" fill="#FFF6E5"/><rect x="4" y="8" width="8" height="4" fill="#F6D3B5"/><rect x="5" y="9" width="2" height="1" fill="#14213D"/><rect x="9" y="9" width="2" height="1" fill="#14213D"/><rect x="3" y="12" width="10" height="3" fill="#FFF6E5"/><rect x="7" y="12" width="2" height="1" fill="#B3261E"/></svg>
+            <span class="brand-name">Santa <span class="brand-chip">Observable</span> Factory</span>
+        </a>
+        <nav class="nav" aria-label="Main">
+            <a href="/" aria-current="@Current("home")">Write a letter</a>
+            <a href="/track" aria-current="@Current("track")">Track</a>
+            <a href="/gifts" aria-current="@Current("gifts")">Gifts delivered</a>
+            <a href="/ops" aria-current="@Current("ops")">North Pole Ops</a>
+        </nav>
+    </header>
+
+    <svg class="lights" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <path d="M0 14 Q160 44 320 14 T640 14 T960 14 T1280 14" fill="none" stroke="#14213D" stroke-width="2"/>
+        <g filter="url(#glow)">
+            <rect x="76" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="80" cy="38" rx="7" ry="10" fill="#F5C043"/>
+            <rect x="236" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="240" cy="40" rx="7" ry="10" fill="#5FD39A"/>
+            <rect x="396" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="400" cy="38" rx="7" ry="10" fill="#7FB2FF"/>
+            <rect x="556" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="560" cy="40" rx="7" ry="10" fill="#F5C043"/>
+            <rect x="716" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="720" cy="38" rx="7" ry="10" fill="#FF7A59"/>
+            <rect x="876" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="880" cy="40" rx="7" ry="10" fill="#5FD39A"/>
+            <rect x="1036" y="24" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="1040" cy="38" rx="7" ry="10" fill="#F5C043"/>
+            <rect x="1196" y="26" width="8" height="6" fill="#14213D"/><ellipse class="bulb" cx="1200" cy="40" rx="7" ry="10" fill="#7FB2FF"/>
+        </g>
+    </svg>
+
+    <main id="main" class="main @mainClass">
+        @RenderBody()
+    </main>
+
+    @if (bannerFooter)
+    {
+        <footer class="site-footer site-footer--home">
+            <div class="footer-line">
+                <span>A demo factory for the Festive Tech Calendar 2026 · runs on Azure · every gift is painted by AI</span>
+                <span class="footer-links"><a href="/ops">Status</a><a href="/gifts">Gallery</a>@if (Options.SourceUrl is { } src)
+                    {<a href="@src" rel="noopener">Source on GitHub</a>}</span>
+            </div>
+            <div class="footer-banner">
+                <img src="~/img/fairisle-band.webp" alt="" aria-hidden="true" width="1536" height="204" loading="lazy" decoding="async" />
+                <div class="glows" aria-hidden="true">
+                    <span class="glow" style="left:6.5%;top:88px"></span><span class="glow" style="left:12.75%;top:96px"></span><span class="glow" style="left:19%;top:88px"></span><span class="glow" style="left:25.25%;top:96px"></span><span class="glow" style="left:31.5%;top:88px"></span><span class="glow" style="left:37.75%;top:96px"></span><span class="glow" style="left:44%;top:88px"></span><span class="glow" style="left:50.25%;top:96px"></span><span class="glow" style="left:56.5%;top:88px"></span><span class="glow" style="left:62.75%;top:96px"></span><span class="glow" style="left:69%;top:88px"></span><span class="glow" style="left:75.25%;top:96px"></span><span class="glow" style="left:81.5%;top:88px"></span><span class="glow" style="left:87.75%;top:96px"></span><span class="glow" style="left:94%;top:88px"></span>
+                </div>
+            </div>
+        </footer>
+    }
+    else
+    {
+        <footer class="site-footer">
+            <div class="footer-line"><span>A demo factory for the Festive Tech Calendar 2026 · runs on Azure · every gift is painted by AI</span></div>
+            <svg class="band" viewBox="0 0 1280 28" preserveAspectRatio="none" aria-hidden="true"><rect width="1280" height="28" fill="url(#fairisle)"/></svg>
+        </footer>
+    }
+</div>
+<script type="module" src="~/js/time.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": { "value": "swedencentral" },
+    "factoryResourceGroupName": { "value": "rg-santa-factory" },
+    "observabilityResourceGroupName": { "value": "rg-santa-observability" },
+    "aiLocation": { "value": "swedencentral" },
+    "imageCapacity": { "value": 2 },
+    "turnstileSiteKey": { "value": "" },
+    "deployObservabilityWithAll": { "value": false },
+    "deployAgentWithAll": { "value": false },
+    "deployServiceGroup": { "value": true },
+    "enableSli": { "value": false },
+    "budgetAmount": { "value": 100 },
+    "budgetStartDate": { "value": "2026-12-01" },
+    "budgetContactEmails": { "value": [] }
+  }
+}

@@ -1,0 +1,141 @@
+@page "/track/{id?}"
+@model TrackModel
+@{
+    ViewData["Nav"] = "track";
+    var l = Model.Letter;
+    ViewData["Title"] = l is null ? "Track your letter" : $"Letter No. {Model.ShortNo}";
+    var bad = Request.Query["bad"] == "1";
+}
+
+<form class="lookup" method="get" action="/track" role="search">
+    <div class="field">
+        <label for="no">Letter number</label>
+        <input id="no" name="id" type="text" value="@(Model.Id ?? "")" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="40" placeholder="01JF…" aria-describedby="@(bad ? "no-err" : null)" />
+    </div>
+    <button type="submit" class="btn btn-gold">Find my letter</button>
+    @if (bad)
+    {
+        <p class="field-error" id="no-err" style="flex-basis:100%;color:var(--gold)">That does not look like a letter number. It is the long code at the end of your tracking link.</p>
+    }
+</form>
+
+@if (string.IsNullOrEmpty(Model.Id))
+{
+    <section class="track">
+        <div class="track-main">
+            <h1 class="shadow-green" style="font-size:52px;line-height:1">Where is my letter?</h1>
+            <p class="lead">Every letter gets a number the moment it lands in the mailroom. Type it above to follow it through the factory — the elf reading it, the workshop painting your gift and the sleigh flying it out.</p>
+            <p class="lead">Lost your number? No worries: every delivered gift also appears in the <a href="/gifts" style="color:var(--gold);font-weight:800">gallery</a> with your first name.</p>
+        </div>
+        <figure class="patch lookup-art" style="flex:1 1 360px">
+            <img src="~/img/sleigh-side.webp" width="960" height="640" alt="Santa's sleigh pulled by four reindeer, knitted into a red sweater" loading="lazy" decoding="async" />
+        </figure>
+    </section>
+}
+else if (Model.IsMissing)
+{
+    <div class="notice" role="status">
+        <div><strong>We could not find letter @Model.Id</strong>Maybe a letter number got a typo, or the letter is older than 30 days (the elves tidy the mailroom every month). <a href="/" style="color:var(--green);font-weight:800">Write a new one?</a></div>
+    </div>
+}
+else if (Model.ApiDown || l is null)
+{
+    <div id="track-live" data-id="@Model.Id" data-sig="">
+        <partial name="_ApiDown" model="@(" We cannot reach the mailroom right now. Your letter is safe — this page will try again by itself every few seconds.")" />
+    </div>
+}
+else
+{
+    var badge = Model.Badge;
+    var flying = l.Status == LetterStatus.Shipped && l.ExpectedLandingAt is not null;
+    string? etaIso = flying ? l.ExpectedLandingAt!.Value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
+    string? onTime = flying ? (l.ExpectedLandingAt <= l.DeadlineAt ? "1" : "0") : null;
+    <div id="track-live" data-id="@l.Id" data-sig="@($"{l.Status}|{l.Events.Count}")" data-status="@l.Status">
+        @if (Model.JustSent)
+        {
+            <p class="notice" role="status" style="margin-bottom:28px"><span><strong>Your letter is on its way!</strong>Keep this page open (or bookmark it) to follow every step. Your letter number is <span class="mono" style="font-family:var(--pixel)">@l.Id</span>.</span></p>
+        }
+        <section class="track">
+            <div class="track-main">
+                <div class="track-title">
+                    <h1>@Model.Headline</h1>
+                    <span class="pill @badge.Css" data-badge data-eta="@etaIso" data-ontime="@onTime">@badge.Text</span>
+                </div>
+                <p class="lead">
+                    Written by @Format.Name(l.ChildName) from @Format.Country(l.Country) at @Format.Time(l.ReceivedAt).
+                    @Model.Summary
+                </p>
+
+                <ol class="timeline" aria-label="Letter timeline">
+                    @foreach (var row in Model.Rows)
+                    {
+                        var css = row.State switch { TrackModel.RowState.Pending => "row pending", TrackModel.RowState.Current => "row current", TrackModel.RowState.Note => "row note", _ => "row" };
+                        <li class="@css" aria-current="@(row.State == TrackModel.RowState.Current ? "step" : null)">
+                            <span class="t">@row.When</span>
+                            @switch (row.State)
+                            {
+                                case TrackModel.RowState.Done:
+                                    <span class="mark done"><svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" fill="#14213D" aria-hidden="true"><rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/></svg></span>
+                                    break;
+                                case TrackModel.RowState.Current:
+                                    <span class="mark pulse"><svg width="18" height="18" viewBox="0 0 9 6" shape-rendering="crispEdges" fill="#14213D" aria-hidden="true"><rect x="1" y="2" width="5" height="2"/><rect x="0" y="3" width="1" height="1"/><rect x="6" y="1" width="1" height="3"/><rect x="2" y="4" width="5" height="1"/><rect x="3" y="0" width="1" height="2"/></svg></span>
+                                    break;
+                                case TrackModel.RowState.Note:
+                                    <span class="mark warn"><svg width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges" fill="#14213D" aria-hidden="true"><rect x="3" y="0" width="1" height="4"/><rect x="3" y="5" width="1" height="1"/></svg></span>
+                                    break;
+                                default:
+                                    <span class="mark todo"></span>
+                                    break;
+                            }
+                            <div class="what"><strong>@row.Title</strong>@if (row.Text.Length > 0)
+                                {<span>@Html.Raw(row.Text)</span>}</div>
+                        </li>
+                    }
+                </ol>
+                <p class="stale" data-stale hidden>We lost touch with the mailroom for a moment — showing the last thing we heard.</p>
+            </div>
+
+            <aside class="gift-aside" aria-label="Your gift">
+                <svg class="candy" width="120" height="28" viewBox="0 0 30 7" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="0" width="30" height="7" fill="#B3261E"/><g fill="#FFF6E5"><rect x="2" y="0" width="2" height="7"/><rect x="8" y="0" width="2" height="7"/><rect x="14" y="0" width="2" height="7"/><rect x="20" y="0" width="2" height="7"/><rect x="26" y="0" width="2" height="7"/></g></svg>
+                <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(l.ImageUrl, l.GiftTitle ?? "your gift", Coal: Model.IsCoal, Lazy: false, Note: l.GiftTitle is null ? "The elf is still reading…" : null))" />
+                <div class="body">
+                    <span class="eyebrow">@(Model.IsCoal ? "YOUR (VERY SHINY) GIFT" : "YOUR GIFT")</span>
+                    <h2>@(l.GiftTitle ?? "Being worked out by an elf…")</h2>
+                    @if (l.GiftTitle is not null)
+                    {
+                        <p>
+                            @if (Model.IsCoal)
+                            {
+                                <text>The elf understood you wished for “@l.GiftTitle” — this year it is a lump of coal, polished until it sparkles. Next year is a fresh page!</text>
+                            }
+                            else
+                            {
+                                <text>That is how the elf understood your letter. The workshop paints it on the green studio backdrop.</text>
+                            }
+                        </p>
+                    }
+                    <dl class="facts">
+                        <dt>Sleigh</dt><dd>@(l.SleighRunId is null ? "not boarded yet" : $"{l.SleighRunId} · {l.Region}")</dd>
+                        <dt>Deadline</dt><dd>@Format.Time(l.DeadlineAt)</dd>
+                        <dt>For</dt><dd class="plain">@Format.Name(l.ChildName) · @Format.Country(l.Country)</dd>
+                    </dl>
+                    @if (l.Status == LetterStatus.Delivered)
+                    {
+                        <a class="btn btn-green" href="/gifts?day=all&amp;q=@Uri.EscapeDataString(l.GiftTitle ?? "")">See it in the gallery</a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-green" href="/ops">Watch the sleigh live</a>
+                    }
+                </div>
+            </aside>
+        </section>
+    </div>
+}
+
+@section Scripts {
+    @if (!string.IsNullOrEmpty(Model.Id) && !Model.IsMissing && l?.Status != LetterStatus.Delivered)
+    {
+        <script type="module" src="~/js/track.js" asp-append-version="true"></script>
+    }
+}

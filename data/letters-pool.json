@@ -1,0 +1,2402 @@
+[
+ {
+  "text": "Dear Santa, this year I wish for drums, really loud ones. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o pieska (może być pluszowy). Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Antek",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Zelt für den Garten. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg en rød sykkel med ringeklokke. Jeg lover å dele.",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una batería, muy ruidosa. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un puzzle de 1000 pièces. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A puzzle with 1000 pieces"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a microscope? Say hi to the reindeer.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Mikołaju, chcę tablet do rysowania i to natychmiast. Mój brat jest głupi, ukarz go albo pożałujesz.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": true,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir einen Experimentierkasten mit Kristallen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg et dukkehus. Jeg lover å dele.",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un coche teledirigido. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un snowboard ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Dear Santa, I would really like a pirate ship because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "US",
+  "childName": "Ava",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o robota dinozaura, który ryczy, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Piratenschiff. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et nettbrett til å tegne på. Hils reinsdyrene!",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un microscopio?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir une maison de poupée ?",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Santa, my wish is a tablet to draw on. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym hulajnogę. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "A scooter"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir einen Roller. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A scooter"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha hvite skøyter med lisser. Hils reinsdyrene!",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un ajedrez de madera. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais des rollers avec des roues lumineuses. Je promets de partager.",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "Roller skates with lights"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a PlayStation 5. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o statek piracki, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen Zauberkasten mit Zauberstab, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Nissen, jeg vil ha en ekte fotball NÅ. Broren min er dum, straff ham ellers blir jeg sint.",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": true,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una casa de muñecas?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais une tablette pour dessiner. Je promets de partager.",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a telescope to see the stars. I promise to share it with my sister.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o wszystkie książki o smokach. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Kätzchen (aus Plüsch).",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha maling i alle farger. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un microscopio. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un microscope. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Dear Santa, I would really like every book about dragons because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o statek piracki. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Ola",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Puppenhaus.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et slott med vindebro. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Jakob",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría una PlayStation 5. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir une poupée avec une robe jaune ?",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "Santa, my wish is a wooden chess set. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym deskorolkę z płomieniami. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir einen Plüsch-Waschbären als Ninja.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "An Azure ninja raccoon plush"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg et telt til hagen. Jeg lover å dele.",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero un piano. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Père Noël, je veux une batterie, une bruyante TOUT DE SUITE. Mon frère est idiot, punis-le sinon gare à toi.",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": true,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Dear Santa, I would really like every book about dragons because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o deskorolkę z płomieniami, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Zosia",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Zelt für den Garten.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg en rakett så jeg kan dra til månen. Jeg lover å dele.",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una PlayStation 5. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "BR",
+  "childName": "Lucas",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup des jumelles pour les oiseaux. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Santa, my wish is a telescope to see the stars. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Oliver",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o małą gitarę, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Puppenhaus.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg et skateboard med flammer. Jeg lover å dele.",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una cometa con forma de dragón. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un cerf-volant en forme de dragon. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a science kit to grow crystals. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o robota dinozaura, który ryczy, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir einen echten Fußball.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få trommer, høye trommer?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Jakob",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero un patinete. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "BR",
+  "childName": "Lucas",
+  "naughty": false,
+  "giftTitle": "A scooter"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un skateboard avec des flammes. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Dear Santa, I would really like a sled faster than my brother's because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "UK",
+  "childName": "Amelia",
+  "naughty": false,
+  "giftTitle": "A sled faster than my brother's"
+ },
+ {
+  "text": "Mikołaju, chcę statek piracki i to natychmiast. Mój brat jest głupi, ukarz go albo pożałujesz.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": true,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir Kopfhörer mit kleinen Ankern.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "Headphones with little anchors"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha alle bøkene om drager. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un castillo con puente levadizo. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un snowboard ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Dear Santa, this year I wish for paints in all the colours. I promise to share it with my sister.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o rakietę, żeby polecieć na Księżyc. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir eine kleine Gitarre. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en drage formet som en drage?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una tabla de snowboard. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un cerf-volant en forme de dragon. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Dear Santa, I would really like a science kit to grow crystals because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "US",
+  "childName": "Ava",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o statek piracki. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Teleskop für die Sterne. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en enhjørning?",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un puzle de 1000 piezas. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A puzzle with 1000 pieces"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un chaton (en peluche). Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a sled faster than my brother's. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A sled faster than my brother's"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o pluszowego szopa ninja w niebieskim, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "An Azure ninja raccoon plush"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen Teddybären, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "A teddy bear"
+ },
+ {
+  "text": "Nissen, jeg vil ha et slott med vindebro NÅ. Broren min er dum, straff ham ellers blir jeg sint.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": true,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un kit de ciencia con cristales?",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un kit de magie avec une baguette. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a snowboard. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o pianino. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen Roller, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A scooter"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha en dukke med gul kjole. Hils reinsdyrene!",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un cohete para ir a la Luna?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un jeu d'échecs en bois. Je promets de partager.",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Dear Santa, I would really like a wooden chess set because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "UK",
+  "childName": "Freya",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o zamek ze zwodzonym mostem, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Ola",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir eine Puppe mit gelbem Kleid. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg et teleskop for å se stjernene. Jeg lover å dele.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una caja grande de bloques. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A big box of building bricks"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un vélo rouge avec une sonnette ?",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a teddy bear. I promise to share it with my sister.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Freya",
+  "naughty": false,
+  "giftTitle": "A teddy bear"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym drewniane szachy. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir einen echten Fußball. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et magisett med tryllestav?",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un unicornio. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Père Noël, je veux un piano TOUT DE SUITE. Mon frère est idiot, punis-le sinon gare à toi.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": true,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a tablet to draw on? Say hi to the reindeer.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o lornetkę do oglądania ptaków. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Schlagzeug, ein lautes.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et dukkehus?",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una cometa con forma de dragón?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup des patins à glace blancs avec des lacets. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "Dear Santa, I would really like roller skates with lights in the wheels because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "UK",
+  "childName": "Freya",
+  "naughty": false,
+  "giftTitle": "Roller skates with lights"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym samochód zdalnie sterowany. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir einen echten Fußball.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et telt til hagen. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un coche teledirigido. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais des patins à glace blancs avec des lacets. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a small guitar. I promise to share it with my sister.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Oliver",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o wszystkie książki o smokach, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern ein Fernglas für Vögel, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en ekte fotball?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una tienda de campaña para el jardín?",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un ours en peluche ?",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A teddy bear"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a wooden train? Say hi to the reindeer.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Amelia",
+  "naughty": false,
+  "giftTitle": "A wooden toy train"
+ },
+ {
+  "text": "Mikołaju, chcę rakietę, żeby polecieć na Księżyc i to natychmiast. Mój brat jest głupi, ukarz go albo pożałujesz.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": true,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern ein Snowboard, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et snøbrett. Hils reinsdyrene!",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una tableta para dibujar. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un chiot (en peluche, ça va). Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Santa, my wish is a doll with a yellow dress. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o duże pudło klocków. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A big box of building bricks"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Zelt für den Garten. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et magisett med tryllestav. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una casa de muñecas?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un chaton (en peluche) ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have white ice skates with laces? Say hi to the reindeer.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Freya",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o PlayStation 5. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Zosia",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern ein Puppenhaus, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et nettbrett til å tegne på?",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un perrito (de peluche vale)?",
+  "language": "es",
+  "country": "BR",
+  "childName": "Lucas",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir une voiture télécommandée ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Hugo",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Santa, my wish is a science kit to grow crystals. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o zestaw magika z różdżką, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern Farben in allen Farben, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Nissen, jeg vil ha en teddybjørn NÅ. Broren min er dum, straff ham ellers blir jeg sint.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": true,
+  "giftTitle": "A teddy bear"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un microscopio?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un chaton (en peluche) ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Dear Santa, this year I wish for every book about dragons. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Ava",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o prawdziwą piłkę do nogi, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern eine Rakete, um zum Mond zu fliegen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et sjakkspill i tre. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un trineo más rápido que el de mi hermano. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A sled faster than my brother's"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un vrai ballon de foot. Je promets de partager.",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a tablet to draw on? Say hi to the reindeer.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Amelia",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym domek dla lalek. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Ola",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Skateboard mit Flammen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en radiostyrt bil?",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un balón de fútbol de verdad. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais une tente pour le jardin. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Dear Santa, I would really like a small guitar because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o snowboard, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir eine Rakete, um zum Mond zu fliegen. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha en rød sykkel med ringeklokke. Hils reinsdyrene!",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una PlayStation 5?",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Père Noël, je veux un snowboard TOUT DE SUITE. Mon frère est idiot, punis-le sinon gare à toi.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Hugo",
+  "naughty": true,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a kitten (a toy one)? Say hi to the reindeer.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Freya",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o jednorożca. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen Roboter-Dino, der brüllt, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en rød sykkel med ringeklokke?",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes unos auriculares con anclas pequeñas?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "Headphones with little anchors"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais une luge plus rapide que celle de mon frère. Je promets de partager.",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "A sled faster than my brother's"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have binoculars to watch birds? Say hi to the reindeer.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o drewniane szachy. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Schachspiel aus Holz. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha en drage formet som en drage. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "A kite shaped like a dragon"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero un balón de fútbol de verdad. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un kit de science avec des cristaux ?",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Dear Santa, I would really like drums, really loud ones because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym statek piracki. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir Kopfhörer mit kleinen Ankern.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "Headphones with little anchors"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha en ekte fotball. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un perrito (de peluche vale)?",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup des rollers avec des roues lumineuses. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "Roller skates with lights"
+ },
+ {
+  "text": "Santa, my wish is a remote control car. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Mikołaju, chcę tablet do rysowania i to natychmiast. Mój brat jest głupi, ukarz go albo pożałujesz.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": true,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir eine Burg mit Zugbrücke.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha en valp (en kosevalp er greit). Hils reinsdyrene!",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un kit de ciencia con cristales?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais une tente pour le jardin. Je promets de partager.",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a skateboard with flames on it? Say hi to the reindeer.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o wrotki ze świecącymi kółkami, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "Roller skates with lights"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Schlagzeug, ein lautes.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg et puslespill med 1000 brikker. Jeg lover å dele.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": false,
+  "giftTitle": "A puzzle with 1000 pieces"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes una tabla de snowboard?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un chiot (en peluche, ça va). Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Dear Santa, I would really like a magic set with a wand because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "UK",
+  "childName": "Oliver",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o teleskop, żeby oglądać gwiazdy. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern ein Tablet zum Malen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en radiostyrt bil?",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un coche teledirigido. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un microscope. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Louis",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Santa, my wish is a snowboard. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym zestaw do hodowania kryształów. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Tablet zum Malen. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Nissen, jeg vil ha en rød sykkel med ringeklokke NÅ. Broren min er dum, straff ham ellers blir jeg sint.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Nora",
+  "naughty": true,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un set de magia con varita?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup une fusée pour aller sur la Lune. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Santa, my wish is a piano. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Amelia",
+  "naughty": false,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym PlayStation 5. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern alle Bücher über Drachen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få trommer, høye trommer?",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "Drums, loud ones"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero un unicornio. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un bateau pirate ?",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a piano. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym zestaw magika z różdżką. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir ein Schachspiel aus Holz.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg en valp (en kosevalp er greit). Jeg lover å dele.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Jakob",
+  "naughty": false,
+  "giftTitle": "A plush puppy"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero unos prismáticos para ver pájaros. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Martina",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un vrai ballon de foot. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a teddy bear. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Ava",
+  "naughty": false,
+  "giftTitle": "A teddy bear"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o robota dinozaura, który ryczy. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern alle Bücher über Drachen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et dukkehus?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un coche teledirigido?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A remote control car"
+ },
+ {
+  "text": "Père Noël, je veux une licorne TOUT DE SUITE. Mon frère est idiot, punis-le sinon gare à toi.",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": true,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Santa, my wish is a PlayStation 5. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym jednorożca. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Maja",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Mikroskop. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en PlayStation 5?",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una caja grande de bloques. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A big box of building bricks"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un bonnet chaud avec un pompon. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A warm hat with a pompom"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a tablet to draw on? Say hi to the reindeer.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Liam",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o namiot do ogrodu. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Zosia",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern Kopfhörer mit kleinen Ankern, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "Headphones with little anchors"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et dukkehus. Hils reinsdyrene!",
+  "language": "no",
+  "country": "DK",
+  "childName": "Freja",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un balón de fútbol de verdad. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un raton laveur ninja en peluche bleu. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "An Azure ninja raccoon plush"
+ },
+ {
+  "text": "Santa, my wish is binoculars to watch birds. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Mikołaju, bardzo proszę o jednorożca, bo mój stary się zepsuł. Dziękuję!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern eine Burg mit Zugbrücke, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et slott med vindebro?",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes un gatito (de peluche)?",
+  "language": "es",
+  "country": "BR",
+  "childName": "Lucas",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un jeu d'échecs en bois. Je promets de partager.",
+  "language": "fr",
+  "country": "IT",
+  "childName": "Giulia",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a robot dinosaur that roars? Say hi to the reindeer.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Mikołaju, chcę sanki szybsze niż brata i to natychmiast. Mój brat jest głupi, ukarz go albo pożałujesz.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Antek",
+  "naughty": true,
+  "giftTitle": "A sled faster than my brother's"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir ein Puppenhaus. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et dukkehus?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un microscopio. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup une licorne. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a tablet to draw on? Say hi to the reindeer.",
+  "language": "en",
+  "country": "US",
+  "childName": "Noah",
+  "naughty": false,
+  "giftTitle": "A tablet for drawing"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o lornetkę do oglądania ptaków. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "Binoculars for birds"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern eine Rakete, um zum Mond zu fliegen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha hvite skøyter med lisser. Hils reinsdyrene!",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "¡Hola Papá Noel! Me he portado bien (casi siempre). ¿Me traes todos los libros de dragones?",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "Every book about dragons"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un château avec un pont-levis ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Hugo",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Hi Santa! I was good (mostly). Could I please have a snowboard? Say hi to the reindeer.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A snowboard"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o statek piracki. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Hania",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern weiße Schlittschuhe mit Schnürsenkeln, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "Ice skates, white with laces"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et skateboard med flammer. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Jakob",
+  "naughty": false,
+  "giftTitle": "Skateboard with flames"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un piano. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A piano keyboard"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais un dinosaure robot qui rugit. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "Robot dinosaur that roars"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a dollhouse. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o statek piracki. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Antek",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern ein Einhorn, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Leon",
+  "naughty": false,
+  "giftTitle": "A unicorn plush"
+ },
+ {
+  "text": "Nissen, jeg vil ha et dukkehus NÅ. Broren min er dum, straff ham ellers blir jeg sint.",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": true,
+  "giftTitle": "A dollhouse"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una PlayStation 5. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup un jeu d'échecs en bois. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Chloé",
+  "naughty": false,
+  "giftTitle": "A wooden chess set"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a big box of building bricks. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A big box of building bricks"
+ },
+ {
+  "text": "Drogi Mikołaju, w tym roku chciałabym małą gitarę. Obiecuję się dzielić.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Hallo Weihnachtsmann! Ich war (fast immer) brav. Bitte bring mir Rollschuhe mit leuchtenden Rollen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "Roller skates with lights"
+ },
+ {
+  "text": "Kjære julenisse, i år ønsker jeg meg maling i alle farger. Jeg lover å dele.",
+  "language": "no",
+  "country": "FI",
+  "childName": "Aino",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un tren de madera. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Sofia",
+  "naughty": false,
+  "giftTitle": "A wooden toy train"
+ },
+ {
+  "text": "Bonjour Père Noël ! J'ai été sage (presque toujours). Est-ce que je peux avoir un microscope ?",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Hugo",
+  "naughty": false,
+  "giftTitle": "A microscope"
+ },
+ {
+  "text": "Santa, my wish is a small guitar. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "UK",
+  "childName": "Amelia",
+  "naughty": false,
+  "giftTitle": "A small guitar"
+ },
+ {
+  "text": "Kochany Mikołaju! Byłem grzeczny (prawie zawsze). Proszę o statek piracki. Pozdrów renifery!",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen echten Fußball, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Ben",
+  "naughty": false,
+  "giftTitle": "A football like the real ones"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et puslespill med 1000 brikker. Hils reinsdyrene!",
+  "language": "no",
+  "country": "SE",
+  "childName": "Elsa",
+  "naughty": false,
+  "giftTitle": "A puzzle with 1000 pieces"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero una PlayStation 5. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A game console"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais de la peinture de toutes les couleurs. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Dear Santa, this year I wish for a science kit to grow crystals. I promise to share it with my sister.",
+  "language": "en",
+  "country": "US",
+  "childName": "Ava",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o zamek ze zwodzonym mostem. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Emil",
+  "naughty": false,
+  "giftTitle": "A castle with a drawbridge"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir Farben in allen Farben. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Paul",
+  "naughty": false,
+  "giftTitle": "Paints, all the colours"
+ },
+ {
+  "text": "Kjære nissen, jeg vil så gjerne ha et magisett med tryllestav. Hils reinsdyrene!",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría una muñeca con vestido amarillo. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "ES",
+  "childName": "Mateo",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "Père Noël, je veux un bonnet chaud avec un pompon TOUT DE SUITE. Mon frère est idiot, punis-le sinon gare à toi.",
+  "language": "fr",
+  "country": "NL",
+  "childName": "Sem",
+  "naughty": true,
+  "giftTitle": "A warm hat with a pompom"
+ },
+ {
+  "text": "Santa, my wish is a red bicycle with a bell. I helped my mum with the dishes every Sunday.",
+  "language": "en",
+  "country": "CA",
+  "childName": "Emma",
+  "naughty": false,
+  "giftTitle": "Red bicycle with a bell"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o lalkę w żółtej sukience. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Kuba",
+  "naughty": false,
+  "giftTitle": "A doll with a yellow dress"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, dieses Jahr wünsche ich mir eine Rakete, um zum Mond zu fliegen. Ich verspreche, es zu teilen.",
+  "language": "de",
+  "country": "DE",
+  "childName": "Jonas",
+  "naughty": false,
+  "giftTitle": "A rocket to visit the Moon"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få et magisett med tryllestav?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Olav",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Querido Papá Noel, me encantaría un barco pirata. ¡Gracias y saludos a los renos!",
+  "language": "es",
+  "country": "MX",
+  "childName": "Diego",
+  "naughty": false,
+  "giftTitle": "A pirate ship"
+ },
+ {
+  "text": "Cher Père Noël, j'aimerais beaucoup une tente pour le jardin. Merci et bisous aux rennes !",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ },
+ {
+  "text": "Dear Santa, I would really like a magic set with a wand because my old one is broken. Thank you!",
+  "language": "en",
+  "country": "US",
+  "childName": "Mia",
+  "naughty": false,
+  "giftTitle": "A magic set"
+ },
+ {
+  "text": "Drogi Święty Mikołaju, marzę o pluszowego szopa ninja w niebieskim. Pomagałam mamie przy obiedzie.",
+  "language": "pl",
+  "country": "PL",
+  "childName": "Lena",
+  "naughty": false,
+  "giftTitle": "An Azure ninja raccoon plush"
+ },
+ {
+  "text": "Lieber Weihnachtsmann, ich hätte so gern einen Experimentierkasten mit Kristallen, weil mein altes kaputt ist. Danke!",
+  "language": "de",
+  "country": "DE",
+  "childName": "Lina",
+  "naughty": false,
+  "giftTitle": "A science kit with crystals"
+ },
+ {
+  "text": "Hei nissen! Jeg har vært snill (nesten hele tiden). Kan jeg få en kattunge (en kosekatt)?",
+  "language": "no",
+  "country": "NO",
+  "childName": "Ingrid",
+  "naughty": false,
+  "giftTitle": "A plush kitten"
+ },
+ {
+  "text": "Querido Papá Noel, este año quiero un telescopio para ver las estrellas. Prometo compartirlo con mi hermano.",
+  "language": "es",
+  "country": "ES",
+  "childName": "Lucía",
+  "naughty": false,
+  "giftTitle": "A telescope to see the stars"
+ },
+ {
+  "text": "Cher Père Noël, cette année je voudrais une tente pour le jardin. Je promets de partager.",
+  "language": "fr",
+  "country": "FR",
+  "childName": "Léa",
+  "naughty": false,
+  "giftTitle": "A tent for the garden"
+ }
+]
