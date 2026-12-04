@@ -7,6 +7,7 @@
 #   tools/deploy.sh -s apps -t 3f2a1bc    # redeploy apps with an existing image tag
 #   tools/deploy.sh -s apps --skip-build  # deploy apps with :latest, no acr build
 #   tools/deploy.sh -s observability      # after ~24 h of traffic (or click it in the portal)
+#   tools/deploy.sh -s data --pg-sku Standard_B2s   # region has no B1ms capacity (RegionalAllocationFailed)
 #
 # Secrets never live in files: ELF_WRITER_KEY / TURNSTILE_SECRET / TURNSTILE_SITE_KEY come from the
 # environment, else the values already on letters-api are reused, else ELF_WRITER_KEY is generated.
@@ -20,6 +21,7 @@ IMAGE_TAG=""
 SKIP_BUILD=0
 INCLUDE_OBS=0
 SEQUENTIAL=0
+PG_SKU=""      # e.g. Standard_B2s or Standard_D2ds_v4 when the region has no B1ms capacity
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -29,6 +31,7 @@ while [ $# -gt 0 ]; do
     -t|--image-tag) IMAGE_TAG="$2"; shift 2 ;;
     --factory-rg) FACTORY_RG="$2"; shift 2 ;;
     --observability-rg) OBS_RG="$2"; shift 2 ;;
+    --pg-sku) PG_SKU="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -161,6 +164,11 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
     printf '  "deployerObjectId": {"value": "%s"},\n' "$DEPLOYER_ID"
     printf '  "deployerPrincipalName": {"value": "%s"},\n' "$(json_escape "$DEPLOYER_NAME")"
     printf '  "deployerPrincipalType": {"value": "%s"},\n' "$DEPLOYER_TYPE"
+    if [ -n "$PG_SKU" ]; then
+      case "$PG_SKU" in Standard_B*) tier=Burstable ;; Standard_E*) tier=MemoryOptimized ;; *) tier=GeneralPurpose ;; esac
+      printf '  "postgresSkuName": {"value": "%s"},\n' "$PG_SKU"
+      printf '  "postgresSkuTier": {"value": "%s"},\n' "$tier"
+    fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"
     [ -n "$ts_secret" ] && printf '  "turnstileSecret": {"value": "%s"},\n' "$(json_escape "$ts_secret")"

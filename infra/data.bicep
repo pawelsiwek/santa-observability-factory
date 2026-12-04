@@ -24,6 +24,12 @@ param deployerPrincipalType string = 'User'
 @description('PostgreSQL major version.')
 param postgresVersion string = '16'
 
+@description('Compute SKU. B1ms is the cheapest; when a region reports RegionalAllocationFailed try Standard_B2s or Standard_D2ds_v4.')
+param postgresSkuName string = 'Standard_B1ms'
+
+@allowed([ 'Burstable', 'GeneralPurpose', 'MemoryOptimized' ])
+param postgresSkuTier string = 'Burstable'
+
 var names = factoryNames(uniqueString(subscription().id, factoryResourceGroupName))
 var blobContributorRoleId = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 
@@ -40,7 +46,7 @@ resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: names.postgres
   location: location
   tags: tags
-  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  sku: { name: postgresSkuName, tier: postgresSkuTier }
   properties: {
     version: postgresVersion
     storage: { storageSizeGB: 32, autoGrow: 'Disabled' }

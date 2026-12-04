@@ -25,6 +25,11 @@ param deployerPrincipalName string
 @allowed([ 'User', 'ServicePrincipal', 'Group' ])
 param deployerPrincipalType string = 'User'
 
+// data
+param postgresSkuName string = 'Standard_B1ms'
+@allowed([ 'Burstable', 'GeneralPurpose', 'MemoryOptimized' ])
+param postgresSkuTier string = 'Burstable'
+
 // ai
 param aiLocation string = location
 param imageCapacity int = 2
@@ -111,6 +116,8 @@ module data 'data.bicep' = if (run.data) {
     deployerObjectId: deployerObjectId
     deployerPrincipalName: deployerPrincipalName
     deployerPrincipalType: deployerPrincipalType
+    postgresSkuName: postgresSkuName
+    postgresSkuTier: postgresSkuTier
   }
   dependsOn: [ core ]
 }

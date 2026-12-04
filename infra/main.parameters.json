@@ -5,6 +5,8 @@
     "location": { "value": "swedencentral" },
     "factoryResourceGroupName": { "value": "rg-santa-factory" },
     "observabilityResourceGroupName": { "value": "rg-santa-observability" },
+    "postgresSkuName": { "value": "Standard_B1ms" },
+    "postgresSkuTier": { "value": "Burstable" },
     "aiLocation": { "value": "swedencentral" },
     "imageCapacity": { "value": 2 },
     "turnstileSiteKey": { "value": "" },
