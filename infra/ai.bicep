@@ -84,6 +84,8 @@ resource chat 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
     versionUpgradeOption: 'OnceNewDefaultVersionAvailable'
     raiPolicyName: 'Microsoft.DefaultV2'
   }
+  // Everything on the account must be serial: project creation locks the parent (RequestConflict otherwise).
+  dependsOn: [ project ]
 }
 
 // Deployments on one account must be created serially.
@@ -148,6 +150,7 @@ resource aiDiag 'Microsoft.Insights/diagnosticSettings@2021-05-01-preview' = {
     metrics: [ { category: 'AllMetrics', enabled: true } ]
     logs: [ { categoryGroup: 'allLogs', enabled: false } ]
   }
+  dependsOn: [ image, imageMai ]
 }
 
 output aiName string = ai.name
