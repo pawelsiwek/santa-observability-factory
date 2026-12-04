@@ -236,6 +236,56 @@ p { margin: 0; }
 .lookup-art { margin: 0; max-width: 560px; }
 .lookup-art img { display: block; width: 100%; height: auto; }
 
+/* ---------- sleigh cam (track, in flight) ---------- */
+.sleigh-cam { margin: 0 0 32px; display: flex; flex-direction: column; gap: 12px; animation: pop2 .6s ease-out both; }
+.cam-screen { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0B1230; border: 6px solid var(--cream); box-shadow: 0 0 0 6px var(--green), 12px 12px 0 6px var(--dark-red); }
+.cam-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(1.05) contrast(1.04); }
+/* The gift rides in the sack: bottom-left of every clip, the exact spot comes from sleigh-cam.js as CSS variables. */
+.cam-gift { position: absolute; left: var(--gift-x, 3%); bottom: var(--gift-y, 5%); width: var(--gift-w, 12%); height: auto; aspect-ratio: 1; object-fit: cover;
+  transform: rotate(var(--gift-rot, -6deg)); transform-origin: 50% 90%; border: 2px solid rgba(255,246,229,.85); border-radius: 3px;
+  box-shadow: 0 10px 18px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.2);
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(180deg, #000 72%, rgba(0,0,0,0) 100%);
+  animation: ride 2.6s ease-in-out infinite; }
+.cam-coal { background: #1b1b22; padding: 8%; }
+@keyframes ride { 0%, 100% { transform: rotate(var(--gift-rot, -6deg)) translateY(0) } 50% { transform: rotate(calc(var(--gift-rot, -6deg) + 1.5deg)) translateY(-1.5%) } }
+.cam-grain { position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.14) 0 1px, rgba(0,0,0,0) 1px 3px), radial-gradient(ellipse at center, rgba(0,0,0,0) 55%, rgba(0,0,0,.55) 100%);
+  mix-blend-mode: multiply; }
+.cam-hud { position: absolute; inset: 0; pointer-events: none; color: var(--cream); font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: clamp(10px, 1.4vw, 15px); font-weight: 700; letter-spacing: .08em; text-shadow: 0 1px 0 rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.6); }
+.hud-row { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+.hud-row.top { top: 0; }
+.hud-row.bottom { bottom: 0; }
+.hud-row::before { content: ""; position: absolute; left: 0; right: 0; height: 100%; top: 0; background: linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,0)); z-index: -1; }
+.hud-row.bottom::before { background: linear-gradient(0deg, rgba(0,0,0,.5), rgba(0,0,0,0)); }
+.rec { display: inline-flex; align-items: center; gap: 8px; color: #FF5A4E; }
+.rec i { width: .8em; height: .8em; border-radius: 50%; background: #FF3B30; box-shadow: 0 0 10px #FF3B30; animation: recblink 1.1s steps(1) infinite; }
+@keyframes recblink { 0%, 55% { opacity: 1 } 56%, 100% { opacity: .15 } }
+.cam-id { opacity: .85; }
+.tc, .hud-eta { font-variant-numeric: tabular-nums; }
+.hud-run { font-family: var(--pixel); font-size: 1.35em; color: var(--gold); letter-spacing: .02em; }
+.hud-tel { display: inline-flex; gap: 18px; opacity: .9; font-variant-numeric: tabular-nums; }
+.hud-eta { padding: 4px 10px; border: 2px solid var(--cream); background: rgba(20,33,61,.55); }
+.hud-land { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: var(--pixel); font-size: clamp(28px, 6vw, 72px); color: var(--gold); text-shadow: 4px 4px 0 var(--ink); letter-spacing: .04em; display: none; }
+.sleigh-cam.final .hud-eta { background: var(--gold); color: var(--ink); border-color: var(--ink); animation: blinkbg .8s steps(1) infinite; }
+@keyframes blinkbg { 0%, 60% { opacity: 1 } 61%, 100% { opacity: .35 } }
+.sleigh-cam.landing .hud-land { display: block; animation: landflash .9s steps(1) infinite; }
+.sleigh-cam.landing .cam-video { filter: brightness(1.15) saturate(1.1); }
+@keyframes landflash { 0%, 55% { opacity: 1 } 56%, 100% { opacity: 0 } }
+/* The loop restart shows as a dropped frame on the link. */
+.sleigh-cam.glitch .cam-video { transform: translateX(6px) skewX(-1.5deg); filter: saturate(0) contrast(1.6) brightness(1.3); }
+.sleigh-cam.glitch .cam-grain { background: repeating-linear-gradient(0deg, rgba(255,255,255,.35) 0 2px, rgba(0,0,0,.5) 2px 6px); mix-blend-mode: overlay; }
+.sleigh-cam figcaption { font-size: 15px; line-height: 1.5; }
+.sleigh-cam figcaption strong { font-weight: 800; }
+.sleigh-cam .run { white-space: nowrap; }
+@media (max-width: 600px) {
+  .sleigh-cam { margin-bottom: 24px; }
+  .cam-screen { border-width: 4px; box-shadow: 0 0 0 4px var(--green), 8px 8px 0 4px var(--dark-red); }
+  .cam-gift { width: calc(var(--gift-w, 12%) * 1.6); bottom: calc(var(--gift-y, 5%) + 6%); }
+  .hud-row { padding: 10px 12px; }
+  .cam-id, .hud-tel { display: none; }
+  .hud-run { font-size: 1.15em; }
+}
+
 /* ---------- gallery ---------- */
 .gallery-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .gallery-head .copy { display: flex; flex-direction: column; gap: 12px; max-width: 660px; }

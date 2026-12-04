@@ -50,10 +50,50 @@ else
     var flying = l.Status == LetterStatus.Shipped && l.ExpectedLandingAt is not null;
     string? etaIso = flying ? l.ExpectedLandingAt!.Value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
     string? onTime = flying ? (l.ExpectedLandingAt <= l.DeadlineAt ? "1" : "0") : null;
+    string? shippedIso = flying && l.ShippedAt is { } shippedAt ? shippedAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
     <div id="track-live" data-id="@l.Id" data-sig="@($"{l.Status}|{l.Events.Count}")" data-status="@l.Status">
         @if (Model.JustSent)
         {
             <p class="notice" role="status" style="margin-bottom:28px"><span><strong>Your letter is on its way!</strong>Keep this page open (or bookmark it) to follow every step. Your letter number is <span class="mono" style="font-family:var(--pixel)">@l.Id</span>.</span></p>
+        }
+        @if (shippedIso is not null)
+        {
+            // Sleigh cam: the first clip for the region is the server default; sleigh-cam.js may swap in another variant.
+            var clip = Model.CamClip;
+            var run = l.SleighRunId ?? "SL-????";
+            <figure class="sleigh-cam" data-cam data-region="@l.Region" data-run="@run" data-shipped="@shippedIso" data-eta="@etaIso" aria-label="Live picture from sleigh @run">
+                <div class="cam-screen">
+                    <video class="cam-video" muted autoplay loop playsinline preload="auto" poster="/video/@(clip).webp" data-src="@clip" aria-hidden="true">
+                        <source src="/video/@(clip).mp4" type="video/mp4" />
+                    </video>
+                    @if (!Model.IsCoal && !string.IsNullOrEmpty(l.ImageUrl))
+                    {
+                        <img class="cam-gift" src="@l.ImageUrl" alt="" width="512" height="512" decoding="async" />
+                    }
+                    else if (Model.IsCoal)
+                    {
+                        <svg class="cam-gift cam-coal" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="2" width="4" height="1" fill="#4A4A55"/><rect x="2" y="3" width="6" height="1" fill="#3A3A44"/><rect x="1" y="4" width="8" height="3" fill="#2F2F38"/><rect x="2" y="7" width="6" height="1" fill="#24242B"/><rect x="3" y="4" width="1" height="1" fill="#9A9AA8"/><rect x="6" y="5" width="1" height="1" fill="#9A9AA8"/><rect x="5" y="0" width="1" height="2" fill="#F5C043"/></svg>
+                    }
+                    <div class="cam-grain" aria-hidden="true"></div>
+                    <div class="cam-hud" aria-hidden="true">
+                        <div class="hud-row top">
+                            <span class="rec"><i></i>REC</span>
+                            <span class="cam-id">SLEIGH CAM 01 · FRONT RAIL</span>
+                            <span class="tc" data-tc>00:00:00</span>
+                        </div>
+                        <div class="hud-land">LANDING</div>
+                        <div class="hud-row bottom">
+                            <span class="hud-run">@run · @l.Region</span>
+                            <span class="hud-tel"><span data-alt>ALT — ft</span><span data-spd>— kn</span></span>
+                            <span class="hud-eta" data-eta-left>ETA --:--</span>
+                        </div>
+                    </div>
+                </div>
+                <figcaption>
+                    <strong>Live from the front rail of sleigh <span class="run">@run</span>.</strong>
+                    @(Model.IsCoal ? "The shiniest lump of coal is riding in the sack, bottom left." : "Your gift is riding in the sack, bottom left — the reindeer know the way.")
+                </figcaption>
+            </figure>
         }
         <section class="track">
             <div class="track-main">

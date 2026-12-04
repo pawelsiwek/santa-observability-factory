@@ -25,6 +25,14 @@ public sealed class TrackModel(LettersApiClient api) : PageModel
     public bool IsCoal => Letter is { Nice: false } || Letter?.Status == LetterStatus.Coal;
     public string ShortNo => Letter is null ? "" : LetterIds.Short(Letter.Id);
 
+    /// <summary>Default sleigh-cam clip for the letter's region (wwwroot/video/&lt;name&gt;.mp4); sleigh-cam.js keeps the variant list.</summary>
+    public string CamClip => Letter?.Region switch
+    {
+        Regions.EuWest => "sleigh-cam-eu-west",
+        Regions.Americas => "sleigh-cam-americas",
+        _ => "sleigh-cam-eu-north",
+    };
+
     public async Task<IActionResult> OnGetAsync([FromQuery(Name = "id")] string? lookup, [FromQuery] int? sent, CancellationToken ct)
     {
         Id = RouteData.Values["id"] as string;

@@ -141,6 +141,14 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
   time to delivery, OpenAI requests by status code.
 - Privacy: only `letter.id`, `letter.region`, `letter.synthetic` go into telemetry. Letter text and names are never logged.
 
+## Sleigh cam
+
+While a letter is in flight, `/track/{id}` shows a "live" picture from the sleigh's front rail: a looping clip per region
+(`src/LettersWeb/wwwroot/video/sleigh-cam-<region>.mp4` + `.webp` poster), the child's gift composited into the sack and a
+HUD driven by the real flight data (departure, ETA, sleigh id). Everyone watching sees the same moment of the clip. The clips
+were generated once with a text-to-video model (no video model runs in the pipeline); to add variants, drop another
+`.mp4`/`.webp` pair into the folder and list it under the region in `wwwroot/js/sleigh-cam.js` — the page picks one at random.
+
 ## Data and privacy
 
 Only an optional first name and the country are stored with a letter; letters older than 30 days are purged.

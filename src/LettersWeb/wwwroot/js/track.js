@@ -1,5 +1,6 @@
 // /track/{id}: poll letters-web's own JSON proxy every 5 s; when the letter moves on, swap in the freshly rendered timeline.
 import { localizeTimes, watchGiftImages } from './time.js';
+import { mountSleighCam } from './sleigh-cam.js';
 
 const POLL_MS = 5000;
 let live = document.getElementById('track-live');
@@ -34,6 +35,7 @@ async function refreshFragment() {
   live = next;
   localizeTimes(live);
   watchGiftImages(live);
+  mountSleighCam(live);
   const title = doc.querySelector('title');
   if (title) document.title = title.textContent;
   return true;
@@ -67,6 +69,7 @@ function schedule() {
 
 if (live) {
   updateCountdown();
+  mountSleighCam(live);
   schedule();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 }
