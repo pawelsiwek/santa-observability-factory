@@ -16,9 +16,10 @@ param tags object = {}
 @description('Native OTLP metrics ingestion URL of the Azure Monitor Workspace: https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics (AMW → Data collection; see README "SLIs").')
 param amwOtlpMetricsEndpoint string
 
-@description('Dynatrace OTLP base URL (https://<tenant>.live.dynatrace.com/api/v2/otlp). Empty = metrics to AMW only.')
+@description('Dynatrace OTLP base URL (https://<environment-id>.live.dynatrace.com/api/v2/otlp — live., not apps.). Empty = metrics to AMW only.')
 param dynatraceOtlpEndpoint string = ''
 @secure()
+@description('Dynatrace platform token (dt0s16…) with openpipeline:{traces,metrics,logs}:ingest; sent as Authorization: Bearer.')
 param dynatraceApiToken string = ''
 
 @description('opentelemetry-collector-contrib image. azure_auth needs ≥ 0.132.0.')

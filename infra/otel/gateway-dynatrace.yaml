@@ -1,9 +1,10 @@
 # Fan-out to Dynatrace — merged on top of gateway.yaml (second --config). Adds one exporter and three pipelines;
 # the receiver, extensions and the AMW pipeline come from the base file.
 #
-# Dynatrace OTLP ingest: https://<tenant>.live.dynatrace.com/api/v2/otlp (+ /v1/traces|metrics|logs, added by the
-# exporter). Token scopes: openTelemetryTrace.ingest, metrics.ingest, logs.ingest. The token is a Container App
-# secret surfaced as DT_API_TOKEN — never in this file.
+# Dynatrace OTLP ingest: https://<environment-id>.live.dynatrace.com/api/v2/otlp (+ /v1/traces|metrics|logs, added by
+# the exporter; note live., not apps.). Auth: a platform token (dt0s16…) with openpipeline:traces:ingest,
+# openpipeline:metrics:ingest, openpipeline:logs:ingest, sent as "Authorization: Bearer". The token is a Container App
+# secret surfaced as DT_API_TOKEN — never in this file. Dynatrace accepts OTLP over HTTP/protobuf only.
 
 processors:
   # The same metrics feed two stores with opposite expectations: Prometheus/AMW wants cumulative counters,
@@ -11,22 +12,22 @@ processors:
   cumulativetodelta/dynatrace: {}
 
 exporters:
-  otlphttp/dynatrace:
+  otlp_http/dynatrace:
     endpoint: ${env:DT_OTLP_ENDPOINT}
     headers:
-      Authorization: "Api-Token ${env:DT_API_TOKEN}"
+      Authorization: "Bearer ${env:DT_API_TOKEN}"
 
 service:
   pipelines:
     traces/dynatrace:
       receivers: [otlp]
       processors: [memory_limiter, batch]
-      exporters: [otlphttp/dynatrace]
+      exporters: [otlp_http/dynatrace]
     logs/dynatrace:
       receivers: [otlp]
       processors: [memory_limiter, batch]
-      exporters: [otlphttp/dynatrace]
+      exporters: [otlp_http/dynatrace]
     metrics/dynatrace:
       receivers: [otlp]
       processors: [memory_limiter, cumulativetodelta/dynatrace, batch]
-      exporters: [otlphttp/dynatrace]
+      exporters: [otlp_http/dynatrace]

@@ -148,11 +148,11 @@ demo going blind.
 ```bash
 # 1. Azure Monitor Workspace → Data collection: note the DCE, the DCR immutable id, and the DCR resource id
 AMW_URL='https://<dce>.<region>.ingest.monitor.azure.com/dataCollectionRules/<immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics'
-# 2. (optional) Dynatrace ingest token: openTelemetryTrace.ingest, metrics.ingest, logs.ingest
+# 2. (optional) Dynatrace platform token (dt0s16…): openpipeline:traces:ingest, openpipeline:metrics:ingest, openpipeline:logs:ingest
 read -s DT_API_TOKEN && export DT_API_TOKEN
 # 3. the gateway, then point the apps at it (deploy.sh detects the gateway and sets OTEL_EXPORTER_OTLP_ENDPOINT)
 tools/deploy.sh -s gateway --amw-metrics-endpoint "$AMW_URL" --amw-dcr-id <dcr-resource-id> \
-  [--dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp]
+  [--dynatrace-endpoint https://<environment-id>.live.dynatrace.com/api/v2/otlp]   # live., not apps.
 tools/deploy.sh -s apps --skip-build
 ```
 

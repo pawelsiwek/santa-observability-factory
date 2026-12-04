@@ -34,7 +34,7 @@ exporters:
   # Native OTLP ingestion into Azure Monitor:
   #   https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics
   # Counters stay cumulative — that is what PromQL rate() and the SLI engine expect.
-  otlphttp/amw:
+  otlp_http/amw:
     metrics_endpoint: ${env:AMW_OTLP_METRICS_ENDPOINT}
     auth:
       authenticator: azure_auth
@@ -48,4 +48,4 @@ service:
     metrics/amw:
       receivers: [otlp]
       processors: [memory_limiter, batch]
-      exporters: [otlphttp/amw]
+      exporters: [otlp_http/amw]
