@@ -17,6 +17,11 @@ param logRetentionDays int = 30
 @description('Log Analytics daily cap in GB (-1 = unlimited).')
 param logDailyCapGb int = 3
 
+@description('Dynatrace OTLP base URL; empty = managed OpenTelemetry agent off. See README "Fan-out to Dynatrace".')
+param dynatraceOtlpEndpoint string = ''
+@secure()
+param dynatraceApiToken string = ''
+
 var names = factoryNames(uniqueString(subscription().id, factoryResourceGroupName))
 var acrPullRoleId = '7f951dda-4ed3-4680-a7ca-43fe172d538d'
 
@@ -76,7 +81,30 @@ resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 
 // Consumption-only environment. Logs go to Log Analytics with the classic destination so that
 // ContainerAppSystemLogs_CL / ContainerAppConsoleLogs_CL exist (workbook + F2 evidence).
-resource cae 'Microsoft.App/managedEnvironments@2025-01-01' = {
+//
+// Fan-out (hybrid): the apps keep the in-process Azure Monitor exporter (App Insights gets metrics, Live Metrics, app map),
+// and the environment's managed OpenTelemetry agent forwards traces, logs and metrics to Dynatrace. The agent injects
+// OTEL_EXPORTER_OTLP_ENDPOINT into every app; Factory.Shared adds an OTLP exporter when it sees it. App Insights is not a
+// destination of the agent on purpose: via the agent it would not accept metrics, and the health model lives on them.
+var dynatraceDestination = 'dynatrace-otlp'
+var otelConfig = empty(dynatraceOtlpEndpoint) ? null : {
+  destinationsConfiguration: {
+    otlpConfigurations: [
+      {
+        name: dynatraceDestination
+        endpoint: dynatraceOtlpEndpoint
+        protocol: 'http'
+        insecure: false
+        headers: [ { key: 'Authorization', value: 'Api-Token ${dynatraceApiToken}' } ]
+      }
+    ]
+  }
+  tracesConfiguration: { destinations: [ dynatraceDestination ] }
+  logsConfiguration: { destinations: [ dynatraceDestination ] }
+  metricsConfiguration: { destinations: [ dynatraceDestination ] }
+}
+
+resource cae 'Microsoft.App/managedEnvironments@2026-03-02-preview' = {
   name: names.containerAppsEnv
   location: location
   tags: tags
@@ -88,6 +116,7 @@ resource cae 'Microsoft.App/managedEnvironments@2025-01-01' = {
         sharedKey: law.listKeys().primarySharedKey
       }
     }
+    openTelemetryConfiguration: otelConfig
     zoneRedundant: false
   }
 }

@@ -66,6 +66,8 @@ public static class FactoryTelemetry
 
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT")))
         {
+            // Local Aspire dashboard, or on Azure the Container Apps managed OpenTelemetry agent (which injects this variable
+            // and fans out to Dynatrace) — all three signals, next to the Azure Monitor exporter above.
             otel.UseOtlpExporter();
         }
         else if (string.Equals(Environment.GetEnvironmentVariable(FactoryEnv.DynatraceExporter), "true", StringComparison.OrdinalIgnoreCase))
@@ -77,7 +79,11 @@ public static class FactoryTelemetry
             if (!string.IsNullOrEmpty(endpoint))
             {
                 otel.WithTracing(t => t.AddOtlpExporter("dynatrace", o => Configure(o, endpoint, "v1/traces", token)))
-                    .WithMetrics(m => m.AddOtlpExporter("dynatrace", o => Configure(o, endpoint, "v1/metrics", token)));
+                    .WithMetrics(m => m.AddOtlpExporter("dynatrace", (o, reader) =>
+                    {
+                        Configure(o, endpoint, "v1/metrics", token);
+                        reader.TemporalityPreference = OpenTelemetry.Metrics.MetricReaderTemporalityPreference.Delta; // Dynatrace rejects cumulative
+                    }));
             }
         }
 

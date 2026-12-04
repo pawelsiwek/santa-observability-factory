@@ -101,6 +101,8 @@ module core 'core.bicep' = if (run.core) {
     location: location
     factoryResourceGroupName: factoryResourceGroupName
     tags: tags
+    dynatraceOtlpEndpoint: dynatraceOtlpEndpoint
+    dynatraceApiToken: dynatraceApiToken
   }
 }
 
@@ -165,6 +167,7 @@ module apps 'apps.bicep' = if (run.apps) {
     turnstileSiteKey: turnstileSiteKey
     turnstileSecret: turnstileSecret
     elfWriterKey: elfWriterKey
+    otlpFanOut: !empty(dynatraceOtlpEndpoint)
   }
   dependsOn: [ core, messaging, data, ai ]
 }

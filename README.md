@@ -130,6 +130,27 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
 | elf-writer | `RATE_PER_MIN` (20), `DAILY_PROFILE` (on), `BURST` (off \| school-is-out \| christmas-eve), `NAUGHTY_RATIO` (0.05), `CLIENT_ERRORS` (0.02), `REAL_IMAGE_RATIO` (0.01) |
 | all | `POSTGRES_MAX_POOL_SIZE` (10), `DEADLINE_MIN` (45), `OTEL_SAMPLING_RATIO` (1) |
 
+## Fan-out to Dynatrace (managed OpenTelemetry agent)
+
+Hybrid pattern: every app keeps the in-process Azure Monitor exporter (Application Insights gets traces, logs **and
+metrics** — the health model lives on those), and the Container Apps environment runs the managed OpenTelemetry agent
+with Dynatrace as its only destination. The agent injects `OTEL_EXPORTER_OTLP_ENDPOINT` into every app; `Factory.Shared`
+sees it and adds an OTLP exporter for all three signals. Nothing changes in the code — only the environment:
+
+```bash
+read -s DT_API_TOKEN && export DT_API_TOKEN       # ingest token: logs.ingest, metrics.ingest, openTelemetryTrace.ingest
+tools/deploy.sh -s core --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp
+tools/deploy.sh -s apps --skip-build --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp
+```
+
+The second call sets `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=DELTA` (Dynatrace drops cumulative metrics).
+Both calls must carry the flag; a `core` run without it switches the agent off again. In the portal the result is visible
+on the environment under Settings → OpenTelemetry. Known limits of the agent: one replica, in-memory buffer (~5 min),
+gRPC only, environment-wide, and Application Insights as an agent destination would not accept metrics — hence hybrid.
+
+`OTEL_EXPORTER_DYNATRACE=true` + `DT_OTLP_ENDPOINT`/`DT_API_TOKEN` is the older in-process alternative (no agent, token
+in app env); kept for local runs.
+
 ## Running cost
 
 At the defaults (20 synthetic letters/min, every letter read by the model, full traces) the factory costs roughly

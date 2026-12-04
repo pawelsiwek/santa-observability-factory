@@ -79,6 +79,9 @@ var turnstileEnv = concat(
   empty(turnstileSecret) ? [] : [ { name: 'TURNSTILE_SECRET', secretRef: 'turnstile-secret' } ]
 )
 var elfWriterKeyEnv = [ { name: 'ELF_WRITER_KEY', secretRef: 'elf-writer-key' } ]
+// OTEL_EXPORTER_OTLP_ENDPOINT / _PROTOCOL are injected by the managed agent itself; Dynatrace needs delta metrics.
+// (The D1 sidecar collector below sets its own OTLP endpoint — do not combine the two.)
+var otlpEnv = otlpFanOut ? [ { name: 'OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE', value: 'DELTA' } ] : []
 
 // Chaos knobs with healthy defaults (HANDOFF §3). chaos.ps1 changes them with az containerapp update.
 var appSpecific = {
@@ -269,7 +272,7 @@ resource apps 'Microsoft.App/containerApps@2025-01-01' = [for svc in [ 'letters-
             name: svc
             image: '${acr.properties.loginServer}/${svc}:${imageTag}'
             resources: { cpu: json('0.25'), memory: '0.5Gi' }
-            env: concat(commonEnv, appSpecific[svc], enableOtelCollector ? [ otlpEndpointEnv ] : [])
+            env: concat(commonEnv, appSpecific[svc], otlpEnv, enableOtelCollector ? [ otlpEndpointEnv ] : [])
             probes: probes
           }
         ],

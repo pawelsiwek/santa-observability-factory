@@ -10,6 +10,7 @@
 #   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
 #   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
 #   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
+#   DT_API_TOKEN=dt0c01.… tools/deploy.sh -s core --dynatrace-endpoint https://abc123.live.dynatrace.com/api/v2/otlp  # then -s apps --skip-build
 #   tools/deploy.sh -s ai --image-model gpt-image-1-mini:2025-10-06  # when the default image model is retiring
 #
 # Secrets never live in files: ELF_WRITER_KEY / TURNSTILE_SECRET / TURNSTILE_SITE_KEY come from the
@@ -29,6 +30,7 @@ PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no
 CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
 IMAGE_MODEL="" # name:version, e.g. gpt-image-2.5-sunburst:2026-09-08
 MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2026-07-31; "none" skips it
+DT_ENDPOINT="" # --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN in env): managed OTel agent fan-out
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -43,6 +45,7 @@ while [ $# -gt 0 ]; do
     --chat-model) CHAT_MODEL="$2"; shift 2 ;;
     --image-model) IMAGE_MODEL="$2"; shift 2 ;;
     --mai-model) MAI_MODEL="$2"; shift 2 ;;
+    --dynatrace-endpoint) DT_ENDPOINT="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -196,6 +199,10 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
       printf '  "maiImageModelName": {"value": "%s"},\n' "${MAI_MODEL%%:*}"
       printf '  "maiImageModelVersion": {"value": "%s"},\n' "${MAI_MODEL#*:}"
     fi
+    if [ -n "$DT_ENDPOINT" ]; then
+      printf '  "dynatraceOtlpEndpoint": {"value": "%s"},\n' "$(json_escape "$DT_ENDPOINT")"
+      printf '  "dynatraceApiToken": {"value": "%s"},\n' "$(json_escape "$DT_API_TOKEN")"
+    fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"
     [ -n "$ts_secret" ] && printf '  "turnstileSecret": {"value": "%s"},\n' "$(json_escape "$ts_secret")"
@@ -315,6 +322,7 @@ else
   STAGES="$STAGE"
 fi
 
+if [ -n "$DT_ENDPOINT" ] && [ -z "${DT_API_TOKEN:-}" ]; then die "--dynatrace-endpoint needs DT_API_TOKEN in the environment (never on the command line)."; fi
 case " $STAGES " in *" core "*) register_providers ;; esac
 
 if [ -z "$IMAGE_TAG" ]; then
