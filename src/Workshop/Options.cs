@@ -11,7 +11,7 @@ public sealed class WorkshopOptions
     public int ImageBufferMb { get; init; } = Env.Int("WS_IMAGE_BUFFER_MB", 0);
     public int PoolSize { get; init; } = Math.Max(1, Env.Int(FactoryEnv.PoolSize, 200));
     public string? OpenAiEndpoint { get; init; } = Env.Str(FactoryEnv.OpenAiEndpoint);
-    public string ImageDeployment { get; init; } = Env.Str(FactoryEnv.OpenAiImageDeployment, "gpt-image-1");
+    public string ImageDeployment { get; init; } = Env.Str(FactoryEnv.OpenAiImageDeployment, "elf-paint");
     public string ImageApiVersion { get; init; } = Env.Str("OPENAI_IMAGE_API_VERSION", "2025-04-01-preview");
     public bool Offline { get; init; } = Env.Bool(FactoryEnv.OpenAiOffline) || Env.Str(FactoryEnv.OpenAiEndpoint) is null;
     public string? GiftsPublicBaseUrl { get; init; } = Env.Str(FactoryEnv.GiftsPublicBaseUrl)?.TrimEnd('/');

@@ -23,7 +23,7 @@
 [CmdletBinding()]
 param(
     [string]$FactoryResourceGroup = 'rg-santa-factory',
-    [string]$Deployment = 'gpt-image-1',
+    [string]$Deployment = 'elf-paint',
     [int]$Start = 0,
     [int]$Count = -1,
     [string]$ApiVersion = '2025-04-01-preview',

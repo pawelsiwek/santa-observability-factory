@@ -10,6 +10,8 @@
     "aiLocation": { "value": "swedencentral" },
     "chatModelName": { "value": "gpt-4.1-mini" },
     "chatModelVersion": { "value": "2025-04-14" },
+    "imageModelName": { "value": "gpt-image-1-mini" },
+    "imageModelVersion": { "value": "2025-10-06" },
     "imageCapacity": { "value": 2 },
     "turnstileSiteKey": { "value": "" },
     "deployObservabilityWithAll": { "value": false },

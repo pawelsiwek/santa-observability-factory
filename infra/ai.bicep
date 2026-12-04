@@ -24,8 +24,10 @@ param chatModelName string = 'gpt-4.1-mini'
 param chatModelVersion string = '2025-04-14'
 @description('Chat model capacity in thousands of tokens per minute.')
 param chatCapacity int = 50
-param imageModelVersion string = '2025-04-15'
-@description('gpt-image-1 capacity units. F1 drops this to 1; the SRE agent raises it back.')
+@description('Image model for the workshop. gpt-image-1 2025-04-15 was deprecated 2026-10-28. List deployable ones:\n//   az cognitiveservices model list -l <region> --query "[?starts_with(model.name,\'gpt-image\')].{n:model.name,v:model.version,retire:model.deprecation.inference}" -o table')
+param imageModelName string = 'gpt-image-1-mini'
+param imageModelVersion string = '2025-10-06'
+@description('Image model capacity units. F1 drops this to 1; the SRE agent raises it back.')
 param imageCapacity int = 2
 
 var names = factoryNames(uniqueString(subscription().id, factoryResourceGroupName))
@@ -63,7 +65,7 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = {
   identity: { type: 'SystemAssigned' }
   properties: {
     displayName: 'Santa Observable Factory'
-    description: 'Elf reader (${chatModelName}) and workshop painter (gpt-image-1).'
+    description: 'Elf reader (${chatModelName}) and workshop painter (${imageModelName}).'
   }
 }
 
@@ -84,7 +86,7 @@ resource image 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   name: names.imageDeployment
   sku: { name: 'GlobalStandard', capacity: imageCapacity }
   properties: {
-    model: { format: 'OpenAI', name: 'gpt-image-1', version: imageModelVersion }
+    model: { format: 'OpenAI', name: imageModelName, version: imageModelVersion }
     versionUpgradeOption: 'NoAutoUpgrade'
     raiPolicyName: 'Microsoft.DefaultV2'
   }

@@ -111,10 +111,10 @@ function Get-StorageAccount {
     return $name
 }
 function Set-ImageCapacity([string]$Ai, [int]$Capacity) {
-    $d = Invoke-Az cognitiveservices account deployment show -g $Rg -n $Ai --deployment-name gpt-image-1 -o json | ConvertFrom-Json
-    Write-Host "  gpt-image-1 capacity $($d.sku.capacity) -> $Capacity"
+    $d = Invoke-Az cognitiveservices account deployment show -g $Rg -n $Ai --deployment-name elf-paint -o json | ConvertFrom-Json
+    Write-Host "  elf-paint capacity $($d.sku.capacity) -> $Capacity"
     # `deployment create` on an existing deployment updates it in place.
-    Invoke-Az cognitiveservices account deployment create -g $Rg -n $Ai --deployment-name gpt-image-1 `
+    Invoke-Az cognitiveservices account deployment create -g $Rg -n $Ai --deployment-name elf-paint `
         --model-name $d.properties.model.name --model-version $d.properties.model.version --model-format $d.properties.model.format `
         --sku-name $d.sku.name --sku-capacity $Capacity --only-show-errors -o none | Out-Null
     return [int]$d.sku.capacity

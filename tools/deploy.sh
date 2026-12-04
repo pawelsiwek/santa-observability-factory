@@ -10,6 +10,7 @@
 #   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
 #   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
 #   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
+#   tools/deploy.sh -s ai --image-model gpt-image-1.5:2025-12-16  # when the default image model is retiring
 #
 # Secrets never live in files: ELF_WRITER_KEY / TURNSTILE_SECRET / TURNSTILE_SITE_KEY come from the
 # environment, else the values already on letters-api are reused, else ELF_WRITER_KEY is generated.
@@ -26,6 +27,7 @@ SEQUENTIAL=0
 PG_SKU=""      # e.g. Standard_B2s or Standard_D2ds_v4 when the region has no B1ms capacity
 PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no capacity at all
 CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
+IMAGE_MODEL="" # name:version, e.g. gpt-image-1-mini:2025-10-06
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -38,6 +40,7 @@ while [ $# -gt 0 ]; do
     --pg-sku) PG_SKU="$2"; shift 2 ;;
     --pg-location) PG_LOCATION="$2"; shift 2 ;;
     --chat-model) CHAT_MODEL="$2"; shift 2 ;;
+    --image-model) IMAGE_MODEL="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -180,6 +183,10 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
     if [ -n "$CHAT_MODEL" ]; then
       printf '  "chatModelName": {"value": "%s"},\n' "${CHAT_MODEL%%:*}"
       printf '  "chatModelVersion": {"value": "%s"},\n' "${CHAT_MODEL#*:}"
+    fi
+    if [ -n "$IMAGE_MODEL" ]; then
+      printf '  "imageModelName": {"value": "%s"},\n' "${IMAGE_MODEL%%:*}"
+      printf '  "imageModelVersion": {"value": "%s"},\n' "${IMAGE_MODEL#*:}"
     fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"

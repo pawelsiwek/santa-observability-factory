@@ -35,6 +35,8 @@ param postgresLocation string = location
 param aiLocation string = location
 param chatModelName string = 'gpt-4.1-mini'
 param chatModelVersion string = '2025-04-14'
+param imageModelName string = 'gpt-image-1-mini'
+param imageModelVersion string = '2025-10-06'
 param imageCapacity int = 2
 
 // apps
@@ -138,6 +140,8 @@ module ai 'ai.bicep' = if (run.ai) {
     imageCapacity: imageCapacity
     chatModelName: chatModelName
     chatModelVersion: chatModelVersion
+    imageModelName: imageModelName
+    imageModelVersion: imageModelVersion
   }
   dependsOn: [ core ]
 }
