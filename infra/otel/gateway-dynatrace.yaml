@@ -1,0 +1,32 @@
+# Fan-out to Dynatrace — merged on top of gateway.yaml (second --config). Adds one exporter and three pipelines;
+# the receiver, extensions and the AMW pipeline come from the base file.
+#
+# Dynatrace OTLP ingest: https://<tenant>.live.dynatrace.com/api/v2/otlp (+ /v1/traces|metrics|logs, added by the
+# exporter). Token scopes: openTelemetryTrace.ingest, metrics.ingest, logs.ingest. The token is a Container App
+# secret surfaced as DT_API_TOKEN — never in this file.
+
+processors:
+  # The same metrics feed two stores with opposite expectations: Prometheus/AMW wants cumulative counters,
+  # Dynatrace rejects them and wants deltas. The gateway converts on the Dynatrace branch only.
+  cumulativetodelta/dynatrace: {}
+
+exporters:
+  otlphttp/dynatrace:
+    endpoint: ${env:DT_OTLP_ENDPOINT}
+    headers:
+      Authorization: "Api-Token ${env:DT_API_TOKEN}"
+
+service:
+  pipelines:
+    traces/dynatrace:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/dynatrace]
+    logs/dynatrace:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/dynatrace]
+    metrics/dynatrace:
+      receivers: [otlp]
+      processors: [memory_limiter, cumulativetodelta/dynatrace, batch]
+      exporters: [otlphttp/dynatrace]

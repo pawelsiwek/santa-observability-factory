@@ -10,7 +10,7 @@
 #   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
 #   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
 #   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
-#   DT_API_TOKEN=dt0c01.… tools/deploy.sh -s core --dynatrace-endpoint https://abc123.live.dynatrace.com/api/v2/otlp  # then -s apps --skip-build
+#   tools/deploy.sh -s gateway --amw-metrics-endpoint <url> [--amw-dcr-id <id>] [--dynatrace-endpoint <url>]  # OTel gateway (SLIs, Dynatrace)
 #   tools/deploy.sh -s ai --image-model gpt-image-1-mini:2025-10-06  # when the default image model is retiring
 #
 # Secrets never live in files: ELF_WRITER_KEY / TURNSTILE_SECRET / TURNSTILE_SITE_KEY come from the
@@ -30,7 +30,10 @@ PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no
 CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
 IMAGE_MODEL="" # name:version, e.g. gpt-image-2.5-sunburst:2026-09-08
 MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2026-07-31; "none" skips it
-DT_ENDPOINT="" # --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN in env): managed OTel agent fan-out
+DT_ENDPOINT="" # --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN in env): gateway's second destination
+AMW_ENDPOINT="" # --amw-metrics-endpoint https://<dce>/dataCollectionRules/<id>/streams/Custom-Metrics-Otel/otlp/v1/metrics (stage gateway)
+AMW_DCR_ID=""   # --amw-dcr-id /subscriptions/…/dataCollectionRules/…: grants id-santa-factory Monitoring Metrics Publisher
+MANAGED_AGENT=0 # --managed-otel-agent: alternative to the gateway — Container Apps managed OpenTelemetry agent → Dynatrace (stage core)
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -46,6 +49,9 @@ while [ $# -gt 0 ]; do
     --image-model) IMAGE_MODEL="$2"; shift 2 ;;
     --mai-model) MAI_MODEL="$2"; shift 2 ;;
     --dynatrace-endpoint) DT_ENDPOINT="$2"; shift 2 ;;
+    --amw-metrics-endpoint) AMW_ENDPOINT="$2"; shift 2 ;;
+    --amw-dcr-id) AMW_DCR_ID="$2"; shift 2 ;;
+    --managed-otel-agent) MANAGED_AGENT=1; shift ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -53,7 +59,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument: $1"; usage ;;
   esac
 done
-case "$STAGE" in core|messaging|data|ai|apps|observability|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
+case "$STAGE" in core|messaging|data|ai|apps|gateway|observability|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAIN_BICEP="$REPO_ROOT/infra/main.bicep"
@@ -203,6 +209,9 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
       printf '  "dynatraceOtlpEndpoint": {"value": "%s"},\n' "$(json_escape "$DT_ENDPOINT")"
       printf '  "dynatraceApiToken": {"value": "%s"},\n' "$(json_escape "$DT_API_TOKEN")"
     fi
+    [ "$MANAGED_AGENT" = 1 ] && printf '  "managedOtelAgent": {"value": true},\n'
+    [ -n "$AMW_ENDPOINT" ] && printf '  "amwOtlpMetricsEndpoint": {"value": "%s"},\n' "$(json_escape "$AMW_ENDPOINT")"
+    [ "$OTLP_GATEWAY" = 1 ] && printf '  "otlpGateway": {"value": true},\n'
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"
     [ -n "$ts_secret" ] && printf '  "turnstileSecret": {"value": "%s"},\n' "$(json_escape "$ts_secret")"
@@ -306,6 +315,14 @@ upload_media() {  # sleigh-cam clips → gifts/video on the storage account (pub
   done
 }
 
+grant_metrics_publisher() {  # id-santa-factory → Monitoring Metrics Publisher on the AMW's data collection rule
+  [ -n "$AMW_DCR_ID" ] || { echo "No --amw-dcr-id: assign 'Monitoring Metrics Publisher' to $IDENTITY_NAME on the workspace's DCR yourself."; return 0; }
+  pid=$(az identity show -g "$FACTORY_RG" -n "$IDENTITY_NAME" --query principalId -o tsv)
+  step "Granting Monitoring Metrics Publisher on $AMW_DCR_ID"
+  az role assignment create --assignee-object-id "$pid" --assignee-principal-type ServicePrincipal \
+    --role "Monitoring Metrics Publisher" --scope "$AMW_DCR_ID" --only-show-errors -o none
+}
+
 show_endpoints() {
   web=$(az containerapp show -g "$FACTORY_RG" -n letters-web --query properties.configuration.ingress.fqdn -o tsv 2>/dev/null || true)
   api=$(az containerapp show -g "$FACTORY_RG" -n letters-api --query properties.configuration.ingress.fqdn -o tsv 2>/dev/null || true)
@@ -323,6 +340,8 @@ else
 fi
 
 if [ -n "$DT_ENDPOINT" ] && [ -z "${DT_API_TOKEN:-}" ]; then die "--dynatrace-endpoint needs DT_API_TOKEN in the environment (never on the command line)."; fi
+if [ "$STAGE" = gateway ] && [ -z "$AMW_ENDPOINT" ]; then die "stage gateway needs --amw-metrics-endpoint (AMW → Data collection: DCE + DCR immutable id, stream Custom-Metrics-Otel)."; fi
+OTLP_GATEWAY=0
 case " $STAGES " in *" core "*) register_providers ;; esac
 
 if [ -z "$IMAGE_TAG" ]; then
@@ -336,6 +355,10 @@ for s in $STAGES; do
     apps)
       [ "$SKIP_BUILD" = 1 ] || build_images "$IMAGE_TAG"
       upload_media
+      # When the otel-gateway collector exists, every app exports OTLP to it (next to App Insights).
+      if az containerapp show -g "$FACTORY_RG" -n otel-gateway --query name -o tsv >/dev/null 2>&1; then
+        OTLP_GATEWAY=1; echo "otel-gateway found: apps will export OTLP to http://otel-gateway"
+      fi
       elf_key="${ELF_WRITER_KEY:-}"
       [ -n "$elf_key" ] || elf_key=$(existing_secret letters-api elf-writer-key)
       if [ -z "$elf_key" ]; then echo "ELF_WRITER_KEY not set and none deployed yet — generating a new one."; elf_key=$(random_key); fi
@@ -349,6 +372,7 @@ for s in $STAGES; do
   esac
   deploy_stage "$s" "$IMAGE_TAG" "$elf_key" "$ts_secret"
   [ "$s" = data ] && init_postgres_principal
+  [ "$s" = gateway ] && grant_metrics_publisher
   [ "$s" = apps ] && show_endpoints
 done
 

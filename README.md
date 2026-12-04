@@ -71,7 +71,7 @@ Bicep only (`infra/`). Two equivalent drivers — bash (macOS/Linux, needs only 
 
 ```bash
 tools/deploy.sh                           # core → messaging → data → ai → apps
-tools/deploy.sh -s apps -t <tag>          # stages: core | messaging | data | ai | apps | observability | agent | all
+tools/deploy.sh -s apps -t <tag>          # stages: core | messaging | data | ai | apps | gateway | observability | agent | all
 tools/deploy.sh -s apps --skip-build      # deploy :latest without building
 tools/deploy.sh -l westeurope             # other region
 
@@ -130,26 +130,39 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
 | elf-writer | `RATE_PER_MIN` (20), `DAILY_PROFILE` (on), `BURST` (off \| school-is-out \| christmas-eve), `NAUGHTY_RATIO` (0.05), `CLIENT_ERRORS` (0.02), `REAL_IMAGE_RATIO` (0.01) |
 | all | `POSTGRES_MAX_POOL_SIZE` (10), `DEADLINE_MIN` (45), `OTEL_SAMPLING_RATIO` (1) |
 
-## Fan-out to Dynatrace (managed OpenTelemetry agent)
+## OpenTelemetry gateway: SLIs (Azure Monitor Workspace) and Dynatrace
 
-Hybrid pattern: every app keeps the in-process Azure Monitor exporter (Application Insights gets traces, logs **and
-metrics** — the health model lives on those), and the Container Apps environment runs the managed OpenTelemetry agent
-with Dynatrace as its only destination. The agent injects `OTEL_EXPORTER_OTLP_ENDPOINT` into every app; `Factory.Shared`
-sees it and adds an OTLP exporter for all three signals. Nothing changes in the code — only the environment:
+Every service exports OTLP once; the collector `otel-gateway` (stage `gateway`, `infra/otel-gateway.bicep`) decides where
+it goes. Its configuration is two files in the repo, handed to the collector unchanged:
+
+- [`infra/otel/gateway.yaml`](infra/otel/gateway.yaml) — metrics → Azure Monitor Workspace through native OTLP ingestion
+  (Entra auth with `id-santa-factory`). This is what makes `gifts_delivered_total` available to Azure Monitor SLIs: SLIs read
+  metrics only from an Azure Monitor Workspace, never from Application Insights or platform metrics.
+- [`infra/otel/gateway-dynatrace.yaml`](infra/otel/gateway-dynatrace.yaml) — merged on top when a Dynatrace endpoint is given:
+  traces, logs and metrics to Dynatrace, with `cumulativetodelta` on that branch only (Prometheus wants cumulative, Dynatrace
+  wants delta).
+
+Application Insights stays in-process in every app (metrics, Live Metrics, application map): the gateway can die without the
+demo going blind.
 
 ```bash
-read -s DT_API_TOKEN && export DT_API_TOKEN       # ingest token: logs.ingest, metrics.ingest, openTelemetryTrace.ingest
-tools/deploy.sh -s core --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp
-tools/deploy.sh -s apps --skip-build --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp
+# 1. Azure Monitor Workspace → Data collection: note the DCE, the DCR immutable id, and the DCR resource id
+AMW_URL='https://<dce>.<region>.ingest.monitor.azure.com/dataCollectionRules/<immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics'
+# 2. (optional) Dynatrace ingest token: openTelemetryTrace.ingest, metrics.ingest, logs.ingest
+read -s DT_API_TOKEN && export DT_API_TOKEN
+# 3. the gateway, then point the apps at it (deploy.sh detects the gateway and sets OTEL_EXPORTER_OTLP_ENDPOINT)
+tools/deploy.sh -s gateway --amw-metrics-endpoint "$AMW_URL" --amw-dcr-id <dcr-resource-id> \
+  [--dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp]
+tools/deploy.sh -s apps --skip-build
 ```
 
-The second call sets `OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE=DELTA` (Dynatrace drops cumulative metrics).
-Both calls must carry the flag; a `core` run without it switches the agent off again. In the portal the result is visible
-on the environment under Settings → OpenTelemetry. Known limits of the agent: one replica, in-memory buffer (~5 min),
-gRPC only, environment-wide, and Application Insights as an agent destination would not accept metrics — hence hybrid.
+Check: AMW → Prometheus explorer → `gifts_delivered_total` within ~2 min; then the service group's **Create SLI** wizard
+lists the factory's metrics.
 
-`OTEL_EXPORTER_DYNATRACE=true` + `DT_OTLP_ENDPOINT`/`DT_API_TOKEN` is the older in-process alternative (no agent, token
-in app env); kept for local runs.
+Alternative without an own collector: the Container Apps managed OpenTelemetry agent (`tools/deploy.sh -s core
+--managed-otel-agent --dynatrace-endpoint …`, then `-s apps`). It fans out to Dynatrace from the environment itself, but
+cannot deliver metrics to Application Insights or authenticate to an Azure Monitor Workspace, so it does not replace the
+gateway for SLIs. `OTEL_EXPORTER_DYNATRACE=true` + `DT_OTLP_ENDPOINT`/`DT_API_TOKEN` is the older in-process path for local runs.
 
 ## Running cost
 

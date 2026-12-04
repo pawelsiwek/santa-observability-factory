@@ -1,0 +1,51 @@
+# OpenTelemetry Collector — the factory's telemetry gateway (Container App `otel-gateway`).
+# Every service exports OTLP once, to http://otel-gateway; this file decides where it goes from here.
+# Base: metrics → Azure Monitor Workspace (Prometheus store the SLIs read). Fan-out to Dynatrace is a second
+# file, gateway-dynatrace.yaml, merged on top with a second --config flag.
+#
+# Values in ${env:…} come from the Container App's environment (infra/otel-gateway.bicep).
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318          # Container Apps ingress → 4318 (OTLP/HTTP)
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+extensions:
+  health_check:
+    endpoint: 0.0.0.0:13133
+  # Azure Monitor Workspace accepts only Entra-authenticated writes. DefaultAzureCredential + AZURE_CLIENT_ID
+  # = the managed identity id-santa-factory, which needs Monitoring Metrics Publisher on the workspace's DCR.
+  azure_auth:
+    use_default: true
+    scopes:
+      - https://monitor.azure.com/.default
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 350
+  batch:
+    timeout: 5s
+
+exporters:
+  # Native OTLP ingestion into Azure Monitor:
+  #   https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics
+  # Counters stay cumulative — that is what PromQL rate() and the SLI engine expect.
+  otlphttp/amw:
+    metrics_endpoint: ${env:AMW_OTLP_METRICS_ENDPOINT}
+    auth:
+      authenticator: azure_auth
+
+service:
+  extensions: [health_check, azure_auth]
+  telemetry:
+    logs:
+      level: info
+  pipelines:
+    metrics/amw:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlphttp/amw]

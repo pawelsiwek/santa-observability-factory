@@ -4,7 +4,6 @@
 targetScope = 'resourceGroup'
 
 import { factoryNames } from 'modules/naming.bicep'
-import { otelCollectorSidecar, otlpEndpointEnv } from 'modules/otel-collector.bicep'
 
 param location string = resourceGroup().location
 param factoryResourceGroupName string = resourceGroup().name
@@ -27,9 +26,8 @@ param elfWriterKey string
 @description('Deadline for a letter in minutes.')
 param deadlineMinutes int = 45
 
-@description('D1: add the stubbed OTel Collector sidecar to every app.')
-param enableOtelCollector bool = false
-param amwIngestionEndpoint string = ''
+@description('Point every service at the otel-gateway collector (stage gateway): OTLP/HTTP to http://otel-gateway, next to the in-process Azure Monitor exporter.')
+param otlpGateway bool = false
 
 var names = factoryNames(uniqueString(subscription().id, factoryResourceGroupName))
 
@@ -81,7 +79,13 @@ var turnstileEnv = concat(
 var elfWriterKeyEnv = [ { name: 'ELF_WRITER_KEY', secretRef: 'elf-writer-key' } ]
 // OTEL_EXPORTER_OTLP_ENDPOINT / _PROTOCOL are injected by the managed agent itself; Dynatrace needs delta metrics.
 // (The D1 sidecar collector below sets its own OTLP endpoint — do not combine the two.)
-var otlpEnv = otlpFanOut ? [ { name: 'OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE', value: 'DELTA' } ] : []
+var otlpEnv = concat(
+  otlpFanOut ? [ { name: 'OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE', value: 'DELTA' } ] : [],
+  otlpGateway ? [
+    { name: 'OTEL_EXPORTER_OTLP_ENDPOINT', value: 'http://otel-gateway' }
+    { name: 'OTEL_EXPORTER_OTLP_PROTOCOL', value: 'http/protobuf' }
+  ] : []
+)
 
 // Chaos knobs with healthy defaults (HANDOFF §3). chaos.ps1 changes them with az containerapp update.
 var appSpecific = {
@@ -239,8 +243,6 @@ var secretsByApp = {
   'elf-writer': [ { name: 'elf-writer-key', value: elfWriterKey } ]
 }
 
-var sidecar = otelCollectorSidecar(amwIngestionEndpoint, uami.properties.clientId)
-
 resource apps 'Microsoft.App/containerApps@2025-01-01' = [for svc in [ 'letters-web', 'letters-api', 'elf-reader', 'workshop', 'logistics', 'elf-writer' ]: {
   name: svc
   location: location
@@ -266,18 +268,15 @@ resource apps 'Microsoft.App/containerApps@2025-01-01' = [for svc in [ 'letters-
       secrets: concat(baseSecrets, secretsByApp[svc])
     }
     template: {
-      containers: concat(
-        [
-          {
-            name: svc
-            image: '${acr.properties.loginServer}/${svc}:${imageTag}'
-            resources: { cpu: json('0.25'), memory: '0.5Gi' }
-            env: concat(commonEnv, appSpecific[svc], otlpEnv, enableOtelCollector ? [ otlpEndpointEnv ] : [])
-            probes: probes
-          }
-        ],
-        enableOtelCollector ? [ sidecar ] : []
-      )
+      containers: [
+        {
+          name: svc
+          image: '${acr.properties.loginServer}/${svc}:${imageTag}'
+          resources: { cpu: json('0.25'), memory: '0.5Gi' }
+          env: concat(commonEnv, appSpecific[svc], otlpEnv)
+          probes: probes
+        }
+      ]
       scale: scale[svc]
     }
   }

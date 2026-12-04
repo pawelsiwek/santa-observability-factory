@@ -641,7 +641,7 @@ resource amw 'Microsoft.Monitor/accounts@2023-04-03' = if (enableSli) {
   tags: tags
 }
 // TODO(decision): D1 — SLI resources (gift-on-time 95 %/1 d, letters-availability 99.5 %, sleigh-punctuality 98 %)
-// need metrics in the AMW (OTel Collector sidecar, infra/modules/otel-collector.bicep) and the SLI preview API;
+// need metrics in the AMW (the otel-gateway collector, infra/otel-gateway.bicep) and the SLI preview API;
 // not modelled until D1 flips to yes. The same measures exist above as KQL signals.
 
 output healthModelId string = hm.id

@@ -7,7 +7,7 @@
 //   az deployment sub create -l swedencentral -f infra/main.bicep -p infra/main.parameters.json -p stage=core ...
 targetScope = 'subscription'
 
-@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'observability', 'agent', 'all' ])
+@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'gateway', 'observability', 'agent', 'all' ])
 @description('"all" deploys core→apps (+observability/agent if their flags are set) and assumes images already exist in ACR.')
 param stage string = 'all'
 
@@ -69,6 +69,7 @@ var run = {
   data: stage == 'data' || stage == 'all'
   ai: stage == 'ai' || stage == 'all'
   apps: stage == 'apps' || stage == 'all'
+  gateway: stage == 'gateway'
   observability: stage == 'observability' || (stage == 'all' && deployObservabilityWithAll)
   agent: stage == 'agent' || (stage == 'all' && deployAgentWithAll)
 }
@@ -101,8 +102,8 @@ module core 'core.bicep' = if (run.core) {
     location: location
     factoryResourceGroupName: factoryResourceGroupName
     tags: tags
-    dynatraceOtlpEndpoint: dynatraceOtlpEndpoint
-    dynatraceApiToken: dynatraceApiToken
+    dynatraceOtlpEndpoint: managedOtelAgent ? dynatraceOtlpEndpoint : ''
+    dynatraceApiToken: managedOtelAgent ? dynatraceApiToken : ''
   }
 }
 
@@ -167,9 +168,23 @@ module apps 'apps.bicep' = if (run.apps) {
     turnstileSiteKey: turnstileSiteKey
     turnstileSecret: turnstileSecret
     elfWriterKey: elfWriterKey
-    otlpFanOut: !empty(dynatraceOtlpEndpoint)
+    otlpFanOut: managedOtelAgent && !empty(dynatraceOtlpEndpoint)
+    otlpGateway: otlpGateway
   }
   dependsOn: [ core, messaging, data, ai ]
+}
+
+module gateway 'otel-gateway.bicep' = if (run.gateway) {
+  name: 'santa-otel-gateway'
+  scope: factoryRg
+  params: {
+    location: location
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    amwOtlpMetricsEndpoint: amwOtlpMetricsEndpoint
+    dynatraceOtlpEndpoint: dynatraceOtlpEndpoint
+    dynatraceApiToken: dynatraceApiToken
+  }
 }
 
 module observability 'observability.bicep' = if (run.observability) {
