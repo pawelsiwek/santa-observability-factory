@@ -174,7 +174,7 @@ Use `Azure.Monitor.OpenTelemetry.AspNetCore` (`UseAzureMonitor()`) in every serv
 | `sleigh_dispatches_total` | counter | `region` |
 | `sleigh_load_factor` | histogram | `region` |
 | `sleigh_departure_delay_seconds` | histogram | `region` |
-| `gifts_delivered_total` | counter | `region`, `on_time` |
+| `gifts_delivered_total` | counter | `region`, `on_time` (`yes` / `no` — strings, not booleans: the SLI wizard mis-serialises a `true` filter value) |
 | `time_to_delivery_seconds` | histogram | `region` |
 | `openai_requests_total` | counter | `deployment`, `status_code` |
 
