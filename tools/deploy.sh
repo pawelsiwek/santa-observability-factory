@@ -202,8 +202,11 @@ init_postgres_principal() {
     PG_MODE=psql
   else
     PG_MODE=az
-    echo "psql not found — using 'az postgres flexible-server execute' (installs the rdbms-connect extension into ~/.azure on first use)."
-    az config set extension.use_dynamic_install=yes_without_prompt -o none 2>/dev/null || true
+    echo "psql not found — using 'az postgres flexible-server execute' (rdbms-connect extension)."
+    if ! az extension show --name rdbms-connect -o none 2>/dev/null; then
+      az extension add --name rdbms-connect --only-show-errors -o none \
+        || die "Could not install the az extension 'rdbms-connect'. Install psql (brew install libpq) or run this stage in Azure Cloud Shell."
+    fi
   fi
   pg_name=$(az postgres flexible-server list -g "$FACTORY_RG" --query "[0].name" -o tsv)
   pg_fqdn=$(az postgres flexible-server list -g "$FACTORY_RG" --query "[0].fullyQualifiedDomainName" -o tsv)
