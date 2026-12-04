@@ -100,7 +100,7 @@ public sealed class IndexModel(LettersApiClient api, LettersWebOptions options, 
         try
         {
             var statsTask = api.GetStatsAsync(ct);
-            var giftsTask = api.GetGiftsAsync(region: null, day: "all", q: null, page: 1, ct);
+            var giftsTask = api.GetGiftsAsync(region: null, day: "all", q: null, who: null, page: 1, ct);
             await Task.WhenAll(statsTask, giftsTask);
             Stats = statsTask.Result;
             Fresh = giftsTask.Result.Groups

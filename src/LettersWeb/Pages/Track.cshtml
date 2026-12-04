@@ -177,7 +177,7 @@ else
                     </dl>
                     @if (l.Status == LetterStatus.Delivered)
                     {
-                        <a class="btn btn-green" href="/gifts?day=all&amp;q=@Uri.EscapeDataString(l.GiftTitle ?? "")">See it in the gallery</a>
+                        <a class="btn btn-green" href="/gifts?day=all&amp;who=@(l.Synthetic ? "elves" : "children")&amp;q=@Uri.EscapeDataString(l.GiftTitle ?? "")">See it in the gallery</a>
                     }
                     else
                     {

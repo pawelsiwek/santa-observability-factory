@@ -32,7 +32,18 @@
     {
         <input type="hidden" name="day" value="@Model.Day" />
     }
+    @if (Model.Who != "everyone")
+    {
+        <input type="hidden" name="who" value="@Model.Who" />
+    }
     <button type="submit" class="sr-only">Search</button>
+    <span class="gap" aria-hidden="true"></span>
+    <span class="chips" role="group" aria-label="Who wrote the letter">
+        @foreach (var (value, label) in GiftsModel.Whos)
+        {
+            <a class="chip @(Model.Who == value ? "on" : "") @(value == "children" ? "chip-child" : "")" href="@Model.Link(who: value)" aria-current="@(Model.Who == value ? "true" : null)">@label</a>
+        }
+    </span>
     <span class="gap" aria-hidden="true"></span>
     <span class="chips" role="group" aria-label="Region">
         <a class="chip @(Model.Region is null ? "on" : "")" href="@Model.Link(region: null)" aria-current="@(Model.Region is null ? "true" : null)">All regions</a>
@@ -68,7 +79,7 @@ else if (g is null || g.Groups.Count == 0)
         }
         else if (Model.Day != "all")
         {
-            <p class="lead">No sleigh has landed with these filters yet. <a href="@Model.Link(day: "all")" style="color:var(--gold);font-weight:800">See all of December →</a></p>
+            <p class="lead">No sleigh has landed with these filters yet. <a href="@Model.Link(day: "all")" style="color:var(--gold);font-weight:800">See all of December →</a>@if (Model.Who == "children") {<text> Children's letters are rare among the elves' thousands — a sleigh with one lands every few minutes.</text>}</p>
         }
         else
         {
@@ -99,7 +110,7 @@ else
             <div class="cards">
                 @foreach (var gift in group.Items)
                 {
-                    <article class="card">
+                    <article class="card @(gift.Synthetic ? "" : "real")">
                         <partial name="_GiftPicture" model="@(new LettersWeb.Pages.Shared.GiftPicture(gift.ImageUrl, gift.GiftTitle, Coal: gift.Coal, Size: 512, Note: gift.Coal ? null : "Painting on its way"))" />
                         <div class="meta">
                             <strong>@gift.GiftTitle</strong>
@@ -107,6 +118,10 @@ else
                             @if (gift.Synthetic)
                             {
                                 <span class="badge-elf" title="Written by the elf-writer, the factory's traffic generator">elf-written</span>
+                            }
+                            else
+                            {
+                                <span class="badge-elf badge-child" title="A real letter, written on this site">from a child</span>
                             }
                         </div>
                     </article>

@@ -31,20 +31,23 @@ public static class QueryEndpoints
         };
     }
 
-    private static async Task<IResult> GiftsAsync(string? region, string? day, string? q, int? page, NpgsqlDataSource db, CancellationToken ct)
+    private static async Task<IResult> GiftsAsync(string? region, string? day, string? q, string? who, int? page, NpgsqlDataSource db, CancellationToken ct)
     {
         var p = Math.Max(1, page ?? 1);
         var (from, to) = DayRange(day);
         region = Regions.All.FirstOrDefault(r => string.Equals(r, region, StringComparison.OrdinalIgnoreCase));
         var search = string.IsNullOrWhiteSpace(q) ? null : "%" + q.Trim().Replace("%", "").Replace("_", "") + "%";
+        // who: children (real letters), elves (elf-writer), anything else = everyone
+        bool? synthetic = who?.ToLowerInvariant() switch { "children" => false, "elves" => true, _ => null };
         const string where = """
             where l.status = 'delivered'
               and (@region::text is null or l.region = @region)
+              and (@synthetic::boolean is null or l.synthetic = @synthetic)
               and (@from::timestamptz is null or l.delivered_at >= @from)
               and (@to::timestamptz is null or l.delivered_at < @to)
               and (@search::text is null or l.gift_title ilike @search or l.child_name ilike @search)
             """;
-        var args = new { region, from, to, search, limit = PageSize, offset = (p - 1) * PageSize };
+        var args = new { region, from, to, search, synthetic, limit = PageSize, offset = (p - 1) * PageSize };
         await using var conn = await db.OpenConnectionAsync(ct);
         var total = await conn.ExecuteScalarAsync<int>(new CommandDefinition($"select count(*) from factory.letters l {where}", args, cancellationToken: ct));
         var rows = (await conn.QueryAsync<GiftRow>(new CommandDefinition($"""

@@ -82,12 +82,13 @@ public sealed class LettersApiClient(HttpClient http, ILogger<LettersApiClient> 
     public Task<LetterDto?> GetLetterAsync(string id, CancellationToken ct) =>
         GetAsync<LetterDto>($"api/letters/{Uri.EscapeDataString(id)}", "get-letter", allowNotFound: true, ct);
 
-    public async Task<GiftPageDto> GetGiftsAsync(string? region, string? day, string? q, int page, CancellationToken ct)
+    public async Task<GiftPageDto> GetGiftsAsync(string? region, string? day, string? q, string? who, int page, CancellationToken ct)
     {
         var query = new List<string>();
         if (!string.IsNullOrEmpty(region)) query.Add("region=" + Uri.EscapeDataString(region));
         if (!string.IsNullOrEmpty(day)) query.Add("day=" + Uri.EscapeDataString(day));
         if (!string.IsNullOrEmpty(q)) query.Add("q=" + Uri.EscapeDataString(q));
+        if (!string.IsNullOrEmpty(who)) query.Add("who=" + Uri.EscapeDataString(who));
         query.Add("page=" + page.ToString(System.Globalization.CultureInfo.InvariantCulture));
         return (await GetAsync<GiftPageDto>("api/gifts?" + string.Join('&', query), "get-gifts", allowNotFound: false, ct))!;
     }
