@@ -29,7 +29,9 @@ public sealed record LetterDto(
     DateTimeOffset? ExpectedLandingAt,
     string? SleighRunId,
     bool? OnTime,
-    IReadOnlyList<LetterEventDto> Events);
+    IReadOnlyList<LetterEventDto> Events,
+    /// <summary>While the letter waits for the workshop: letters ahead of it in the same lane (real or synthetic). Null otherwise.</summary>
+    int? QueueAhead = null);
 
 /// <summary>A delivered gift. <see cref="Coal"/> = naughty list (no picture, a lump of coal instead).</summary>
 public sealed record GiftDto(string LetterId, string GiftTitle, string? ChildName, string Country, string Region, string? ImageUrl, bool Synthetic, DateTimeOffset DeliveredAt, bool? OnTime, bool Coal = false);

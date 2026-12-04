@@ -77,9 +77,18 @@ public static class LetterEndpoints
             "select stage, detail, at from factory.letter_events where letter_id = @id order by at, id", new { id = l.Id }, cancellationToken: ct)))
             .Select(e => new LetterEventDto(e.Stage, e.Detail, Time.Utc(e.At))).ToList();
         Activity.Current.Tag(l.Id, l.Region, l.Synthetic);
+        // Queue position: letters in the same workshop lane (real vs synthetic) that were read before this one and are still waiting.
+        int? queueAhead = null;
+        if (l.Status == LetterStatus.Read && l.Nice == true && l.ReadAt is { } readAt)
+        {
+            queueAhead = await conn.ExecuteScalarAsync<int>(new CommandDefinition("""
+                select count(*) from factory.letters
+                where status = 'read' and nice and synthetic = @synthetic and read_at < @readAt
+                """, new { synthetic = l.Synthetic, readAt }, cancellationToken: ct));
+        }
         return Results.Ok(new LetterDto(l.Id, l.ChildName, l.Country, l.Region, l.Status, l.Nice, l.GiftTitle, l.ImageUrl, l.Synthetic,
             Time.Utc(l.ReceivedAt), Time.Utc(l.DeadlineAt), Time.Utc(l.ReadAt), Time.Utc(l.PaintedAt), Time.Utc(l.PackedAt), Time.Utc(l.ShippedAt),
-            Time.Utc(l.DeliveredAt), Time.Utc(l.EtaAt), l.SleighRunId, l.OnTime, events));
+            Time.Utc(l.DeliveredAt), Time.Utc(l.EtaAt), l.SleighRunId, l.OnTime, events, queueAhead));
     }
 
     private sealed record LetterRow(string Id, string? ChildName, string Country, string Region, string Status, bool? Nice, string? GiftTitle, string? ImageUrl,

@@ -90,11 +90,22 @@ public sealed class TrackModel(LettersApiClient api) : PageModel
                 var when = mins <= 0 ? "landing now" : $"lands in {mins} min";
                 return eta <= l.DeadlineAt ? ($"On time · {when}", "") : ($"Running late · {when}", "late");
             }
+            if (l.Status == LetterStatus.Read && l.QueueAhead is { } ahead)
+                return ahead == 0 ? ("In the workshop · your turn now", "") : ($"In the workshop · {ahead} ahead of you", "");
             return Now <= l.DeadlineAt
                 ? ($"On time · deadline {Format.MinutesUntil(l.DeadlineAt, Now)} min away", "")
                 : ("Past the deadline · still coming", "late");
         }
     }
+
+    /// <summary>Live line for the workshop step while the letter waits: its place in the elves' queue.</summary>
+    private string QueueLine => Letter?.QueueAhead switch
+    {
+        null => "Elf agents are painting your gift right now.",
+        0 => "An elf agent has just picked up your letter — painting now.",
+        1 => "One letter ahead of yours; an elf agent will pick it up any moment.",
+        var n => $"{n} letters ahead of yours in the elves' queue — they paint several at once.",
+    };
 
     /// <summary>One-sentence summary under the heading, built only from what has happened (HTML: the sleigh id is highlighted).</summary>
     public IHtmlContent Summary
@@ -145,7 +156,7 @@ public sealed class TrackModel(LettersApiClient api) : PageModel
                     "The coal elves are polishing a lump of coal.", "")
                 : (LetterStatus.Painted, l.PaintedAt, "Painted in the workshop",
                     l.PaintedAt is { } p && l.ReadAt is { } r ? $"An elf agent painted it in {Format.Duration(p - r)} and put it on the shelf." : "An elf agent painted it and put it on the shelf.",
-                    "Elf agents are painting your gift right now.",
+                    QueueLine,
                     "Elf agents will paint your gift."),
             (LetterStatus.Packed, l.PackedAt, l.SleighRunId is null ? "Loaded on a sleigh" : $"Loaded on sleigh {l.SleighRunId}",
                 $"Packed and waiting for take-off to {region}.",
