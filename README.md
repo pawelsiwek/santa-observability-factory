@@ -67,12 +67,19 @@ Set `FACTORY_SKIP_INTEGRATION=1` to skip the integration test.
 
 ## Deploy to Azure
 
-Bicep only (`infra/`), driven by PowerShell:
+Bicep only (`infra/`). Two equivalent drivers — bash (macOS/Linux, needs `az`, `git`, `curl`, `psql`) or PowerShell:
 
 ```bash
-pwsh tools/deploy.ps1 -Stage all          # core | messaging | data | ai | apps | observability | agent | all
+tools/deploy.sh                           # core → messaging → data → ai → apps
+tools/deploy.sh -s apps -t <tag>          # stages: core | messaging | data | ai | apps | observability | agent | all
+tools/deploy.sh -s apps --skip-build      # deploy :latest without building
+tools/deploy.sh -l westeurope             # other region
+
+pwsh tools/deploy.ps1 -Stage all          # same stages, PowerShell 7
 pwsh tools/destroy.ps1
 ```
+
+`psql` on macOS: `brew install libpq` and add `/opt/homebrew/opt/libpq/bin` to `PATH`.
 
 Deploy `observability` only after about 24 h of traffic: dynamic thresholds need history.
 
