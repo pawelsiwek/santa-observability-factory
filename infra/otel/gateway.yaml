@@ -31,8 +31,10 @@ processors:
     timeout: 5s
 
 exporters:
-  # Native OTLP ingestion into Azure Monitor:
-  #   https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics
+  # Native OTLP ingestion into Azure Monitor, through the workspace's default DCE + DCR:
+  #   https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics
+  # The stream name is the one the default DCR declares ("OpenTelemetry Metrics (direct)" in the portal); a DCR you
+  # create yourself from the Azure Monitor Community template declares Custom-Metrics-Otel instead. Case-sensitive.
   # Counters stay cumulative — that is what PromQL rate() and the SLI engine expect.
   otlp_http/amw:
     metrics_endpoint: ${env:AMW_OTLP_METRICS_ENDPOINT}

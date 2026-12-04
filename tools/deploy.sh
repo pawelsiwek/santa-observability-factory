@@ -31,7 +31,7 @@ CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-0
 IMAGE_MODEL="" # name:version, e.g. gpt-image-2.5-sunburst:2026-09-08
 MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2026-07-31; "none" skips it
 DT_ENDPOINT="" # --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN in env): gateway's second destination
-AMW_ENDPOINT="" # --amw-metrics-endpoint https://<dce>/dataCollectionRules/<id>/streams/Custom-Metrics-Otel/otlp/v1/metrics (stage gateway)
+AMW_ENDPOINT="" # --amw-metrics-endpoint https://<dce>/dataCollectionRules/<id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics (stage gateway)
 AMW_DCR_ID=""   # --amw-dcr-id /subscriptions/…/dataCollectionRules/…: grants id-santa-factory Monitoring Metrics Publisher
 MANAGED_AGENT=0 # --managed-otel-agent: alternative to the gateway — Container Apps managed OpenTelemetry agent → Dynatrace (stage core)
 
@@ -351,7 +351,7 @@ if [ -n "$DT_ENDPOINT" ]; then
     *.apps.dynatrace.com*) die "--dynatrace-endpoint must use <env>.live.dynatrace.com, not .apps. (the apps host returns 404 for OTLP)." ;;
   esac
 fi
-if [ "$STAGE" = gateway ] && [ -z "$AMW_ENDPOINT" ]; then die "stage gateway needs --amw-metrics-endpoint (AMW → Data collection: DCE + DCR immutable id, stream Custom-Metrics-Otel)."; fi
+if [ "$STAGE" = gateway ] && [ -z "$AMW_ENDPOINT" ]; then die "stage gateway needs --amw-metrics-endpoint (AMW → Data collection: DCE + DCR immutable id, stream Microsoft-OtelMetrics)."; fi
 OTLP_GATEWAY=0
 case " $STAGES " in *" core "*) register_providers ;; esac
 

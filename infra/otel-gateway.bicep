@@ -13,7 +13,7 @@ param location string = resourceGroup().location
 param factoryResourceGroupName string = resourceGroup().name
 param tags object = {}
 
-@description('Native OTLP metrics ingestion URL of the Azure Monitor Workspace: https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics (AMW → Data collection; see README "SLIs").')
+@description('Native OTLP metrics ingestion URL of the Azure Monitor Workspace: https://<dce>/dataCollectionRules/<dcr-immutable-id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics (AMW → Data collection; see README "SLIs").')
 param amwOtlpMetricsEndpoint string
 
 @description('Dynatrace OTLP base URL (https://<environment-id>.live.dynatrace.com/api/v2/otlp — live., not apps.). Empty = metrics to AMW only.')

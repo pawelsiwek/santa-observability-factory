@@ -146,8 +146,9 @@ Application Insights stays in-process in every app (metrics, Live Metrics, appli
 demo going blind.
 
 ```bash
-# 1. Azure Monitor Workspace → Data collection: note the DCE, the DCR immutable id, and the DCR resource id
-AMW_URL='https://<dce>.<region>.ingest.monitor.azure.com/dataCollectionRules/<immutable-id>/streams/Custom-Metrics-Otel/otlp/v1/metrics'
+# 1. Azure Monitor Workspace → Overview: the metrics ingestion endpoint gives DCE + DCR immutable id; the stream is the
+#    default DCR's Microsoft-OtelMetrics (check: az monitor data-collection rule show --ids <dcr> --query dataFlows[].streams)
+AMW_URL='https://<dce>.<region>.ingest.monitor.azure.com/dataCollectionRules/<immutable-id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics'
 # 2. (optional) Dynatrace platform token (dt0s16…): openpipeline:traces:ingest, openpipeline:metrics:ingest, openpipeline:logs:ingest
 read -s DT_API_TOKEN && export DT_API_TOKEN
 # 3. the gateway, then point the apps at it (deploy.sh detects the gateway and sets OTEL_EXPORTER_OTLP_ENDPOINT)
