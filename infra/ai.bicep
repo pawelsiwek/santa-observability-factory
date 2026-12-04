@@ -25,8 +25,8 @@ param chatModelVersion string = '2025-04-14'
 @description('Chat model capacity in thousands of tokens per minute.')
 param chatCapacity int = 50
 @description('Image model for the workshop. gpt-image-1 2025-04-15 was deprecated 2026-10-28. List deployable ones:\n//   az cognitiveservices model list -l <region> --query "[?starts_with(model.name,\'gpt-image\')].{n:model.name,v:model.version,retire:model.deprecation.inference}" -o table')
-param imageModelName string = 'gpt-image-1-mini'
-param imageModelVersion string = '2025-10-06'
+param imageModelName string = 'gpt-image-2.5-sunburst'
+param imageModelVersion string = '2026-09-08'
 @description('Image model capacity units. F1 drops this to 1; the SRE agent raises it back.')
 param imageCapacity int = 2
 

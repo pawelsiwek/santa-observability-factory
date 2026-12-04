@@ -35,8 +35,8 @@ param postgresLocation string = location
 param aiLocation string = location
 param chatModelName string = 'gpt-4.1-mini'
 param chatModelVersion string = '2025-04-14'
-param imageModelName string = 'gpt-image-1-mini'
-param imageModelVersion string = '2025-10-06'
+param imageModelName string = 'gpt-image-2.5-sunburst'
+param imageModelVersion string = '2026-09-08'
 param imageCapacity int = 2
 
 // apps
