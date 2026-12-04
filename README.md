@@ -67,7 +67,7 @@ Set `FACTORY_SKIP_INTEGRATION=1` to skip the integration test.
 
 ## Deploy to Azure
 
-Bicep only (`infra/`). Two equivalent drivers — bash (macOS/Linux, needs `az`, `git`, `curl`, `psql`) or PowerShell:
+Bicep only (`infra/`). Two equivalent drivers — bash (macOS/Linux, needs only `az`, `git`, `curl`; `psql` optional) or PowerShell. Both also run as-is in Azure Cloud Shell:
 
 ```bash
 tools/deploy.sh                           # core → messaging → data → ai → apps
@@ -79,7 +79,7 @@ pwsh tools/deploy.ps1 -Stage all          # same stages, PowerShell 7
 pwsh tools/destroy.ps1
 ```
 
-`psql` on macOS: `brew install libpq` and add `/opt/homebrew/opt/libpq/bin` to `PATH`.
+Without `psql`, the `data` stage creates the Postgres Entra role through `az postgres flexible-server execute` (the `rdbms-connect` extension installs itself into `~/.azure`).
 
 Deploy `observability` only after about 24 h of traffic: dynamic thresholds need history.
 

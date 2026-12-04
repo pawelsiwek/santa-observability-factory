@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Deploys the Santa Observable Factory (HANDOFF §10) stage by stage — bash port of tools/deploy.ps1.
-# Works with macOS bash 3.2. Needs: az, git, curl; psql for the `data` stage (brew install libpq).
+# Works with macOS bash 3.2. Needs: az, git, curl. The `data` stage uses psql if present, else
+# `az postgres flexible-server execute` (az installs its rdbms-connect extension by itself).
 #
 #   tools/deploy.sh                       # core → messaging → data → ai → apps
 #   tools/deploy.sh -s apps -t 3f2a1bc    # redeploy apps with an existing image tag
@@ -177,7 +178,13 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
 
 init_postgres_principal() {
   step "Creating Postgres Entra role '$IDENTITY_NAME' and grants on database '$POSTGRES_DB'"
-  need psql "brew install libpq && export PATH=\"/opt/homebrew/opt/libpq/bin:\$PATH\", then re-run: tools/deploy.sh -s data"
+  if command -v psql >/dev/null 2>&1; then
+    PG_MODE=psql
+  else
+    PG_MODE=az
+    echo "psql not found — using 'az postgres flexible-server execute' (installs the rdbms-connect extension into ~/.azure on first use)."
+    az config set extension.use_dynamic_install=yes_without_prompt -o none 2>/dev/null || true
+  fi
   pg_name=$(az postgres flexible-server list -g "$FACTORY_RG" --query "[0].name" -o tsv)
   pg_fqdn=$(az postgres flexible-server list -g "$FACTORY_RG" --query "[0].fullyQualifiedDomainName" -o tsv)
   [ -n "$pg_name" ] || die "No Postgres server in $FACTORY_RG."
@@ -219,14 +226,23 @@ END
 \$\$;
 SQL
 )
+  run_sql() {  # dbname sql
+    if [ "$PG_MODE" = psql ]; then
+      printf '%s\n' "$2" | psql "host=$pg_fqdn port=5432 dbname=$1 user=$DEPLOYER_NAME sslmode=require" -v ON_ERROR_STOP=1 -q
+    else
+      sqlfile=$(mktemp "${TMPDIR:-/tmp}/santa-sql-XXXXXX"); printf '%s\n' "$2" >"$sqlfile"
+      az postgres flexible-server execute --name "$pg_name" --admin-user "$DEPLOYER_NAME" --admin-password "$PGPASSWORD" \
+        --database-name "$1" --file-path "$sqlfile" --only-show-errors -o none
+      rc=$?; rm -f "$sqlfile"; return $rc
+    fi
+  }
   attempt=0
-  until printf '%s\n' "$create_role" | psql "host=$pg_fqdn port=5432 dbname=postgres user=$DEPLOYER_NAME sslmode=require" -v ON_ERROR_STOP=1 -q; do
+  until run_sql postgres "$create_role"; do
     attempt=$((attempt + 1))
-    [ "$attempt" -lt 5 ] || die "psql failed creating the Entra principal."
-    echo "psql failed (attempt $attempt), retrying in 20 s..."; sleep 20
+    [ "$attempt" -lt 5 ] || die "Creating the Entra principal failed."
+    echo "SQL failed (attempt $attempt), retrying in 20 s..."; sleep 20
   done
-  printf '%s\n' "$grant_schema" | psql "host=$pg_fqdn port=5432 dbname=$POSTGRES_DB user=$DEPLOYER_NAME sslmode=require" -v ON_ERROR_STOP=1 -q \
-    || die "psql failed granting schema rights."
+  run_sql "$POSTGRES_DB" "$grant_schema" || die "Granting schema rights failed."
   echo "Role $IDENTITY_NAME ready."
   cleanup; trap - EXIT
 }
