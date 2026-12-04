@@ -150,7 +150,7 @@ demo going blind.
 #    default DCR's Microsoft-OtelMetrics (check: az monitor data-collection rule show --ids <dcr> --query dataFlows[].streams)
 AMW_URL='https://<dce>.<region>.ingest.monitor.azure.com/dataCollectionRules/<immutable-id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics'
 # 2. (optional) Dynatrace platform token (dt0s16…): openpipeline:traces:ingest, openpipeline:metrics:ingest, openpipeline:logs:ingest
-read -s DT_API_TOKEN && export DT_API_TOKEN
+pbpaste | tr -d '[:space:]' > ~/.dt-token && chmod 600 ~/.dt-token && export DT_API_TOKEN_FILE=~/.dt-token   # or DT_API_TOKEN
 # 3. the gateway, then point the apps at it (deploy.sh detects the gateway and sets OTEL_EXPORTER_OTLP_ENDPOINT)
 tools/deploy.sh -s gateway --amw-metrics-endpoint "$AMW_URL" --amw-dcr-id <dcr-resource-id> \
   [--dynatrace-endpoint https://<environment-id>.live.dynatrace.com/api/v2/otlp]   # live., not apps.

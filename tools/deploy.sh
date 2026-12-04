@@ -30,7 +30,7 @@ PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no
 CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
 IMAGE_MODEL="" # name:version, e.g. gpt-image-2.5-sunburst:2026-09-08
 MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2026-07-31; "none" skips it
-DT_ENDPOINT="" # --dynatrace-endpoint https://<tenant>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN in env): gateway's second destination
+DT_ENDPOINT="" # --dynatrace-endpoint https://<env>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN_FILE or DT_API_TOKEN in env): gateway's second destination
 AMW_ENDPOINT="" # --amw-metrics-endpoint https://<dce>/dataCollectionRules/<id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics (stage gateway)
 AMW_DCR_ID=""   # --amw-dcr-id /subscriptions/…/dataCollectionRules/…: grants id-santa-factory Monitoring Metrics Publisher
 MANAGED_AGENT=0 # --managed-otel-agent: alternative to the gateway — Container Apps managed OpenTelemetry agent → Dynatrace (stage core)
@@ -340,7 +340,9 @@ else
 fi
 
 if [ -n "$DT_ENDPOINT" ]; then
-  [ -n "${DT_API_TOKEN:-}" ] || die "--dynatrace-endpoint needs DT_API_TOKEN in the environment (never on the command line)."
+  # Token from DT_API_TOKEN_FILE (e.g. pbpaste | tr -d '[:space:]' > ~/.dt-token; chmod 600) or DT_API_TOKEN — never an argument.
+  if [ -n "${DT_API_TOKEN_FILE:-}" ]; then DT_API_TOKEN=$(cat "$DT_API_TOKEN_FILE"); fi
+  [ -n "${DT_API_TOKEN:-}" ] || die "--dynatrace-endpoint needs DT_API_TOKEN_FILE (path) or DT_API_TOKEN in the environment (never on the command line)."
   # A pasted token often carries a CR/LF or a space; an HTTP header with one of those is rejected by the collector.
   DT_API_TOKEN=$(printf '%s' "$DT_API_TOKEN" | tr -d '[:space:]')
   case "$DT_API_TOKEN" in
