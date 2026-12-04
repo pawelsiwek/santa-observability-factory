@@ -124,11 +124,29 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
 | --- | --- |
 | letters-web | `MEDIA_BASE_URL` (`/video`), `SOURCE_URL` (unset) |
 | letters-api | `CHAOS_LATENCY_MS` (0), `CHAOS_ERROR_RATE` (0) |
-| elf-reader | `ER_LATENCY_MS` (0), `ER_FAIL_RATE` (0) |
+| elf-reader | `ER_LATENCY_MS` (0), `ER_FAIL_RATE` (0), `ER_SYNTHETIC_MODEL_RATIO` (1) |
 | workshop | `ELF_COUNT` (4), `PRODUCTION_SECONDS` (90), `DEFECT_RATE` (0.03), `IMAGE_DAILY_CAP` (150), `WS_IMAGE_BUFFER_MB` (0), `POOL_SIZE` (200) |
 | logistics | `SLEIGH_GROUNDED` (false), `SLEIGH_INTERVAL_MIN` (10), `SLEIGH_CAPACITY` (40), `FLIGHT_MINUTES` (5/8/15) |
 | elf-writer | `RATE_PER_MIN` (20), `DAILY_PROFILE` (on), `BURST` (off \| school-is-out \| christmas-eve), `NAUGHTY_RATIO` (0.05), `CLIENT_ERRORS` (0.02), `REAL_IMAGE_RATIO` (0.01) |
-| all | `POSTGRES_MAX_POOL_SIZE` (10), `DEADLINE_MIN` (45) |
+| all | `POSTGRES_MAX_POOL_SIZE` (10), `DEADLINE_MIN` (45), `OTEL_SAMPLING_RATIO` (1) |
+
+## Running cost
+
+At the defaults (20 synthetic letters/min, every letter read by the model, full traces) the factory costs roughly
+30 USD a day: the chat model (~13), Postgres D2s_v3 (~4.5), Container Apps (~4), Log Analytics (3–8, capped at 3 GB/day),
+image generation (~2, capped at 150/day). Between demo days, turn it down without redeploying:
+
+```bash
+az containerapp update -g rg-santa-factory -n elf-writer  --set-env-vars RATE_PER_MIN=3
+az containerapp update -g rg-santa-factory -n elf-reader  --set-env-vars ER_SYNTHETIC_MODEL_RATIO=0.1
+az containerapp update -g rg-santa-factory -n elf-writer  --set-env-vars REAL_IMAGE_RATIO=0.002
+for a in letters-web letters-api elf-reader workshop logistics elf-writer; do
+  az containerapp update -g rg-santa-factory -n $a --set-env-vars OTEL_SAMPLING_RATIO=0.2; done
+```
+
+Turn the rate back to 20 at least 24 h before deploying the health model (dynamic thresholds learn from history) and for
+recording. What was actually billed: Cost analysis on `rg-santa-factory`, or
+`Usage | where IsBillable | summarize GB=sum(Quantity)/1024 by DataType` in the workspace for the telemetry share.
 
 ## Telemetry
 

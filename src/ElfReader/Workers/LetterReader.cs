@@ -11,7 +11,7 @@ namespace ElfReader.Workers;
 
 /// <summary>sub elf-reader → GPT-4o-mini → queue gift-specs (nice) or finished-goods with coal=true (naughty).</summary>
 public sealed class LetterReader(
-    ServiceBusClient client, NpgsqlDataSource db, IElf elf, ReaderOptions options, FactoryMetrics metrics, ILogger<LetterReader> logger)
+    ServiceBusClient client, NpgsqlDataSource db, IElf elf, OfflineElf offlineElf, ReaderOptions options, FactoryMetrics metrics, ILogger<LetterReader> logger)
     : QueueWorker<LetterReceived>(client, logger)
 {
     private readonly ServiceBusSender _specs = client.CreateSender(Entities.GiftSpecsQueue);
@@ -50,7 +50,9 @@ public sealed class LetterReader(
         if (options.FailRate > 0 && Random.Shared.NextDouble() < options.FailRate)
             throw new ElfConfusedException("chaos: the elf dropped the letter (ER_FAIL_RATE)");
 
-        var order = await elf.ReadAsync(letter.LetterText, ct);
+        // Cost knob: a share of synthetic letters can skip the model (ER_SYNTHETIC_MODEL_RATIO); real letters never do.
+        var reader = m.Synthetic && options.SyntheticModelRatio < 1 && Random.Shared.NextDouble() >= options.SyntheticModelRatio ? offlineElf : elf;
+        var order = await reader.ReadAsync(letter.LetterText, ct);
         var score = Math.Clamp(order.NiceScore, 0.2, 1.0);
         var nice = score >= options.NiceThreshold;
         var title = Trim(order.GiftTitle, 80);

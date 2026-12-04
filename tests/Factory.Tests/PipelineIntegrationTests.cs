@@ -52,7 +52,8 @@ public sealed class PipelineIntegrationTests(ITestOutputHelper output)
         builder.Services.AddFactoryDb(migrate: true);
         builder.Services.AddFactoryBus();
         builder.Services.AddSingleton(new ReaderOptions { Offline = true });
-        builder.Services.AddSingleton<IElf, OfflineElf>();
+        builder.Services.AddSingleton<OfflineElf>();
+        builder.Services.AddSingleton<IElf>(sp => sp.GetRequiredService<OfflineElf>());
         builder.Services.AddHostedService<LetterReader>();
         builder.Services.AddSingleton(new WorkshopOptions { Offline = true, ProductionSeconds = 1, DefectRate = 0, GiftsPublicBaseUrl = "http://gifts.test" });
         builder.Services.AddSingleton<ElfFloor>();

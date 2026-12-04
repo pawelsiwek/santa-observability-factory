@@ -51,7 +51,11 @@ public static class FactoryTelemetry
 
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable(FactoryEnv.AppInsightsConnection)))
         {
-            otel.UseAzureMonitor(o => o.SamplingRatio = 1.0F);
+            // OTEL_SAMPLING_RATIO (0..1, default 1 = keep every trace). Fixed-rate sampling: error ratios stay representative,
+            // ingestion scales down with it. Metrics and logs are not sampled.
+            var ratio = float.TryParse(Environment.GetEnvironmentVariable("OTEL_SAMPLING_RATIO"), System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var r) ? Math.Clamp(r, 0.01F, 1F) : 1F;
+            otel.UseAzureMonitor(o => o.SamplingRatio = ratio);
         }
         else
         {
