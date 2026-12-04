@@ -108,6 +108,7 @@ var appSpecific = {
     { name: 'PRODUCTION_SECONDS', value: '20' }
     { name: 'DEFECT_RATE', value: '0.03' }
     { name: 'IMAGE_DAILY_CAP', value: '150' }
+    { name: 'IMAGE_REAL_RESERVE', value: '30' } // part of the cap only real letters may use
     { name: 'WS_IMAGE_BUFFER_MB', value: '0' }
     { name: 'POOL_SIZE', value: '200' }
   ]

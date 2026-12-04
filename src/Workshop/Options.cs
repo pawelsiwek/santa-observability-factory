@@ -10,6 +10,8 @@ public sealed class WorkshopOptions
     public double ProductionSeconds { get; init; } = Env.Double("PRODUCTION_SECONDS", 20);
     public double DefectRate { get; init; } = Env.Double("DEFECT_RATE", 0.03);
     public int ImageDailyCap { get; init; } = Env.Int("IMAGE_DAILY_CAP", 150);
+    /// <summary>Images of the daily cap kept for real children: synthetic REAL_IMAGE draws stop at cap minus this and fall back to the pool.</summary>
+    public int ImageRealReserve { get; init; } = Math.Max(0, Env.Int("IMAGE_REAL_RESERVE", 30));
     public int ImageBufferMb { get; init; } = Env.Int("WS_IMAGE_BUFFER_MB", 0);
     public int PoolSize { get; init; } = Math.Max(1, Env.Int(FactoryEnv.PoolSize, 200));
     public string? OpenAiEndpoint { get; init; } = Env.Str(FactoryEnv.OpenAiEndpoint);

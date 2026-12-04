@@ -6,19 +6,22 @@ namespace Factory.Shared.Domain;
 /// <summary>Daily image cap (HANDOFF §3 workshop). Reservation is a single atomic upsert, so concurrent elves can never exceed the cap.</summary>
 public sealed class ImageBudget(NpgsqlDataSource db)
 {
+    // @limit is how far this caller may fill the day (cap for real letters, cap minus the children's reserve for
+    // synthetic draws); @cap is only recorded for the workshop floor display.
     public const string TryReserveSql = """
         insert into factory.daily_budget(day, images, cap) values (@day, 1, @cap)
         on conflict (day) do update set images = daily_budget.images + 1, cap = @cap
-          where daily_budget.images < @cap
+          where daily_budget.images < @limit
         returning images
         """;
 
-    /// <summary>Reserve one image for today. Returns false when the cap is reached.</summary>
-    public async Task<bool> TryReserveAsync(int cap, DateOnly day, CancellationToken ct)
+    /// <summary>Reserve one image for today. Returns false when the cap (or the caller's lower <paramref name="limit"/>) is reached.</summary>
+    public async Task<bool> TryReserveAsync(int cap, DateOnly day, CancellationToken ct, int? limit = null)
     {
-        if (cap <= 0) return false;
+        var effective = Math.Min(cap, limit ?? cap);
+        if (effective <= 0) return false;
         await using var conn = await db.OpenConnectionAsync(ct);
-        var used = await conn.ExecuteScalarAsync<int?>(new CommandDefinition(TryReserveSql, new { day, cap }, cancellationToken: ct));
+        var used = await conn.ExecuteScalarAsync<int?>(new CommandDefinition(TryReserveSql, new { day, cap, limit = effective }, cancellationToken: ct));
         return used is not null;
     }
 

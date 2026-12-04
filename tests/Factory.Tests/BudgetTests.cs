@@ -18,7 +18,7 @@ public class BudgetTests
     {
         // The cap must be enforced inside the single statement so concurrent elves cannot overshoot.
         Assert.Contains("on conflict (day) do update", ImageBudget.TryReserveSql);
-        Assert.Contains("where daily_budget.images < @cap", ImageBudget.TryReserveSql);
+        Assert.Contains("where daily_budget.images < @limit", ImageBudget.TryReserveSql);
         Assert.Contains("returning images", ImageBudget.TryReserveSql);
     }
 }

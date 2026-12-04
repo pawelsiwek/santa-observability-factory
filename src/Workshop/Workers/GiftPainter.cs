@@ -67,6 +67,27 @@ public class GiftPainter(
         string imageUrl;
         string source;
         var usePool = (m.Synthetic && !m.RealImage) || options.Offline;
+        var today = DateOnly.FromDateTime(DateTime.UtcNow);
+        if (!usePool && !await budget.TryReserveAsync(options.ImageDailyCap, today, ct,
+                limit: m.Synthetic ? options.ImageDailyCap - options.ImageRealReserve : null))
+        {
+            if (m.Synthetic)
+            {
+                // A synthetic REAL_IMAGE draw only keeps the image model's metrics alive; it never waits and never
+                // takes the children's reserve. Out of budget → paint from the pool like every other synthetic letter.
+                // TODO(decision): F5 (IMAGE_DAILY_CAP=10) now stalls only real letters; synthetic ones keep flowing.
+                usePool = true;
+            }
+            else
+            {
+                await Event(conn, m.LetterId, LetterStatus.WaitingBudget, $"Today's {options.ImageDailyCap} pictures are painted; waiting for more paint.", ct);
+                Logger.LogWarning("Letter {LetterId} waiting for budget at {Stage} in {Region}", m.LetterId, Stage, region);
+                // Back to the priority lane it came from, not behind the synthetic load.
+                await RescheduleAsync(SpecsFor(m.Synthetic), args, options.BudgetBackoff, ct);
+                return Handled.Settled;
+            }
+        }
+
         if (usePool)
         {
             // Synthetic letters simulate production time PRODUCTION_SECONDS ± 30 % and draw from the cached pool.
@@ -77,15 +98,6 @@ public class GiftPainter(
         }
         else
         {
-            var today = DateOnly.FromDateTime(DateTime.UtcNow);
-            if (!await budget.TryReserveAsync(options.ImageDailyCap, today, ct))
-            {
-                await Event(conn, m.LetterId, LetterStatus.WaitingBudget, $"Today's {options.ImageDailyCap} pictures are painted; waiting for more paint.", ct);
-                Logger.LogWarning("Letter {LetterId} waiting for budget at {Stage} in {Region}", m.LetterId, Stage, region);
-                await RescheduleAsync(_specs, args, options.BudgetBackoff, ct);
-                return Handled.Settled;
-            }
-
             PaintResult result;
             try
             {
