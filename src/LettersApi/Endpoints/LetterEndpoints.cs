@@ -16,8 +16,30 @@ public static class LetterEndpoints
 {
     public static void MapLetterEndpoints(this IEndpointRouteBuilder app)
     {
-        app.MapPost("/api/letters", CreateAsync);
+        app.MapPost("/api/letters", CreateAsync).AddEndpointFilter(CountSubmission);
         app.MapGet("/api/letters/{id}", GetAsync);
+    }
+
+    // SLI counter for letter intake: one increment per submission, labelled by outcome and speed (see FactoryMetrics).
+    private static readonly double SloSeconds = Math.Max(1, Env.Int("LETTER_LATENCY_SLO_MS", 500)) / 1000.0;
+
+    private static async ValueTask<object?> CountSubmission(EndpointFilterInvocationContext ctx, EndpointFilterDelegate next)
+    {
+        var metrics = ctx.HttpContext.RequestServices.GetRequiredService<FactoryMetrics>();
+        var started = Stopwatch.GetTimestamp();
+        var outcome = "error";
+        try
+        {
+            var result = await next(ctx);
+            var status = (result as IStatusCodeHttpResult)?.StatusCode ?? StatusCodes.Status200OK;
+            outcome = status >= 500 ? "error" : status >= 400 ? "rejected" : "accepted";
+            return result;
+        }
+        finally
+        {
+            var speed = Stopwatch.GetElapsedTime(started).TotalSeconds <= SloSeconds ? "fast" : "slow";
+            metrics.LettersSubmitted.Add(1, new("outcome", outcome), new("speed", speed));
+        }
     }
 
     private static async Task<IResult> CreateAsync(

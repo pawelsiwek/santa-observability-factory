@@ -9,6 +9,10 @@ public sealed class FactoryMetrics
 
     public Counter<long> LettersReceived { get; } = Meter.CreateCounter<long>("letters_received_total");
     public Counter<long> LettersNaughty { get; } = Meter.CreateCounter<long>("letters_naughty_total");
+    /// <summary>Every letter submission (POST /api/letters), whatever happened: outcome = accepted | rejected | error,
+    /// speed = fast | slow (under / over LETTER_LATENCY_SLO_MS). The SLI-friendly twin of http.server.request.duration:
+    /// a plain counter with classic names, so good/total is one filter away.</summary>
+    public Counter<long> LettersSubmitted { get; } = Meter.CreateCounter<long>("letters_submitted_total");
     public Counter<long> GiftsPainted { get; } = Meter.CreateCounter<long>("gifts_painted_total");
     public Counter<long> ProductionThroughput { get; } = Meter.CreateCounter<long>("production_throughput");
     public Histogram<int> DefectRate { get; } = Meter.CreateHistogram<int>("defect_rate");

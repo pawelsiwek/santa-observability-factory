@@ -123,7 +123,7 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
 | Service | Knobs (default) |
 | --- | --- |
 | letters-web | `MEDIA_BASE_URL` (`/video`), `SOURCE_URL` (unset) |
-| letters-api | `CHAOS_LATENCY_MS` (0), `CHAOS_ERROR_RATE` (0) |
+| letters-api | `CHAOS_LATENCY_MS` (0), `CHAOS_ERROR_RATE` (0), `LETTER_LATENCY_SLO_MS` (500, threshold for `letters_submitted_total{speed}`) |
 | elf-reader | `ER_LATENCY_MS` (0), `ER_FAIL_RATE` (0), `ER_SYNTHETIC_MODEL_RATIO` (1) |
 | workshop | `ELF_COUNT` (4), `PRODUCTION_SECONDS` (90), `DEFECT_RATE` (0.03), `IMAGE_DAILY_CAP` (150), `WS_IMAGE_BUFFER_MB` (0), `POOL_SIZE` (200) |
 | logistics | `SLEIGH_GROUNDED` (false), `SLEIGH_INTERVAL_MIN` (10), `SLEIGH_CAPACITY` (40), `FLIGHT_MINUTES` (5/8/15) |
