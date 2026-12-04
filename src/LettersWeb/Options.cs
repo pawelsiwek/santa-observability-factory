@@ -14,11 +14,16 @@ public sealed class LettersWebOptions
     /// <summary>Optional link in the footer ("Source on GitHub"); hidden when unset.</summary>
     public string? SourceUrl { get; init; }
 
+    /// <summary>MEDIA_BASE_URL — where the browser loads the sleigh-cam clips from (no trailing slash). On Azure the
+    /// gifts container (`{blob}/gifts/video`, uploaded by tools/deploy.sh); unset → served from wwwroot as /video.</summary>
+    public string MediaBaseUrl { get; init; } = "/video";
+
     public static LettersWebOptions FromEnvironment() => new()
     {
         LettersApiUrl = Env.Str(FactoryEnv.LettersApiUrl, "http://localhost:5080"),
         TurnstileSiteKey = Env.Str(FactoryEnv.TurnstileSiteKey),
-        // TODO(decision): SOURCE_URL is a letters-web-only knob (not in HANDOFF §3); footer link is hidden unless set.
+        // TODO(decision): SOURCE_URL and MEDIA_BASE_URL are letters-web-only knobs (not in HANDOFF §3).
         SourceUrl = Env.Str("SOURCE_URL"),
+        MediaBaseUrl = Env.Str("MEDIA_BASE_URL", "/video").TrimEnd('/'),
     };
 }

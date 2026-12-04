@@ -82,7 +82,9 @@ var elfWriterKeyEnv = [ { name: 'ELF_WRITER_KEY', secretRef: 'elf-writer-key' } 
 
 // Chaos knobs with healthy defaults (HANDOFF §3). chaos.ps1 changes them with az containerapp update.
 var appSpecific = {
-  'letters-web': turnstileEnv
+  // Sleigh-cam clips are served by Blob (gifts/video, uploaded by tools/deploy.sh), not by the container: range requests
+  // for MB-sized files would otherwise sit in letters-web's request metrics.
+  'letters-web': concat(turnstileEnv, [ { name: 'MEDIA_BASE_URL', value: '${blobEndpoint}/gifts/video' } ])
   'letters-api': concat(turnstileEnv, elfWriterKeyEnv, [
     { name: 'CHAOS_LATENCY_MS', value: '0' }
     { name: 'CHAOS_ERROR_RATE', value: '0' }

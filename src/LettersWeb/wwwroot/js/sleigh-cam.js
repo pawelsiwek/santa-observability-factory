@@ -35,12 +35,13 @@ export function mountSleighCam(root) {
 
   const video = cam.querySelector('video');
   const variant = pick(cam.dataset.region);
+  const media = cam.dataset.media || '/video'; // Blob on Azure (MEDIA_BASE_URL), wwwroot locally
   if (video && video.dataset.src !== variant.src) {
     video.dataset.src = variant.src;
-    video.poster = `/video/${variant.src}.webp`;
+    video.poster = `${media}/${variant.src}.webp`;
     video.innerHTML = '';
     const s = document.createElement('source');
-    s.src = `/video/${variant.src}.mp4`;
+    s.src = `${media}/${variant.src}.mp4`;
     s.type = 'video/mp4';
     video.appendChild(s);
     video.load();

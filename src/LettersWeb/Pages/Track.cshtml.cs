@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace LettersWeb.Pages;
 
-public sealed class TrackModel(LettersApiClient api) : PageModel
+public sealed class TrackModel(LettersApiClient api, LettersWebOptions options) : PageModel
 {
     public enum RowState { Done, Current, Pending, Note }
 
@@ -25,7 +25,10 @@ public sealed class TrackModel(LettersApiClient api) : PageModel
     public bool IsCoal => Letter is { Nice: false } || Letter?.Status == LetterStatus.Coal;
     public string ShortNo => Letter is null ? "" : LetterIds.Short(Letter.Id);
 
-    /// <summary>Default sleigh-cam clip for the letter's region (wwwroot/video/&lt;name&gt;.mp4); sleigh-cam.js keeps the variant list.</summary>
+    /// <summary>Base URL of the sleigh-cam clips (Blob on Azure, /video locally).</summary>
+    public string MediaBase => options.MediaBaseUrl;
+
+    /// <summary>Default sleigh-cam clip for the letter's region (&lt;MediaBase&gt;/&lt;name&gt;.mp4); sleigh-cam.js keeps the variant list.</summary>
     public string CamClip => Letter?.Region switch
     {
         Regions.EuWest => "sleigh-cam-eu-west",

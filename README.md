@@ -122,6 +122,7 @@ and the chaos knobs in each service's `Options.cs`. Every chaos knob has a healt
 
 | Service | Knobs (default) |
 | --- | --- |
+| letters-web | `MEDIA_BASE_URL` (`/video`), `SOURCE_URL` (unset) |
 | letters-api | `CHAOS_LATENCY_MS` (0), `CHAOS_ERROR_RATE` (0) |
 | elf-reader | `ER_LATENCY_MS` (0), `ER_FAIL_RATE` (0) |
 | workshop | `ELF_COUNT` (4), `PRODUCTION_SECONDS` (90), `DEFECT_RATE` (0.03), `IMAGE_DAILY_CAP` (150), `WS_IMAGE_BUFFER_MB` (0), `POOL_SIZE` (200) |
@@ -148,6 +149,10 @@ While a letter is in flight, `/track/{id}` shows a "live" picture from the sleig
 HUD driven by the real flight data (departure, ETA, sleigh id). Everyone watching sees the same moment of the clip. The clips
 were generated once with a text-to-video model (no video model runs in the pipeline); to add variants, drop another
 `.mp4`/`.webp` pair into the folder and list it under the region in `wwwroot/js/sleigh-cam.js` — the page picks one at random.
+
+On Azure the clips are served by Blob Storage, not by the container: `tools/deploy.sh -s apps` uploads the folder to
+`gifts/video` (public blob, one-year cache) and sets `MEDIA_BASE_URL` on letters-web. Locally (`MEDIA_BASE_URL` unset) they
+come from `wwwroot` as `/video/…`.
 
 ## Data and privacy
 

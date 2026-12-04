@@ -61,10 +61,11 @@ else
             // Sleigh cam: the first clip for the region is the server default; sleigh-cam.js may swap in another variant.
             var clip = Model.CamClip;
             var run = l.SleighRunId ?? "SL-????";
-            <figure class="sleigh-cam" data-cam data-region="@l.Region" data-run="@run" data-shipped="@shippedIso" data-eta="@etaIso" aria-label="Live picture from sleigh @run">
+            var media = Model.MediaBase;
+            <figure class="sleigh-cam" data-cam data-region="@l.Region" data-run="@run" data-shipped="@shippedIso" data-eta="@etaIso" data-media="@media" aria-label="Live picture from sleigh @run">
                 <div class="cam-screen">
-                    <video class="cam-video" muted autoplay loop playsinline preload="auto" poster="/video/@(clip).webp" data-src="@clip" aria-hidden="true">
-                        <source src="/video/@(clip).mp4" type="video/mp4" />
+                    <video class="cam-video" muted autoplay loop playsinline preload="auto" poster="@media/@(clip).webp" data-src="@clip" aria-hidden="true">
+                        <source src="@media/@(clip).mp4" type="video/mp4" />
                     </video>
                     @if (!Model.IsCoal && !string.IsNullOrEmpty(l.ImageUrl))
                     {

@@ -285,6 +285,20 @@ SQL
   cleanup; trap - EXIT
 }
 
+upload_media() {  # sleigh-cam clips → gifts/video on the storage account (public blob, long cache). Idempotent.
+  st=$(az storage account list -g "$FACTORY_RG" --query "[?starts_with(name, 'stsanta')].name | [0]" -o tsv)
+  [ -n "$st" ] || die "No storage account in $FACTORY_RG — deploy the data stage first."
+  src="$REPO_ROOT/src/LettersWeb/wwwroot/video"
+  [ -d "$src" ] || { echo "No $src — skipping media upload."; return 0; }
+  step "Uploading sleigh-cam clips to $st/gifts/video"
+  for kind in "*.mp4 video/mp4" "*.webp image/webp"; do
+    set -- $kind
+    az storage blob upload-batch --account-name "$st" --auth-mode login \
+      --source "$src" --pattern "$1" --content-type "$2" --destination gifts --destination-path video --overwrite \
+      --content-cache-control "public, max-age=31536000, immutable" --only-show-errors --output none
+  done
+}
+
 show_endpoints() {
   web=$(az containerapp show -g "$FACTORY_RG" -n letters-web --query properties.configuration.ingress.fqdn -o tsv 2>/dev/null || true)
   api=$(az containerapp show -g "$FACTORY_RG" -n letters-api --query properties.configuration.ingress.fqdn -o tsv 2>/dev/null || true)
@@ -313,6 +327,7 @@ for s in $STAGES; do
   case "$s" in
     apps)
       [ "$SKIP_BUILD" = 1 ] || build_images "$IMAGE_TAG"
+      upload_media
       elf_key="${ELF_WRITER_KEY:-}"
       [ -n "$elf_key" ] || elf_key=$(existing_secret letters-api elf-writer-key)
       if [ -z "$elf_key" ]; then echo "ELF_WRITER_KEY not set and none deployed yet — generating a new one."; elf_key=$(random_key); fi
