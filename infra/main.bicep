@@ -52,6 +52,19 @@ param turnstileSecret string = ''
 @description('Required for the apps stage (deploy.ps1 generates one).')
 param elfWriterKey string = ''
 
+// telemetry fan-out
+@description('Dynatrace OTLP base URL (https://<tenant>.live.dynatrace.com/api/v2/otlp). Stage gateway: second destination of the otel-gateway collector. Stage core with managedOtelAgent: the Container Apps managed OpenTelemetry agent. Empty = off.')
+param dynatraceOtlpEndpoint string = ''
+@secure()
+@description('Dynatrace ingest token (openTelemetryTrace.ingest, metrics.ingest, logs.ingest).')
+param dynatraceApiToken string = ''
+@description('Stage core only: configure the managed OpenTelemetry agent on the environment with Dynatrace as destination (alternative to the otel-gateway collector).')
+param managedOtelAgent bool = false
+@description('Stage gateway: native OTLP metrics ingestion URL of the Azure Monitor Workspace (README "OpenTelemetry gateway").')
+param amwOtlpMetricsEndpoint string = ''
+@description('Stage apps: point every service at the otel-gateway collector. deploy.sh sets this when the gateway exists.')
+param otlpGateway bool = false
+
 // observability / agent
 param deployObservabilityWithAll bool = false
 param deployAgentWithAll bool = false

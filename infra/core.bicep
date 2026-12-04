@@ -87,7 +87,7 @@ resource acrPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
 // OTEL_EXPORTER_OTLP_ENDPOINT into every app; Factory.Shared adds an OTLP exporter when it sees it. App Insights is not a
 // destination of the agent on purpose: via the agent it would not accept metrics, and the health model lives on them.
 var dynatraceDestination = 'dynatrace-otlp'
-var otelConfig = empty(dynatraceOtlpEndpoint) ? null : {
+var otelConfig = {
   destinationsConfiguration: {
     otlpConfigurations: [
       {
@@ -116,7 +116,7 @@ resource cae 'Microsoft.App/managedEnvironments@2026-03-02-preview' = {
         sharedKey: law.listKeys().primarySharedKey
       }
     }
-    openTelemetryConfiguration: otelConfig
+    ...(empty(dynatraceOtlpEndpoint) ? {} : { openTelemetryConfiguration: otelConfig })
     zoneRedundant: false
   }
 }
