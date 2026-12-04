@@ -339,7 +339,18 @@ else
   STAGES="$STAGE"
 fi
 
-if [ -n "$DT_ENDPOINT" ] && [ -z "${DT_API_TOKEN:-}" ]; then die "--dynatrace-endpoint needs DT_API_TOKEN in the environment (never on the command line)."; fi
+if [ -n "$DT_ENDPOINT" ]; then
+  [ -n "${DT_API_TOKEN:-}" ] || die "--dynatrace-endpoint needs DT_API_TOKEN in the environment (never on the command line)."
+  # A pasted token often carries a CR/LF or a space; an HTTP header with one of those is rejected by the collector.
+  DT_API_TOKEN=$(printf '%s' "$DT_API_TOKEN" | tr -d '[:space:]')
+  case "$DT_API_TOKEN" in
+    dt0*.*.*) ;;
+    *) die "DT_API_TOKEN does not look like a Dynatrace token (dt0s16.XXXX.YYYY): check the paste." ;;
+  esac
+  case "$DT_ENDPOINT" in
+    *.apps.dynatrace.com*) die "--dynatrace-endpoint must use <env>.live.dynatrace.com, not .apps. (the apps host returns 404 for OTLP)." ;;
+  esac
+fi
 if [ "$STAGE" = gateway ] && [ -z "$AMW_ENDPOINT" ]; then die "stage gateway needs --amw-metrics-endpoint (AMW → Data collection: DCE + DCR immutable id, stream Custom-Metrics-Otel)."; fi
 OTLP_GATEWAY=0
 case " $STAGES " in *" core "*) register_providers ;; esac
