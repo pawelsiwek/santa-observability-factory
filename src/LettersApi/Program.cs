@@ -26,6 +26,7 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.PropertyNamin
 var app = builder.Build();
 
 app.UseExceptionHandler();
+app.UseMiddleware<SubmissionMeter>();   // before chaos: injected failures count against the SLI
 app.UseMiddleware<ChaosMiddleware>();
 app.UseRateLimiter();
 app.MapFactoryHealth();
