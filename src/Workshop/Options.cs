@@ -13,6 +13,9 @@ public sealed class WorkshopOptions
     public string? OpenAiEndpoint { get; init; } = Env.Str(FactoryEnv.OpenAiEndpoint);
     public string ImageDeployment { get; init; } = Env.Str(FactoryEnv.OpenAiImageDeployment, "elf-paint");
     public string ImageApiVersion { get; init; } = Env.Str("OPENAI_IMAGE_API_VERSION", "2025-04-01-preview");
+    /// <summary>"deployments" = Azure OpenAI /openai/deployments/{d}/images/generations; "v1" = Foundry /openai/v1/images/generations with model=deployment (MAI models).</summary>
+    public string ImageApiStyle { get; init; } = Env.Str("OPENAI_IMAGE_API_STYLE", "deployments");
+    public string? FoundryEndpoint { get; init; } = Env.Str("FOUNDRY_ENDPOINT");
     public bool Offline { get; init; } = Env.Bool(FactoryEnv.OpenAiOffline) || Env.Str(FactoryEnv.OpenAiEndpoint) is null;
     public string? GiftsPublicBaseUrl { get; init; } = Env.Str(FactoryEnv.GiftsPublicBaseUrl)?.TrimEnd('/');
     public TimeSpan BudgetBackoff { get; init; } = TimeSpan.FromSeconds(Env.Int("BUDGET_BACKOFF_SECONDS", 60));

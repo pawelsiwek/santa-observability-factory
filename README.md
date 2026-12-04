@@ -83,6 +83,20 @@ Without `psql`, the `data` stage creates the Postgres Entra role through `az pos
 
 Deploy `observability` only after about 24 h of traffic: dynamic thresholds need history.
 
+## Two painters
+
+`ai` creates two image deployments on the Foundry account: `elf-paint` (OpenAI `gpt-image-2.5-sunburst`) and
+`elf-paint-mai` (Microsoft `MAI-Image-2.6-Flash`). The workshop uses `elf-paint` by default; switch without a rebuild:
+
+```bash
+az containerapp update -g rg-santa-factory -n workshop \
+  --set-env-vars OPENAI_IMAGE_DEPLOYMENT=elf-paint-mai OPENAI_IMAGE_API_STYLE=v1     # Microsoft model
+az containerapp update -g rg-santa-factory -n workshop \
+  --set-env-vars OPENAI_IMAGE_DEPLOYMENT=elf-paint OPENAI_IMAGE_API_STYLE=deployments  # back to OpenAI
+```
+
+`tools/deploy.sh -s ai --mai-model none` skips the second deployment.
+
 ## Break it on purpose
 
 ```bash

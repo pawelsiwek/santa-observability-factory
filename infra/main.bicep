@@ -37,6 +37,10 @@ param chatModelName string = 'gpt-4.1-mini'
 param chatModelVersion string = '2025-04-14'
 param imageModelName string = 'gpt-image-2.5-sunburst'
 param imageModelVersion string = '2026-09-08'
+param deployMaiImage bool = true
+param maiImageModelName string = 'MAI-Image-2.6-Flash'
+param maiImageModelVersion string = '2026-07-31'
+param maiImageCapacity int = 1
 param imageCapacity int = 2
 
 // apps
@@ -142,6 +146,10 @@ module ai 'ai.bicep' = if (run.ai) {
     chatModelVersion: chatModelVersion
     imageModelName: imageModelName
     imageModelVersion: imageModelVersion
+    deployMaiImage: deployMaiImage
+    maiImageModelName: maiImageModelName
+    maiImageModelVersion: maiImageModelVersion
+    maiImageCapacity: maiImageCapacity
   }
   dependsOn: [ core ]
 }

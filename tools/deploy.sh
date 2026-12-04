@@ -28,6 +28,7 @@ PG_SKU=""      # e.g. Standard_B2s or Standard_D2ds_v4 when the region has no B1
 PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no capacity at all
 CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
 IMAGE_MODEL="" # name:version, e.g. gpt-image-2.5-sunburst:2026-09-08
+MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2026-07-31; "none" skips it
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -41,6 +42,7 @@ while [ $# -gt 0 ]; do
     --pg-location) PG_LOCATION="$2"; shift 2 ;;
     --chat-model) CHAT_MODEL="$2"; shift 2 ;;
     --image-model) IMAGE_MODEL="$2"; shift 2 ;;
+    --mai-model) MAI_MODEL="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -187,6 +189,12 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
     if [ -n "$IMAGE_MODEL" ]; then
       printf '  "imageModelName": {"value": "%s"},\n' "${IMAGE_MODEL%%:*}"
       printf '  "imageModelVersion": {"value": "%s"},\n' "${IMAGE_MODEL#*:}"
+    fi
+    if [ "$MAI_MODEL" = none ]; then
+      printf '  "deployMaiImage": {"value": false},\n'
+    elif [ -n "$MAI_MODEL" ]; then
+      printf '  "maiImageModelName": {"value": "%s"},\n' "${MAI_MODEL%%:*}"
+      printf '  "maiImageModelVersion": {"value": "%s"},\n' "${MAI_MODEL#*:}"
     fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"

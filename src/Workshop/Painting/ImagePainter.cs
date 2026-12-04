@@ -18,7 +18,7 @@ public sealed class PaintShopBusyException(HttpStatusCode status) : Exception($"
 }
 
 /// <summary>
-/// gpt-image-1 over REST (1024×1024, quality low, managed identity). The REST call keeps full control of quality=low and of the
+/// Image model over REST (1024×1024, managed identity; Azure OpenAI deployments API or Foundry v1 for MAI). The REST call keeps full control of quality=low and of the
 /// 429/5xx ladder 2, 4, 8, 16, 32 s from prompts/workshop-image.md; HttpClient instrumentation makes each attempt a dependency.
 /// </summary>
 public sealed class ImagePainter(HttpClient http, WorkshopOptions options, FactoryMetrics metrics, ILogger<ImagePainter> logger)
@@ -29,8 +29,20 @@ public sealed class ImagePainter(HttpClient http, WorkshopOptions options, Facto
 
     public async Task<PaintResult> PaintAsync(string letterId, string imagePrompt, CancellationToken ct)
     {
-        var url = $"{options.OpenAiEndpoint!.TrimEnd('/')}/openai/deployments/{options.ImageDeployment}/images/generations?api-version={options.ImageApiVersion}";
-        var body = JsonSerializer.Serialize(new { prompt = PromptTemplate.Build(imagePrompt), size = "1024x1024", quality = "low", n = 1, output_format = "png" });
+        var prompt = PromptTemplate.Build(imagePrompt);
+        string url, body;
+        if (string.Equals(options.ImageApiStyle, "v1", StringComparison.OrdinalIgnoreCase))
+        {
+            // Foundry unified surface: works for non-OpenAI models (MAI-Image-*). No quality/output_format — not every model accepts them.
+            var root = (options.FoundryEndpoint ?? options.OpenAiEndpoint!).TrimEnd('/');
+            url = $"{root}/openai/v1/images/generations";
+            body = JsonSerializer.Serialize(new { model = options.ImageDeployment, prompt, size = "1024x1024", n = 1 });
+        }
+        else
+        {
+            url = $"{options.OpenAiEndpoint!.TrimEnd('/')}/openai/deployments/{options.ImageDeployment}/images/generations?api-version={options.ImageApiVersion}";
+            body = JsonSerializer.Serialize(new { prompt, size = "1024x1024", quality = "low", n = 1, output_format = "png" });
+        }
 
         for (var attempt = 0; ; attempt++)
         {
@@ -43,8 +55,12 @@ public sealed class ImagePainter(HttpClient http, WorkshopOptions options, Facto
             if (resp.IsSuccessStatusCode)
             {
                 using var doc = await JsonDocument.ParseAsync(await resp.Content.ReadAsStreamAsync(ct), cancellationToken: ct);
-                var b64 = doc.RootElement.GetProperty("data")[0].GetProperty("b64_json").GetString()!;
-                return new PaintResult(PaintOutcome.Painted, Convert.FromBase64String(b64));
+                var first = doc.RootElement.GetProperty("data")[0];
+                if (first.TryGetProperty("b64_json", out var b64El) && b64El.ValueKind == JsonValueKind.String)
+                    return new PaintResult(PaintOutcome.Painted, Convert.FromBase64String(b64El.GetString()!));
+                if (first.TryGetProperty("url", out var urlEl) && urlEl.ValueKind == JsonValueKind.String)
+                    return new PaintResult(PaintOutcome.Painted, await http.GetByteArrayAsync(urlEl.GetString()!, ct)); // some models return a URL instead of bytes
+                throw new InvalidOperationException("Image response had neither b64_json nor url.");
             }
 
             var text = await resp.Content.ReadAsStringAsync(ct);

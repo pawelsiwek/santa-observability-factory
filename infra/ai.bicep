@@ -27,6 +27,12 @@ param chatCapacity int = 50
 @description('Image model for the workshop. gpt-image-1 2025-04-15 was deprecated 2026-10-28. List deployable ones:\n//   az cognitiveservices model list -l <region> --query "[?starts_with(model.name,\'gpt-image\')].{n:model.name,v:model.version,retire:model.deprecation.inference}" -o table')
 param imageModelName string = 'gpt-image-2.5-sunburst'
 param imageModelVersion string = '2026-09-08'
+
+@description('Second painter: a Microsoft MAI image model (format Microsoft) as deployment elf-paint-mai. Switch the workshop to it with OPENAI_IMAGE_DEPLOYMENT=elf-paint-mai OPENAI_IMAGE_API_STYLE=v1.')
+param deployMaiImage bool = true
+param maiImageModelName string = 'MAI-Image-2.6-Flash'
+param maiImageModelVersion string = '2026-07-31'
+param maiImageCapacity int = 1
 @description('Image model capacity units. F1 drops this to 1; the SRE agent raises it back.')
 param imageCapacity int = 2
 
@@ -91,6 +97,17 @@ resource image 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
     raiPolicyName: 'Microsoft.DefaultV2'
   }
   dependsOn: [ chat ]
+}
+
+resource imageMai 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = if (deployMaiImage) {
+  parent: ai
+  name: names.imageDeploymentMai
+  sku: { name: 'GlobalStandard', capacity: maiImageCapacity }
+  properties: {
+    model: { format: 'Microsoft', name: maiImageModelName, version: maiImageModelVersion }
+    versionUpgradeOption: 'NoAutoUpgrade'
+  }
+  dependsOn: [ image ]
 }
 
 resource openAiUser 'Microsoft.Authorization/roleAssignments@2022-04-01' = {

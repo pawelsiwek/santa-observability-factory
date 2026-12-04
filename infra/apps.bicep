@@ -66,6 +66,8 @@ var commonEnv = [
   { name: 'AZURE_OPENAI_ENDPOINT', value: 'https://${names.ai}.openai.azure.com/' }
   { name: 'OPENAI_CHAT_DEPLOYMENT', value: names.chatDeployment }
   { name: 'OPENAI_IMAGE_DEPLOYMENT', value: names.imageDeployment }
+  { name: 'OPENAI_IMAGE_API_STYLE', value: 'deployments' } // deployments (Azure OpenAI) | v1 (Foundry /openai/v1, e.g. elf-paint-mai)
+  { name: 'FOUNDRY_ENDPOINT', value: 'https://${names.ai}.services.ai.azure.com/' }
   { name: 'CONTENT_SAFETY_ENDPOINT', value: 'https://${names.ai}.cognitiveservices.azure.com/' }
   { name: 'LETTERS_API_URL', value: lettersApiUrl }
   { name: 'DEADLINE_MIN', value: string(deadlineMinutes) }
