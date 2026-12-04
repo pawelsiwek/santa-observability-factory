@@ -16,7 +16,7 @@ public static class FactoryEnv
     public const string StorageConnection = "STORAGE_CONNECTION";         // local Azurite only
     public const string GiftsPublicBaseUrl = "GIFTS_PUBLIC_BASE_URL";     // base URL the browser uses for gifts/{id}.png
     public const string OpenAiEndpoint = "AZURE_OPENAI_ENDPOINT";
-    public const string OpenAiChatDeployment = "OPENAI_CHAT_DEPLOYMENT";  // default gpt-4o-mini
+    public const string OpenAiChatDeployment = "OPENAI_CHAT_DEPLOYMENT";  // default elf-chat (deployment name, see infra/modules/naming.bicep)
     public const string OpenAiImageDeployment = "OPENAI_IMAGE_DEPLOYMENT";// default gpt-image-1
     public const string ContentSafetyEndpoint = "CONTENT_SAFETY_ENDPOINT";
     public const string TurnstileSecret = "TURNSTILE_SECRET";             // Container Apps secret

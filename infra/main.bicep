@@ -29,9 +29,12 @@ param deployerPrincipalType string = 'User'
 param postgresSkuName string = 'Standard_B1ms'
 @allowed([ 'Burstable', 'GeneralPurpose', 'MemoryOptimized' ])
 param postgresSkuTier string = 'Burstable'
+param postgresLocation string = location
 
 // ai
 param aiLocation string = location
+param chatModelName string = 'gpt-4.1-mini'
+param chatModelVersion string = '2025-04-14'
 param imageCapacity int = 2
 
 // apps
@@ -118,6 +121,7 @@ module data 'data.bicep' = if (run.data) {
     deployerPrincipalType: deployerPrincipalType
     postgresSkuName: postgresSkuName
     postgresSkuTier: postgresSkuTier
+    postgresLocation: postgresLocation
   }
   dependsOn: [ core ]
 }
@@ -132,6 +136,8 @@ module ai 'ai.bicep' = if (run.ai) {
     deployerObjectId: deployerObjectId
     deployerPrincipalType: deployerPrincipalType
     imageCapacity: imageCapacity
+    chatModelName: chatModelName
+    chatModelVersion: chatModelVersion
   }
   dependsOn: [ core ]
 }

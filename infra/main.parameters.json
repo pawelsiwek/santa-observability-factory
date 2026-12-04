@@ -8,6 +8,8 @@
     "postgresSkuName": { "value": "Standard_B1ms" },
     "postgresSkuTier": { "value": "Burstable" },
     "aiLocation": { "value": "swedencentral" },
+    "chatModelName": { "value": "gpt-4.1-mini" },
+    "chatModelVersion": { "value": "2025-04-14" },
     "imageCapacity": { "value": 2 },
     "turnstileSiteKey": { "value": "" },
     "deployObservabilityWithAll": { "value": false },

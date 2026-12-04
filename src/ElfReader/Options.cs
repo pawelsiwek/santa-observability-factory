@@ -9,6 +9,6 @@ public sealed class ReaderOptions
     public double NiceThreshold { get; init; } = 0.4;
     public int Concurrency { get; init; } = Env.Int("ER_CONCURRENCY", 4);
     public string? Endpoint { get; init; } = Env.Str(FactoryEnv.OpenAiEndpoint);
-    public string Deployment { get; init; } = Env.Str(FactoryEnv.OpenAiChatDeployment, "gpt-4o-mini");
+    public string Deployment { get; init; } = Env.Str(FactoryEnv.OpenAiChatDeployment, "elf-chat");
     public bool Offline { get; init; } = Env.Bool(FactoryEnv.OpenAiOffline) || Env.Str(FactoryEnv.OpenAiEndpoint) is null;
 }

@@ -7,7 +7,9 @@
 #   tools/deploy.sh -s apps -t 3f2a1bc    # redeploy apps with an existing image tag
 #   tools/deploy.sh -s apps --skip-build  # deploy apps with :latest, no acr build
 #   tools/deploy.sh -s observability      # after ~24 h of traffic (or click it in the portal)
-#   tools/deploy.sh -s data --pg-sku Standard_B2s   # region has no B1ms capacity (RegionalAllocationFailed)
+#   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
+#   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
+#   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
 #
 # Secrets never live in files: ELF_WRITER_KEY / TURNSTILE_SECRET / TURNSTILE_SITE_KEY come from the
 # environment, else the values already on letters-api are reused, else ELF_WRITER_KEY is generated.
@@ -22,6 +24,8 @@ SKIP_BUILD=0
 INCLUDE_OBS=0
 SEQUENTIAL=0
 PG_SKU=""      # e.g. Standard_B2s or Standard_D2ds_v4 when the region has no B1ms capacity
+PG_LOCATION="" # e.g. northeurope — Postgres only, when the main region has no capacity at all
+CHAT_MODEL=""  # name:version, e.g. gpt-4.1-mini:2025-04-14 or gpt-5-mini:2025-08-07
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
 while [ $# -gt 0 ]; do
@@ -32,6 +36,8 @@ while [ $# -gt 0 ]; do
     --factory-rg) FACTORY_RG="$2"; shift 2 ;;
     --observability-rg) OBS_RG="$2"; shift 2 ;;
     --pg-sku) PG_SKU="$2"; shift 2 ;;
+    --pg-location) PG_LOCATION="$2"; shift 2 ;;
+    --chat-model) CHAT_MODEL="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -97,7 +103,8 @@ existing_secret() {  # app secret-name
   az containerapp secret show -g "$FACTORY_RG" -n "$1" --secret-name "$2" --query value -o tsv 2>/dev/null || true
 }
 
-random_key() { LC_ALL=C tr -dc 'A-HJ-NP-Za-km-z2-9' </dev/urandom | head -c 32; }
+# No `head` on an endless stream here: with pipefail the SIGPIPE'd producer fails the pipeline and set -e exits the script.
+random_key() { head -c 48 /dev/urandom | base64 | tr -d '/+=\n' | cut -c1-32; }
 
 json_escape() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
 
@@ -168,6 +175,11 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
       case "$PG_SKU" in Standard_B*) tier=Burstable ;; Standard_E*) tier=MemoryOptimized ;; *) tier=GeneralPurpose ;; esac
       printf '  "postgresSkuName": {"value": "%s"},\n' "$PG_SKU"
       printf '  "postgresSkuTier": {"value": "%s"},\n' "$tier"
+    fi
+    [ -n "$PG_LOCATION" ] && printf '  "postgresLocation": {"value": "%s"},\n' "$PG_LOCATION"
+    if [ -n "$CHAT_MODEL" ]; then
+      printf '  "chatModelName": {"value": "%s"},\n' "${CHAT_MODEL%%:*}"
+      printf '  "chatModelVersion": {"value": "%s"},\n' "${CHAT_MODEL#*:}"
     fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"

@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
   Generates data/letters-pool.json — free-text letters to Santa for elf-writer (HANDOFF §6) — with the
-  gpt-4o-mini deployment, called with an Entra token (no keys).
+  chat deployment (elf-chat), called with an Entra token (no keys).
 
 .DESCRIPTION
   300 letters, 6 languages (50 each). Each item:
@@ -20,7 +20,7 @@
 [CmdletBinding()]
 param(
     [string]$FactoryResourceGroup = 'rg-santa-factory',
-    [string]$Deployment = 'gpt-4o-mini',
+    [string]$Deployment = 'elf-chat',
     [int]$Count = 300,
     [int]$BatchSize = 10,
     [double]$NaughtyRatio = 0.05,

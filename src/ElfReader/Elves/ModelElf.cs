@@ -9,7 +9,7 @@ using OpenAI.Chat;
 
 namespace ElfReader.Elves;
 
-/// <summary>GPT-4o-mini with a strict JSON schema. The letter is user content between delimiters (prompt-injection hygiene).</summary>
+/// <summary>Chat model (gpt-4.1-mini by default) with a strict JSON schema. The letter is user content between delimiters (prompt-injection hygiene).</summary>
 public sealed class ModelElf : IElf
 {
     private const string Schema = """
@@ -50,7 +50,7 @@ public sealed class ModelElf : IElf
         var opts = new ChatCompletionOptions
         {
             ResponseFormat = ChatResponseFormat.CreateJsonSchemaFormat("work_order", BinaryData.FromString(Schema), jsonSchemaIsStrict: true),
-            Temperature = 0.3f,
+            // No Temperature: reasoning models (gpt-5-mini) reject it; the strict schema keeps the output stable anyway.
             MaxOutputTokenCount = 300,
         };
         ChatMessage[] messages =

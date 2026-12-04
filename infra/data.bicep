@@ -30,6 +30,9 @@ param postgresSkuName string = 'Standard_B1ms'
 @allowed([ 'Burstable', 'GeneralPurpose', 'MemoryOptimized' ])
 param postgresSkuTier string = 'Burstable'
 
+@description('Region for the Postgres server only (storage stays in location). Use when the main region has no capacity.')
+param postgresLocation string = location
+
 var names = factoryNames(uniqueString(subscription().id, factoryResourceGroupName))
 var blobContributorRoleId = 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
 
@@ -44,7 +47,7 @@ resource law 'Microsoft.OperationalInsights/workspaces@2023-09-01' existing = {
 // ---------- PostgreSQL ----------
 resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: names.postgres
-  location: location
+  location: postgresLocation
   tags: tags
   sku: { name: postgresSkuName, tier: postgresSkuTier }
   properties: {

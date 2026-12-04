@@ -1,4 +1,4 @@
-// Stage 4 — AI: Azure AI Foundry (AIServices) account + project, deployments gpt-4o-mini and
+// Stage 4 — AI: Azure AI Foundry (AIServices) account + project, deployments elf-chat (gpt-4.1-mini by default) and
 // gpt-image-1, Content Safety on the same account. Local (key) auth disabled — Entra only.
 targetScope = 'resourceGroup'
 
@@ -16,9 +16,13 @@ param deployerObjectId string = ''
 @allowed([ 'User', 'ServicePrincipal', 'Group' ])
 param deployerPrincipalType string = 'User'
 
-// TODO(decision): model versions — verify they are not retired at deploy time (az cognitiveservices model list -l <region>).
-param chatModelVersion string = '2024-07-18'
-@description('gpt-4o-mini capacity in thousands of tokens per minute.')
+// Verify the chat model is still deployable at deploy time:
+//   az cognitiveservices model list -l <region> --query "[?model.name=='gpt-4.1-mini'].{v:model.version,retire:model.deprecation.inference}" -o table
+// gpt-4o-mini 2024-07-18 is in deprecating state (Dec 2026) and cannot be used for new deployments.
+@description('Chat model for elf-reader. Needs structured outputs (json_schema). Alternatives: gpt-5-mini / 2025-08-07.')
+param chatModelName string = 'gpt-4.1-mini'
+param chatModelVersion string = '2025-04-14'
+@description('Chat model capacity in thousands of tokens per minute.')
 param chatCapacity int = 50
 param imageModelVersion string = '2025-04-15'
 @description('gpt-image-1 capacity units. F1 drops this to 1; the SRE agent raises it back.')
@@ -59,7 +63,7 @@ resource project 'Microsoft.CognitiveServices/accounts/projects@2025-06-01' = {
   identity: { type: 'SystemAssigned' }
   properties: {
     displayName: 'Santa Observable Factory'
-    description: 'Elf reader (gpt-4o-mini) and workshop painter (gpt-image-1).'
+    description: 'Elf reader (${chatModelName}) and workshop painter (gpt-image-1).'
   }
 }
 
@@ -68,7 +72,7 @@ resource chat 'Microsoft.CognitiveServices/accounts/deployments@2025-06-01' = {
   name: names.chatDeployment
   sku: { name: 'GlobalStandard', capacity: chatCapacity }
   properties: {
-    model: { format: 'OpenAI', name: 'gpt-4o-mini', version: chatModelVersion }
+    model: { format: 'OpenAI', name: chatModelName, version: chatModelVersion }
     versionUpgradeOption: 'OnceNewDefaultVersionAvailable'
     raiPolicyName: 'Microsoft.DefaultV2'
   }

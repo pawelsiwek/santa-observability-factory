@@ -26,6 +26,6 @@ func factoryNames(suffix string) object => {
   storage: 'stsanta${suffix}'
   ai: 'ai-santa-${suffix}'
   aiProject: 'proj-santa-factory'
-  chatDeployment: 'gpt-4o-mini'
+  chatDeployment: 'elf-chat'
   imageDeployment: 'gpt-image-1'
 }

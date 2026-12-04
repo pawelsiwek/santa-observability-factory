@@ -283,7 +283,7 @@ resource elfReader 'Microsoft.CloudHealth/healthmodels/entities@2026-05-01-previ
   parent: hm
   name: 'elf-reader'
   properties: {
-    displayName: 'Elf Reader (elf-reader, gpt-4o-mini)'
+    displayName: 'Elf Reader (elf-reader, chat model)'
     canvasPosition: { x: 250, y: 200 }
     icon: { iconName: 'SystemComponent' }
     impact: 'Standard'
