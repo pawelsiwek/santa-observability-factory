@@ -360,4 +360,4 @@ santa-observability-factory/
 
 ## 15. Out of scope / later
 
-Dynatrace integration (Azure Native Dynatrace Service + OTLP second exporter behind `OTEL_EXPORTER_DYNATRACE=true`) is done by the owner after 14 Dec — leave the exporter switch in `Factory.Shared` telemetry setup. Multi-language UI, accounts, admin UI, mobile apps: no.
+Dynatrace is part of the demo now, not a later add-on: the otel-gateway collector (stage `gateway`, `infra/otel/gateway-dynatrace.yaml`) fans traces, logs and metrics out to Dynatrace next to the Azure Monitor Workspace, while Application Insights stays in-process. `OTEL_EXPORTER_DYNATRACE=true` remains only as the in-process path for local runs. Multi-language UI, accounts, admin UI, mobile apps: no.

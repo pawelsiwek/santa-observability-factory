@@ -21,7 +21,7 @@ public static class FactoryTelemetry
     /// <summary>
     /// OpenTelemetry for one factory service: Azure Monitor distro when APPLICATIONINSIGHTS_CONNECTION_STRING is set,
     /// plain OTLP when OTEL_EXPORTER_OTLP_ENDPOINT is set (Aspire dashboard / collector), and a second OTLP exporter
-    /// behind OTEL_EXPORTER_DYNATRACE=true (HANDOFF §15).
+    /// behind OTEL_EXPORTER_DYNATRACE=true (local runs; on Azure the otel-gateway collector fans out instead).
     /// </summary>
     public static IServiceCollection AddFactoryTelemetry(this IServiceCollection services, string serviceName)
     {
@@ -72,8 +72,8 @@ public static class FactoryTelemetry
         }
         else if (string.Equals(Environment.GetEnvironmentVariable(FactoryEnv.DynatraceExporter), "true", StringComparison.OrdinalIgnoreCase))
         {
-            // TODO(decision): Dynatrace wiring is done by the owner after 14 Dec (HANDOFF §15). The endpoint and token come
-            // from DT_OTLP_ENDPOINT / DT_API_TOKEN; kept separate from the Azure Monitor exporter.
+            // In-process Dynatrace exporter for local runs without the otel-gateway. On Azure the gateway (stage gateway) does
+            // this fan-out; the endpoint and token come from DT_OTLP_ENDPOINT / DT_API_TOKEN, separate from Azure Monitor.
             var endpoint = Environment.GetEnvironmentVariable("DT_OTLP_ENDPOINT");
             var token = Environment.GetEnvironmentVariable("DT_API_TOKEN");
             if (!string.IsNullOrEmpty(endpoint))

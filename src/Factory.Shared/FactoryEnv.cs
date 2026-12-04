@@ -23,7 +23,7 @@ public static class FactoryEnv
     public const string TurnstileSiteKey = "TURNSTILE_SITE_KEY";
     public const string LettersApiUrl = "LETTERS_API_URL";                // letters-web / elf-writer → letters-api
     public const string AppInsightsConnection = "APPLICATIONINSIGHTS_CONNECTION_STRING";
-    public const string DynatraceExporter = "OTEL_EXPORTER_DYNATRACE";    // true → second OTLP exporter (§15)
+    public const string DynatraceExporter = "OTEL_EXPORTER_DYNATRACE";    // true → in-process OTLP exporter to Dynatrace (local runs; Azure uses the otel-gateway)
     public const string Revision = "CONTAINER_APP_REVISION";              // set by Container Apps
     public const string DeadlineMinutes = "DEADLINE_MIN";                 // default 45
     public const string ElfWriterKey = "ELF_WRITER_KEY";                  // shared secret: letters-api accepts synthetic letters only with it
