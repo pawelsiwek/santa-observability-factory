@@ -103,6 +103,13 @@ public sealed class TrackModel(LettersApiClient api, LettersWebOptions options) 
             }
             if (l.Status == LetterStatus.Read && l.QueueAhead is { } ahead)
                 return ahead == 0 ? ("In the workshop · your turn now", "") : ($"In the workshop · {ahead} ahead of you", "");
+            if (l.Status == LetterStatus.Packed && l.NextDeparture is { } dep)
+            {
+                if (dep.Status == "grounded") return ("Sleighs grounded · waiting", "late");
+                var mins = Format.MinutesUntil(dep.ScheduledAt, Now);
+                var when = mins <= 0 ? "take-off any moment" : $"take-off in {mins} min";
+                return dep.ScheduledAt <= l.DeadlineAt ? ($"On time · {when}", "") : ($"Running late · {when}", "late");
+            }
             return Now <= l.DeadlineAt
                 ? ($"On time · deadline {Format.MinutesUntil(l.DeadlineAt, Now)} min away", "")
                 : ("Past the deadline · still coming", "late");
@@ -117,6 +124,22 @@ public sealed class TrackModel(LettersApiClient api, LettersWebOptions options) 
         1 => "One letter ahead of yours; an elf agent will pick it up any moment.",
         var n => $"{n} letters ahead of yours in the elves' queue — they paint several at once.",
     };
+
+    /// <summary>Live line for the sleigh step while the gift sits on the shelf: which sleigh, when it leaves (HTML: embeds &lt;time&gt;).</summary>
+    private string DepartureLine(string region)
+    {
+        static string H(string v) => System.Net.WebUtility.HtmlEncode(v);
+        if (Letter?.NextDeparture is not { } dep) return $"On the shelf, waiting for the next sleigh to {H(region)}.";
+        var run = H(dep.SleighRunId);
+        if (dep.Status == "grounded") return $"Sleigh {run} is grounded right now — your gift waits on the shelf until the sleighs fly again.";
+        var at = Format.Time(dep.ScheduledAt, "hm").ToHtmlString();
+        var mins = Format.MinutesUntil(dep.ScheduledAt, Now);
+        var when = mins <= 0 ? "any moment now" : mins == 1 ? "in a minute" : $"in {mins} min";
+        var load = dep.Loaded > 1 ? $" with {dep.Loaded - 1} other gifts" : "";
+        return dep.Status == "boarding"
+            ? $"Boarding sleigh {run}{load} — take-off at {at} ({when}), then the flight to {H(region)}."
+            : $"On the shelf for sleigh {run}{load}. Scheduled take-off {at} ({when}) — sleighs leave on the dot, or earlier when full.";
+    }
 
     /// <summary>One-sentence summary under the heading, built only from what has happened (HTML: the sleigh id is highlighted).</summary>
     public IHtmlContent Summary
@@ -147,7 +170,8 @@ public sealed class TrackModel(LettersApiClient api, LettersWebOptions options) 
         static string H(string v) => System.Net.WebUtility.HtmlEncode(v);
         var deadline = Format.Time(l.DeadlineAt).ToHtmlString();
         var region = H(l.Region);
-        var run = H(l.SleighRunId ?? "the next sleigh");
+        var runId = l.SleighRunId ?? l.NextDeparture?.SleighRunId;
+        var run = H(runId ?? "the next sleigh");
         var gift = H(string.IsNullOrWhiteSpace(l.GiftTitle) ? "something lovely" : l.GiftTitle);
         var coalAt = l.Events.FirstOrDefault(e => e.Stage == LetterStatus.Coal)?.At ?? l.ReadAt;
 
@@ -169,13 +193,13 @@ public sealed class TrackModel(LettersApiClient api, LettersWebOptions options) 
                     l.PaintedAt is { } p && l.ReadAt is { } r ? $"An elf agent painted it in {Format.Duration(p - r)} and put it on the shelf." : "An elf agent painted it and put it on the shelf.",
                     QueueLine,
                     "Elf agents will paint your gift."),
-            (LetterStatus.Packed, l.PackedAt, l.SleighRunId is null ? "Loaded on a sleigh" : $"Loaded on sleigh {l.SleighRunId}",
-                $"Packed and waiting for take-off to {region}.",
+            (LetterStatus.Packed, l.PackedAt, runId is null ? "Loaded on a sleigh" : $"Loaded on sleigh {runId}",
+                l.Status == LetterStatus.Packed ? $"Packed and put on the {region} shelf." : $"Packed and waiting for take-off to {region}.",
                 $"On the shelf, waiting for the next sleigh to {region}.",
                 "Sleighs leave every 10 minutes, or sooner when full."),
-            (LetterStatus.Shipped, l.ShippedAt, "In flight",
+            (LetterStatus.Shipped, l.ShippedAt, l.Status == LetterStatus.Packed ? "Take-off" : "In flight",
                 $"Sleigh {run} took off for {region}.",
-                "Waiting for take-off.",
+                DepartureLine(l.Region),
                 $"The sleigh flies to {region}."),
             (LetterStatus.Delivered, l.DeliveredAt, "Delivered",
                 l.OnTime == false ? "Santa landed a little after the deadline — but it got there!" : "Your gift joined the gallery with your name.",

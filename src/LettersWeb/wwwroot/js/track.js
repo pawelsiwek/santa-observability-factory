@@ -8,7 +8,10 @@ let timer;
 let busy = false;
 
 function sigOf(letter) {
-  return `${letter.status}|${(letter.events ?? []).length}`;
+  // Status, event count, and the loading sleigh's state/slot (boarding, rescheduled) — anything that changes the rendered text.
+  const d = letter.nextDeparture;
+  const slot = d ? new Date(d.scheduledAt).toISOString().slice(11, 16).replace(':', '') : '';
+  return `${letter.status}|${(letter.events ?? []).length}|${d?.status ?? ''}|${slot}`;
 }
 
 function setStale(on) {
@@ -17,11 +20,16 @@ function setStale(on) {
 }
 
 function updateCountdown() {
-  const badge = live?.querySelector('[data-badge][data-eta]');
-  if (!badge || !badge.dataset.eta) return; // no ETA until the sleigh departs
-  const mins = Math.max(0, Math.ceil((new Date(badge.dataset.eta).getTime() - Date.now()) / 60000));
-  const when = mins <= 0 ? 'landing now' : `lands in ${mins} min`;
-  badge.textContent = `${badge.dataset.ontime === '1' ? 'On time' : 'Running late'} · ${when}`;
+  const badge = live?.querySelector('[data-badge]');
+  if (!badge) return;
+  const onTime = badge.dataset.ontime === '1' ? 'On time' : 'Running late';
+  if (badge.dataset.eta) {            // in flight: count down to landing
+    const mins = Math.max(0, Math.ceil((new Date(badge.dataset.eta).getTime() - Date.now()) / 60000));
+    badge.textContent = `${onTime} · ${mins <= 0 ? 'landing now' : `lands in ${mins} min`}`;
+  } else if (badge.dataset.depart) {  // on the shelf: count down to the scheduled take-off
+    const mins = Math.max(0, Math.ceil((new Date(badge.dataset.depart).getTime() - Date.now()) / 60000));
+    badge.textContent = `${onTime} · ${mins <= 0 ? 'take-off any moment' : `take-off in ${mins} min`}`;
+  }
 }
 
 async function refreshFragment() {

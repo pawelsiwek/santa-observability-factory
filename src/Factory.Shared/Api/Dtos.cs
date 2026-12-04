@@ -31,7 +31,11 @@ public sealed record LetterDto(
     bool? OnTime,
     IReadOnlyList<LetterEventDto> Events,
     /// <summary>While the letter waits for the workshop: letters ahead of it in the same lane (real or synthetic). Null otherwise.</summary>
-    int? QueueAhead = null);
+    int? QueueAhead = null,
+    /// <summary>While the letter sits on the shelf (packed): the sleigh that is loading for its region and its scheduled take-off. Null otherwise.</summary>
+    NextDepartureDto? NextDeparture = null);
+
+public sealed record NextDepartureDto(string SleighRunId, DateTimeOffset ScheduledAt, string Status, int Loaded, int Capacity);
 
 /// <summary>A delivered gift. <see cref="Coal"/> = naughty list (no picture, a lump of coal instead).</summary>
 public sealed record GiftDto(string LetterId, string GiftTitle, string? ChildName, string Country, string Region, string? ImageUrl, bool Synthetic, DateTimeOffset DeliveredAt, bool? OnTime, bool Coal = false);

@@ -86,9 +86,19 @@ public static class LetterEndpoints
                 where status = 'read' and nice and synthetic = @synthetic and read_at < @readAt
                 """, new { synthetic = l.Synthetic, readAt }, cancellationToken: ct));
         }
+        // On the shelf: which sleigh is loading for the region and when it is due to leave (the dispatcher keeps one open run per region).
+        NextDepartureDto? next = null;
+        if (l.Status == LetterStatus.Packed)
+        {
+            var run = await conn.QueryFirstOrDefaultAsync<NextRunRow>(new CommandDefinition("""
+                select id, scheduled_at, status, gifts, capacity from factory.sleigh_runs
+                where region = @region and status in ('loading','boarding','grounded') order by scheduled_at limit 1
+                """, new { region = l.Region }, cancellationToken: ct));
+            if (run is not null) next = new NextDepartureDto(run.Id, Time.Utc(run.ScheduledAt), run.Status, run.Gifts, run.Capacity);
+        }
         return Results.Ok(new LetterDto(l.Id, l.ChildName, l.Country, l.Region, l.Status, l.Nice, l.GiftTitle, l.ImageUrl, l.Synthetic,
             Time.Utc(l.ReceivedAt), Time.Utc(l.DeadlineAt), Time.Utc(l.ReadAt), Time.Utc(l.PaintedAt), Time.Utc(l.PackedAt), Time.Utc(l.ShippedAt),
-            Time.Utc(l.DeliveredAt), Time.Utc(l.EtaAt), l.SleighRunId, l.OnTime, events, queueAhead));
+            Time.Utc(l.DeliveredAt), Time.Utc(l.EtaAt), l.SleighRunId, l.OnTime, events, queueAhead, next));
     }
 
     private sealed record LetterRow(string Id, string? ChildName, string Country, string Region, string Status, bool? Nice, string? GiftTitle, string? ImageUrl,
@@ -96,6 +106,8 @@ public static class LetterEndpoints
         DateTime? DeliveredAt, string? SleighRunId, bool? OnTime, DateTime? EtaAt);
 
     private sealed record EventRow(string Stage, string? Detail, DateTime At);
+
+    private sealed record NextRunRow(string Id, DateTime ScheduledAt, string Status, int Gifts, int Capacity);
 }
 
 /// <summary>Logger category for letter endpoints.</summary>

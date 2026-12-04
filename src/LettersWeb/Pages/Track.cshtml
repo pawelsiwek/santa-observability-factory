@@ -50,8 +50,11 @@ else
     var flying = l.Status == LetterStatus.Shipped && l.ExpectedLandingAt is not null;
     string? etaIso = flying ? l.ExpectedLandingAt!.Value.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
     string? onTime = flying ? (l.ExpectedLandingAt <= l.DeadlineAt ? "1" : "0") : null;
+    var boarding = l.Status == LetterStatus.Packed && l.NextDeparture is { Status: not "grounded" };
+    string? departIso = boarding ? l.NextDeparture!.ScheduledAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
+    string? departOnTime = boarding ? (l.NextDeparture!.ScheduledAt <= l.DeadlineAt ? "1" : "0") : null;
     string? shippedIso = flying && l.ShippedAt is { } shippedAt ? shippedAt.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ", System.Globalization.CultureInfo.InvariantCulture) : null;
-    <div id="track-live" data-id="@l.Id" data-sig="@($"{l.Status}|{l.Events.Count}")" data-status="@l.Status">
+    <div id="track-live" data-id="@l.Id" data-sig="@($"{l.Status}|{l.Events.Count}|{l.NextDeparture?.Status}|{l.NextDeparture?.ScheduledAt:HHmm}")" data-status="@l.Status">
         @if (Model.JustSent)
         {
             <p class="notice" role="status" style="margin-bottom:28px"><span><strong>Your letter is on its way!</strong>Keep this page open (or bookmark it) to follow every step. Your letter number is <span class="mono" style="font-family:var(--pixel)">@l.Id</span>.</span></p>
@@ -100,7 +103,7 @@ else
             <div class="track-main">
                 <div class="track-title">
                     <h1>@Model.Headline</h1>
-                    <span class="pill @badge.Css" data-badge data-eta="@etaIso" data-ontime="@onTime">@badge.Text</span>
+                    <span class="pill @badge.Css" data-badge data-eta="@etaIso" data-depart="@departIso" data-ontime="@(onTime ?? departOnTime)">@badge.Text</span>
                 </div>
                 <p class="lead">
                     Written by @Format.Name(l.ChildName) from @Format.Country(l.Country) at @Format.Time(l.ReceivedAt).
@@ -156,7 +159,19 @@ else
                         </p>
                     }
                     <dl class="facts">
-                        <dt>Sleigh</dt><dd>@(l.SleighRunId is null ? "not boarded yet" : $"{l.SleighRunId} · {l.Region}")</dd>
+                        <dt>Sleigh</dt>
+                        @if (l.SleighRunId is not null)
+                        {
+                            <dd>@l.SleighRunId · @l.Region</dd>
+                        }
+                        else if (l.NextDeparture is { } nd)
+                        {
+                            <dd>@nd.SleighRunId · @(nd.Status == "grounded" ? "grounded" : "leaves") @if (nd.Status != "grounded") { @Format.Time(nd.ScheduledAt) }</dd>
+                        }
+                        else
+                        {
+                            <dd>not boarded yet</dd>
+                        }
                         <dt>Deadline</dt><dd>@Format.Time(l.DeadlineAt)</dd>
                         <dt>For</dt><dd class="plain">@Format.Name(l.ChildName) · @Format.Country(l.Country)</dd>
                     </dl>
