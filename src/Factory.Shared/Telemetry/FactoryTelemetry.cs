@@ -64,9 +64,9 @@ public static class FactoryTelemetry
         }
         else
         {
-            // Local: ASP.NET Core / HttpClient instrumentation that the distro would otherwise add.
-            otel.WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation())
-                .WithMetrics(m => m.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation().AddRuntimeInstrumentationIfAvailable());
+            // Without the distro: the ASP.NET Core / HttpClient trace instrumentation it would otherwise add (meters are
+            // registered explicitly above).
+            otel.WithTracing(t => t.AddAspNetCoreInstrumentation().AddHttpClientInstrumentation());
         }
 
         if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT")))
