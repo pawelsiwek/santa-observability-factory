@@ -99,10 +99,18 @@ az containerapp update -g rg-santa-factory -n workshop \
 
 ## Break it on purpose
 
+Bash + Azure CLI (macOS / Linux, works from zsh; needs only `az`, logged in with `az login`):
+
 ```bash
-pwsh tools/chaos.ps1 -Scenario F1 -Action inject
-pwsh tools/chaos.ps1 -Scenario F1 -Action revert
+tools/chaos.sh F1 inject
+tools/chaos.sh F1 revert
+tools/chaos.sh F5 revert --note "cap raised to 150, approved by finance"
+tools/chaos.sh status              # active faults + current knob values
+tools/chaos.sh F2 inject --dry-run # print the az calls, change nothing
 ```
+
+One fault at a time (F6 may go on top of F1); `--force` skips that guard. Resource group from `CHAOS_RG`
+(default `rg-santa-factory`). The PowerShell version does the same: `pwsh tools/chaos.ps1 -Scenario F1 -Action inject`.
 
 | # | Scenario | What you should see |
 | --- | --- | --- |
