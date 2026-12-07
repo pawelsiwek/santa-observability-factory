@@ -6,6 +6,7 @@ obj/
 TestResults/
 chaos.log
 tools/.chaos-state.json
+tools/.chaos-state/
 *.env
 .env*
 !.env.example
