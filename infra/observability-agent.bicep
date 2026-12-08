@@ -63,6 +63,8 @@ resource agent 'Microsoft.Monitor/observabilityAgents@2026-05-01-preview' = {
 // TODO(decision): the portal names monitored resources with its own GUIDs; these use guid(agent, resource).
 // Deploying over the portal-created agent adds a second entry per resource — delete the portal ones first
 // (az resource delete --ids <agent id>/monitoredResources/<name>) or deploy this stage on a fresh environment.
+// One at a time: the preview RP answers 429 when the portal/ARM creates them in parallel.
+@batchSize(1)
 resource monitoredResources 'Microsoft.Monitor/observabilityAgents/monitoredResources@2026-05-01-preview' = [for id in monitored: {
   parent: agent
   name: guid(agent.id, id)
