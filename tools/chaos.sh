@@ -8,7 +8,7 @@
 #   tools/chaos.sh status                 # active faults + current knob values
 #   tools/chaos.sh F2 inject --dry-run    # print the changes, touch nothing
 #
-#   F1  AI quota too small            gpt-image-1 capacity → 1; elf-writer BURST=christmas-eve, REAL_IMAGE_RATIO=0.2
+#   F1  AI quota too small            image deployment (workshop's OPENAI_IMAGE_DEPLOYMENT, default elf-paint) capacity → 1; elf-writer BURST=christmas-eve, REAL_IMAGE_RATIO=0.2
 #   F2  Bad revision → OOM kills      new workshop revision ELF_COUNT=50, WS_IMAGE_BUFFER_MB=64, 0.5 Gi, 100 % traffic
 #   F3  Storage firewall drift        storage default action → Deny, no rule for Container Apps
 #   F4  Flaky elf-reader model        elf-reader ER_LATENCY_MS=4000, ER_FAIL_RATE=0.3
@@ -120,17 +120,23 @@ storage_account() {
   local n; n=$(azr storage account list -g "$RG" --query "[?starts_with(name, 'stsanta')].name | [0]" -o tsv)
   [ -n "$n" ] || die "no stsanta* storage account in $RG"; printf '%s' "$n"
 }
+image_deployment() { # the deployment the workshop paints with
+  local d; d=$(get_env workshop OPENAI_IMAGE_DEPLOYMENT)
+  { [ -z "$d" ] || [ "$d" = None ]; } && d=elf-paint
+  printf '%s' "$d"
+}
 image_capacity() { # image_capacity <ai> [new]  → prints the current capacity, sets the new one if given
-  local ai=$1 name version format sku cap
+  local ai=$1 dep name version format sku cap
+  dep=$(image_deployment)
   read -r name version format sku cap <<EOF
-$(azr cognitiveservices account deployment show -g "$RG" -n "$ai" --deployment-name gpt-image-1 \
+$(azr cognitiveservices account deployment show -g "$RG" -n "$ai" --deployment-name "$dep" \
     --query "[properties.model.name, properties.model.version, properties.model.format, sku.name, sku.capacity]" -o tsv | tr '\n' ' ')
 EOF
-  [ -n "${cap:-}" ] || die "cannot read gpt-image-1 deployment on $ai"
+  [ -n "${cap:-}" ] || die "cannot read image deployment $dep on $ai"
   if [ -n "${2:-}" ]; then
-    info "gpt-image-1 capacity $cap -> $2" >&2
+    info "$dep capacity $cap -> $2" >&2
     # `deployment create` on an existing deployment updates it in place.
-    azw cognitiveservices account deployment create -g "$RG" -n "$ai" --deployment-name gpt-image-1 \
+    azw cognitiveservices account deployment create -g "$RG" -n "$ai" --deployment-name "$dep" \
       --model-name "$name" --model-version "$version" --model-format "$format" --sku-name "$sku" --sku-capacity "$2"
   fi
   printf '%s' "$cap"
@@ -155,7 +161,7 @@ if [ "$ACTION" = status ]; then
   info "workshop    IMAGE_DAILY_CAP=$(get_env workshop IMAGE_DAILY_CAP)  ELF_COUNT=$(get_env workshop ELF_COUNT)  POSTGRES_MAX_POOL_SIZE=$(get_env workshop POSTGRES_MAX_POOL_SIZE)"
   info "workshop    replicas $(azr containerapp show -g "$RG" -n workshop --query "[properties.template.scale.minReplicas, properties.template.scale.maxReplicas]" -o tsv | tr '\n' '-' | sed 's/-$//')"
   info "storage     default action $(azr storage account show -g "$RG" -n "$(storage_account)" --query networkRuleSet.defaultAction -o tsv)"
-  info "gpt-image-1 capacity $(image_capacity "$(ai_account)")"
+  info "$(image_deployment) capacity $(image_capacity "$(ai_account)")"
   exit 0
 fi
 
@@ -183,7 +189,9 @@ case "$SCENARIO-$ACTION" in
   F1-inject)
     ai=$(ai_account)
     save_env F1 elf-writer BURST REAL_IMAGE_RATIO
-    st_set F1 imageCapacity "$(image_capacity "$ai" 1)"
+    # Assigned first, so a failure stops the script (inside an argument it would be ignored).
+    cap=$(image_capacity "$ai" 1)
+    st_set F1 imageCapacity "$cap"
     set_env elf-writer BURST=christmas-eve REAL_IMAGE_RATIO=0.2
     ;;
   F1-revert)
