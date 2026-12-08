@@ -119,7 +119,9 @@ var otherRules = [
   { key: 'pg-deadlocks', ns: 'Microsoft.DBforPostgreSQL/flexibleServers', target: pg.id, metric: 'deadlocks', op: 'GreaterThan', threshold: 1, agg: 'Total', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Deadlocks' }
 
   // ---- AMBA services/Storage/storageAccounts (account + blobServices) ----
-  { key: 'st-availability', ns: 'Microsoft.Storage/storageAccounts', target: st.id, metric: 'Availability', op: 'LessThan', threshold: 100, agg: 'Average', sev: 1, win: 'PT1M', freq: 'PT1M', dims: [], desc: 'Storage availability below 100 %' }
+  // TODO(decision): AMBA < 100 % over 1 min; at this traffic one failed request (e.g. a 404 on a missing gift) drops a
+  // minute below 100 % and the alert flaps all day. < 99 % over 15 min still catches F3's 403s.
+  { key: 'st-availability', ns: 'Microsoft.Storage/storageAccounts', target: st.id, metric: 'Availability', op: 'LessThan', threshold: 99, agg: 'Average', sev: 1, win: 'PT15M', freq: 'PT5M', dims: [], desc: 'Storage availability below 99 % over 15 min' }
   { key: 'st-blob-server-latency', ns: 'Microsoft.Storage/storageAccounts/blobServices', target: '${st.id}/blobServices/default', metric: 'SuccessServerLatency', op: 'GreaterThan', threshold: 1000, agg: 'Average', sev: 2, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Blob server latency above 1 s' }
   { key: 'st-blob-e2e-latency', ns: 'Microsoft.Storage/storageAccounts/blobServices', target: '${st.id}/blobServices/default', metric: 'SuccessE2ELatency', op: 'GreaterThan', threshold: 1000, agg: 'Average', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Blob end-to-end latency above 1 s' }
 
