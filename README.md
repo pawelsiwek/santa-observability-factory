@@ -123,6 +123,54 @@ One fault at a time (F6 may go on top of F1); `--force` skips that guard. Resour
 
 Every inject/revert is appended to `chaos.log` with a UTC timestamp.
 
+### Investigate elf-reader slowdown (F4)
+
+F4 deliberately adds 4 seconds per message and a 30% failure rate. The knob values are not
+included in telemetry, so correlate the chaos log and revision timing with the live configuration
+before attributing a slowdown to F4. The script's active-fault state is local to the machine that
+ran it; `status` alone cannot establish whether a fault is active.
+
+If F4 is unintended, use the same resource group as the deployment and revert it:
+
+```bash
+export CHAOS_RG=rg-santa-factory # replace if deployed elsewhere
+tools/chaos.sh F4 revert
+az containerapp show -g "$CHAOS_RG" -n elf-reader \
+  --query "properties.template.containers[0].env[?name=='ER_LATENCY_MS' || name=='ER_FAIL_RATE'].{name:name,value:value}" -o table
+az containerapp revision list -g "$CHAOS_RG" -n elf-reader --all \
+  --query "[].{name:name,active:properties.active,runningState:properties.runningState}" -o table
+```
+
+Revert restores locally saved pre-injection values, or zero when no state is available. If either
+value is still nonzero and the fault is unintended, explicitly restore the healthy defaults:
+
+```bash
+az containerapp update -g "$CHAOS_RG" -n elf-reader --set-env-vars ER_LATENCY_MS=0 ER_FAIL_RATE=0
+```
+
+After any update, repeat the revision list and inspect the newest and any other active revisions
+(replace the revision name for each):
+
+```bash
+REVISION=elf-reader--replace-with-revision-name
+az containerapp revision show -g "$CHAOS_RG" -n elf-reader --revision "$REVISION" \
+  --query "properties.template.containers[0].env[?name=='ER_LATENCY_MS' || name=='ER_FAIL_RATE'].{name:name,value:value}" -o table
+```
+
+Verify the newest revision is healthy and running with both values at zero. Worker revisions can
+consume messages even without HTTP traffic, so investigate active older revisions before retiring
+them. Confirm message processing latency and chaos warnings return to normal and the related
+Dynatrace problems close. A repository change alone does not revert the running Container App.
+
+If F4 is an intended exercise, record it in `chaos.log` and close the related problems as expected:
+
+```bash
+printf '%s F4 expected # intentional exercise\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> chaos.log
+```
+
+Review the Dynatrace slowdown baseline and problem grouping across revisions so a standing injected
+level does not repeatedly raise problems; preserve detection of genuine slowdowns outside the exercise.
+
 ## Configuration
 
 All services read environment variables; names live in [`src/Factory.Shared/FactoryEnv.cs`](src/Factory.Shared/FactoryEnv.cs)
