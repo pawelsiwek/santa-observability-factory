@@ -6,6 +6,13 @@
 // AMBA values are kept unless they cannot fire (or always fire) on this workload's sizes; those are
 // marked TODO(decision) with the AMBA value next to them.
 //
+// Also from AMBA (services/Resources/subscriptions, the ALZ pattern): Service Health and Resource Health activity
+// log alerts, delete alerts for Storage and Application Insights, and notifications through ONE action group attached
+// by an alert processing rule (not per rule). The processing rule matches the "[santa-factory]" prefix every rule here
+// carries in its description, like AMBA's includePatternAlertsOnly, so other alerts in the subscription are untouched.
+//
+// Deployed with Bicep, not with the AMBA Azure Policy initiative: one workload in one subscription, resources fixed.
+//
 //   tools/deploy.sh -s alerts [--alert-email you@example.com]
 targetScope = 'resourceGroup'
 
@@ -13,12 +20,13 @@ import { factoryNames, services } from 'modules/naming.bicep'
 
 param factoryResourceGroupName string
 param tags object = {}
-@description('Optional e-mail receivers for an action group attached to every rule. Empty = no action group (alerts still fire and the Observability Agent still sees them).')
+@description('Optional e-mail receivers of the action group that the alert processing rule attaches to every rule here. Empty = no notifications (alerts still fire and the Observability Agent still sees them).')
 param alertEmails array = []
 
 var suffix = uniqueString(subscription().id, factoryResourceGroupName)
 var names = factoryNames(suffix)
 var factoryRg = resourceGroup(factoryResourceGroupName)
+var factoryRgId = '${subscription().id}/resourceGroups/${factoryResourceGroupName}'
 
 resource sb 'Microsoft.ServiceBus/namespaces@2024-01-01' existing = {
   name: names.serviceBus
@@ -51,7 +59,21 @@ resource ag 'Microsoft.Insights/actionGroups@2023-01-01' = if (!empty(alertEmail
     emailReceivers: [for (e, i) in alertEmails: { name: 'email-${i}', emailAddress: e, useCommonAlertSchema: true }]
   }
 }
-var actions = empty(alertEmails) ? [] : [ { actionGroupId: resourceId('Microsoft.Insights/actionGroups', 'ag-santa-factory') } ]
+var prefix = '[santa-factory]'
+
+// AMBA ALZ: one action group, attached by an alert processing rule instead of per rule.
+resource apr 'Microsoft.AlertsManagement/actionRules@2021-08-08' = if (!empty(alertEmails)) {
+  name: 'apr-santa-factory'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: 'Sends every ${prefix} alert to ag-santa-factory'
+    enabled: true
+    scopes: [ subscription().id ]
+    conditions: [ { field: 'Description', operator: 'Contains', values: [ prefix ] } ]
+    actions: [ { actionType: 'AddActionGroups', actionGroupIds: [ ag.id ] } ]
+  }
+}
 
 // ---------- rule definitions ----------
 // op: GreaterThan | GreaterThanOrEqual | LessThan | LessThanOrEqual; agg: Average | Maximum | Minimum | Total | Count
@@ -123,9 +145,8 @@ resource caAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for i in range
   name: 'sf-${services[i / caRuleCount]}-${containerAppRules[i % caRuleCount].key}'
   location: 'global'
   tags: tags
-  dependsOn: [ ag ]
   properties: {
-    description: '[AMBA] ${services[i / caRuleCount]}: ${containerAppRules[i % caRuleCount].desc}'
+    description: '${prefix}[AMBA] ${services[i / caRuleCount]}: ${containerAppRules[i % caRuleCount].desc}'
     severity: containerAppRules[i % caRuleCount].sev
     enabled: true
     scopes: [ resourceId(subscription().subscriptionId, factoryResourceGroupName, 'Microsoft.App/containerApps', services[i / caRuleCount]) ]
@@ -147,7 +168,6 @@ resource caAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for i in range
         }
       ]
     }
-    actions: actions
   }
 }]
 
@@ -155,9 +175,8 @@ resource otherAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in ot
   name: 'sf-${r.key}'
   location: 'global'
   tags: tags
-  dependsOn: [ ag ]
   properties: {
-    description: '[AMBA] ${r.desc}'
+    description: '${prefix}[AMBA] ${r.desc}'
     severity: r.sev
     enabled: true
     scopes: [ r.target ]
@@ -180,7 +199,6 @@ resource otherAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in ot
         }
       ]
     }
-    actions: actions
   }
 }]
 
@@ -188,9 +206,8 @@ resource appiAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in app
   name: 'sf-${r.key}'
   location: 'global'
   tags: tags
-  dependsOn: [ ag ]
   properties: {
-    description: r.desc
+    description: '${prefix} ${r.desc}'
     severity: r.sev
     enabled: true
     scopes: [ appi.id ]
@@ -213,8 +230,82 @@ resource appiAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in app
         }
       ]
     }
-    actions: actions
   }
 }]
 
-output alertCount int = length(services) * length(containerAppRules) + length(otherRules) + length(appiRules)
+// ---------- activity log alerts (AMBA services/Resources/subscriptions + delete alerts) ----------
+var serviceHealthTypes = [ 'Incident', 'Maintenance', 'Security', 'ActionRequired' ]
+
+resource serviceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for t in serviceHealthTypes: {
+  name: 'sf-service-health-${toLower(t)}'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: '${prefix}[AMBA] Service Health ${t} in this subscription'
+    enabled: true
+    scopes: [ subscription().id ]
+    condition: {
+      allOf: [
+        { field: 'category', equals: 'ServiceHealth' }
+        { field: 'properties.incidentType', equals: t }
+      ]
+    }
+    actions: { actionGroups: [] }
+  }
+}]
+
+// TODO(decision): AMBA scopes Resource Health to the whole subscription; here only the factory resource group.
+resource resourceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = {
+  name: 'sf-resource-health-unhealthy'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: '${prefix}[AMBA] A factory resource is Degraded or Unavailable (Resource Health)'
+    enabled: true
+    scopes: [ factoryRgId ]
+    condition: {
+      allOf: [
+        { field: 'category', equals: 'ResourceHealth' }
+        {
+          anyOf: [
+            { field: 'properties.cause', equals: 'PlatformInitiated' }
+            { field: 'properties.cause', equals: 'UserInitiated' }
+          ]
+        }
+        {
+          anyOf: [
+            { field: 'properties.currentHealthStatus', equals: 'Degraded' }
+            { field: 'properties.currentHealthStatus', equals: 'Unavailable' }
+          ]
+        }
+      ]
+    }
+    actions: { actionGroups: [] }
+  }
+}
+
+var deleteAlerts = [
+  { key: 'storage', operation: 'Microsoft.Storage/storageAccounts/delete', desc: 'Storage account deleted' }
+  { key: 'appinsights', operation: 'Microsoft.Insights/Components/Delete', desc: 'Application Insights deleted' }
+]
+
+resource deletes 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for d in deleteAlerts: {
+  name: 'sf-delete-${d.key}'
+  location: 'global'
+  tags: tags
+  properties: {
+    description: '${prefix}[AMBA] ${d.desc}'
+    enabled: true
+    scopes: [ factoryRgId ]
+    condition: {
+      allOf: [
+        { field: 'category', equals: 'Administrative' }
+        { field: 'operationName', equals: d.operation }
+        { field: 'status', containsAny: [ 'succeeded' ] }
+      ]
+    }
+    actions: { actionGroups: [] }
+  }
+}]
+
+output alertCount int = length(services) * length(containerAppRules) + length(otherRules) + length(appiRules) + length(serviceHealthTypes) + 1 + length(deleteAlerts)

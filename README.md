@@ -105,7 +105,11 @@ Container Apps (CPU, memory, restarts, replicas per app), Service Bus (backlog a
 throttling), PostgreSQL (CPU, memory, storage, connections, failed connections, alive, deadlocks), Storage
 (availability, blob latency), Azure OpenAI (errors, 429s, success rate, blocked calls) and three dynamic-threshold rules on
 Application Insights. Thresholds that AMBA sizes for bigger SKUs are scaled to this workload and marked
-`TODO(decision)` in `infra/alerts.bicep`.
+`TODO(decision)` in `infra/alerts.bicep`. Like AMBA's landing-zone pattern it also adds Service Health (incident,
+maintenance, security, action required) and Resource Health activity log alerts plus delete alerts for Storage and
+Application Insights, and sends notifications through one action group attached by an alert processing rule
+(`apr-santa-factory`, matching the `[santa-factory]` prefix in each rule's description) rather than per rule.
+It is plain Bicep, not the AMBA Azure Policy initiative: one workload in one subscription.
 
 The Azure Copilot Observability Agent turns those alerts into Azure Monitor issues. It is set up in the portal:
 
