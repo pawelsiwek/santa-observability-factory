@@ -22,6 +22,8 @@ param factoryResourceGroupName string
 param tags object = {}
 @description('Optional e-mail receivers of the action group that the alert processing rule attaches to every rule here. Empty = no notifications (alerts still fire and the Observability Agent still sees them).')
 param alertEmails array = []
+@description('Severities that are e-mailed. All severities still fire (and reach the Observability Agent); only these notify.')
+param notifySeverities array = [ 'Sev0', 'Sev1' ]
 
 var suffix = uniqueString(subscription().id, factoryResourceGroupName)
 var names = factoryNames(suffix)
@@ -67,10 +69,13 @@ resource apr 'Microsoft.AlertsManagement/actionRules@2021-08-08' = if (!empty(al
   location: 'global'
   tags: tags
   properties: {
-    description: 'Sends every ${prefix} alert to ag-santa-factory'
+    description: 'Sends ${prefix} alerts of ${join(notifySeverities, ', ')} to ag-santa-factory'
     enabled: true
     scopes: [ subscription().id ]
-    conditions: [ { field: 'Description', operator: 'Contains', values: [ prefix ] } ]
+    conditions: [
+      { field: 'Description', operator: 'Contains', values: [ prefix ] }
+      { field: 'Severity', operator: 'Equals', values: notifySeverities }
+    ]
     actions: [ { actionType: 'AddActionGroups', actionGroupIds: [ ag.id ] } ]
   }
 }
@@ -234,6 +239,9 @@ resource appiAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in app
 }]
 
 // ---------- activity log alerts (AMBA services/Resources/subscriptions + delete alerts) ----------
+// Activity log alerts carry no severity (they show as Sev4), so the severity-filtered processing rule would drop them.
+// They are rare and always worth an e-mail: the action group is attached to them directly.
+var healthActions = empty(alertEmails) ? [] : [ { actionGroupId: ag.id } ]
 var serviceHealthTypes = [ 'Incident', 'Maintenance', 'Security', 'ActionRequired' ]
 
 resource serviceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for t in serviceHealthTypes: {
@@ -250,7 +258,7 @@ resource serviceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for 
         { field: 'properties.incidentType', equals: t }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }]
 
@@ -280,7 +288,7 @@ resource resourceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = {
         }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }
 
@@ -304,7 +312,7 @@ resource deletes 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for d in d
         { field: 'status', containsAny: [ 'succeeded' ] }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }]
 
