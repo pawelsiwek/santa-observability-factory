@@ -27,7 +27,7 @@
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('core', 'messaging', 'data', 'ai', 'apps', 'observability', 'alerts', 'agent', 'all')]
+    [ValidateSet('core', 'messaging', 'data', 'ai', 'apps', 'observability', 'alerts', 'oagent', 'agent', 'all')]
     [string]$Stage = 'all',
 
     [string]$Location = 'swedencentral',

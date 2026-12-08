@@ -8,6 +8,7 @@
 #   tools/deploy.sh -s apps --skip-build  # deploy apps with :latest, no acr build
 #   tools/deploy.sh -s observability      # after ~24 h of traffic (or click it in the portal)
 #   tools/deploy.sh -s alerts [--alert-email you@example.com]   # AMBA metric alerts (Observability Agent input)
+#   tools/deploy.sh -s oagent             # Azure Copilot Observability Agent (alerts → Azure Monitor issues)
 #   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
 #   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
 #   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
@@ -62,7 +63,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument: $1"; usage ;;
   esac
 done
-case "$STAGE" in core|messaging|data|ai|apps|gateway|observability|alerts|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
+case "$STAGE" in core|messaging|data|ai|apps|gateway|observability|alerts|oagent|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAIN_BICEP="$REPO_ROOT/infra/main.bicep"
