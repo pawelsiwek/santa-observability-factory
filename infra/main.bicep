@@ -7,7 +7,7 @@
 //   az deployment sub create -l swedencentral -f infra/main.bicep -p infra/main.parameters.json -p stage=core ...
 targetScope = 'subscription'
 
-@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'gateway', 'observability', 'agent', 'all' ])
+@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'gateway', 'observability', 'alerts', 'agent', 'all' ])
 @description('"all" deploys core→apps (+observability/agent if their flags are set) and assumes images already exist in ACR.')
 param stage string = 'all'
 
@@ -70,6 +70,8 @@ param deployObservabilityWithAll bool = false
 param deployAgentWithAll bool = false
 param deployServiceGroup bool = true
 param enableSli bool = false
+@description('Stage alerts: e-mail receivers of the action group attached to the AMBA alert rules. Empty = no action group.')
+param alertEmails array = []
 
 // budget
 param budgetAmount int = 100
@@ -84,6 +86,7 @@ var run = {
   apps: stage == 'apps' || stage == 'all'
   gateway: stage == 'gateway'
   observability: stage == 'observability' || (stage == 'all' && deployObservabilityWithAll)
+  alerts: stage == 'alerts' || (stage == 'all' && deployObservabilityWithAll)
   agent: stage == 'agent' || (stage == 'all' && deployAgentWithAll)
 }
 
@@ -209,6 +212,17 @@ module observability 'observability.bicep' = if (run.observability) {
     tags: tags
     deployServiceGroup: deployServiceGroup
     enableSli: enableSli
+  }
+  dependsOn: [ apps ]
+}
+
+module alerts 'alerts.bicep' = if (run.alerts) {
+  name: 'santa-alerts'
+  scope: observabilityRg
+  params: {
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+    alertEmails: alertEmails
   }
   dependsOn: [ apps ]
 }

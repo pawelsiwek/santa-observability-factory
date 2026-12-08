@@ -7,6 +7,7 @@
 #   tools/deploy.sh -s apps -t 3f2a1bc    # redeploy apps with an existing image tag
 #   tools/deploy.sh -s apps --skip-build  # deploy apps with :latest, no acr build
 #   tools/deploy.sh -s observability      # after ~24 h of traffic (or click it in the portal)
+#   tools/deploy.sh -s alerts [--alert-email you@example.com]   # AMBA metric alerts (Observability Agent input)
 #   tools/deploy.sh -s data --pg-sku Standard_D2ds_v4            # region has no Burstable capacity
 #   tools/deploy.sh -s data --pg-location northeurope            # or put only Postgres elsewhere
 #   tools/deploy.sh -s ai --chat-model gpt-5-mini:2025-08-07     # when the default chat model is retiring
@@ -33,6 +34,7 @@ MAI_MODEL=""   # name:version for the second painter, e.g. MAI-Image-2.6-Flash:2
 DT_ENDPOINT="" # --dynatrace-endpoint https://<env>.live.dynatrace.com/api/v2/otlp (+ DT_API_TOKEN_FILE or DT_API_TOKEN in env): gateway's second destination
 AMW_ENDPOINT="" # --amw-metrics-endpoint https://<dce>/dataCollectionRules/<id>/streams/Microsoft-OtelMetrics/otlp/v1/metrics (stage gateway)
 AMW_DCR_ID=""   # --amw-dcr-id /subscriptions/…/dataCollectionRules/…: grants id-santa-factory Monitoring Metrics Publisher
+ALERT_EMAILS="" # --alert-email a@x.com[,b@y.com] (stage alerts): action group receivers; empty = alerts without notifications
 MANAGED_AGENT=0 # --managed-otel-agent: alternative to the gateway — Container Apps managed OpenTelemetry agent → Dynatrace (stage core)
 
 usage() { sed -n '2,12p' "$0"; exit 1; }
@@ -52,6 +54,7 @@ while [ $# -gt 0 ]; do
     --amw-metrics-endpoint) AMW_ENDPOINT="$2"; shift 2 ;;
     --amw-dcr-id) AMW_DCR_ID="$2"; shift 2 ;;
     --managed-otel-agent) MANAGED_AGENT=1; shift ;;
+    --alert-email) ALERT_EMAILS="$2"; shift 2 ;;
     --skip-build) SKIP_BUILD=1; shift ;;
     --include-observability) INCLUDE_OBS=1; shift ;;
     --sequential-build) SEQUENTIAL=1; shift ;;
@@ -59,7 +62,7 @@ while [ $# -gt 0 ]; do
     *) echo "unknown argument: $1"; usage ;;
   esac
 done
-case "$STAGE" in core|messaging|data|ai|apps|gateway|observability|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
+case "$STAGE" in core|messaging|data|ai|apps|gateway|observability|alerts|agent|all) ;; *) echo "bad stage: $STAGE"; usage ;; esac
 
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 MAIN_BICEP="$REPO_ROOT/infra/main.bicep"
@@ -212,6 +215,9 @@ deploy_stage() {  # stage tag [elfKey] [turnstileSecret]
     [ "$MANAGED_AGENT" = 1 ] && printf '  "managedOtelAgent": {"value": true},\n'
     [ -n "$AMW_ENDPOINT" ] && printf '  "amwOtlpMetricsEndpoint": {"value": "%s"},\n' "$(json_escape "$AMW_ENDPOINT")"
     [ "$OTLP_GATEWAY" = 1 ] && printf '  "otlpGateway": {"value": true},\n'
+    if [ -n "$ALERT_EMAILS" ]; then
+      printf '  "alertEmails": {"value": ["%s"]},\n' "$(json_escape "$ALERT_EMAILS" | sed 's/ *, */","/g')"
+    fi
     [ -n "${TURNSTILE_SITE_KEY:-}" ] && printf '  "turnstileSiteKey": {"value": "%s"},\n' "$(json_escape "$TURNSTILE_SITE_KEY")"
     [ -n "$elf_key" ] && printf '  "elfWriterKey": {"value": "%s"},\n' "$(json_escape "$elf_key")"
     [ -n "$ts_secret" ] && printf '  "turnstileSecret": {"value": "%s"},\n' "$(json_escape "$ts_secret")"
