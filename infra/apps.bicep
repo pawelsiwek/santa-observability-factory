@@ -227,6 +227,7 @@ var probes = [
     type: 'Readiness'
     httpGet: { path: '/readyz', port: 8080 }
     periodSeconds: 10
+    timeoutSeconds: 5
     failureThreshold: 3
   }
 ]
