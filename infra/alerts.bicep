@@ -123,7 +123,7 @@ var otherRules = [
   // 429 (quota, F1) and content-filter 400s land here.
   { key: 'ai-client-errors', ns: 'Microsoft.CognitiveServices/accounts', target: ai.id, metric: 'ClientErrors', op: 'GreaterThan', threshold: 0, agg: 'Total', sev: 1, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'AI Services client errors (429 throttling, 400)' }
   { key: 'ai-server-errors', ns: 'Microsoft.CognitiveServices/accounts', target: ai.id, metric: 'ServerErrors', op: 'GreaterThan', threshold: 0, agg: 'Total', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'AI Services server errors' }
-  { key: 'ai-success-rate', ns: 'Microsoft.CognitiveServices/accounts', target: ai.id, metric: 'SuccessRate', op: 'LessThan', threshold: 99.9, agg: 'Average', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'AI Services success rate below 99.9 %' }
+  { key: 'ai-success-rate', ns: 'Microsoft.CognitiveServices/accounts', target: ai.id, metric: 'SuccessRate', op: 'LessThan', threshold: json('99.9'), agg: 'Average', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'AI Services success rate below 99.9 %' }
   { key: 'ai-blocked-calls', ns: 'Microsoft.CognitiveServices/accounts', target: ai.id, metric: 'BlockedCalls', op: 'GreaterThan', threshold: 0, agg: 'Total', sev: 2, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'AI Services blocked calls (rate / quota)' }
   // AMBA Latency > 90 ms and AzureOpenAITimeToResponse > 200 ms are left out on purpose: chat completions take
   // seconds and image generation tens of seconds, so both would fire permanently.
