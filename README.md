@@ -37,6 +37,18 @@ OpenTelemetry ──▶ Application Insights ◀── all services
 
 The spec is [`HANDOFF.md`](HANDOFF.md); conventions are in [`CLAUDE.md`](CLAUDE.md).
 
+## Architecture
+
+The application: one resource group, six container apps, a queue in front of every stage.
+
+![Application architecture](docs/architecture/application-architecture.png)
+
+Observability: from signal sources through the Azure Monitor stores to alerts, the health model and the agents.
+
+![Observability architecture](docs/architecture/observability-architecture.png)
+
+The diagrams use the Azure architecture icons, unmodified. The SRE Agent is drawn dashed because it is not connected yet.
+
 ## Run it locally
 
 Requirements: Docker, .NET 10 SDK (for build/test only).
