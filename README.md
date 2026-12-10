@@ -71,7 +71,7 @@ Bicep only (`infra/`). Two equivalent drivers — bash (macOS/Linux, needs only 
 
 ```bash
 tools/deploy.sh                           # core → messaging → data → ai → apps
-tools/deploy.sh -s apps -t <tag>          # stages: core | messaging | data | ai | apps | gateway | observability | alerts | agent | all
+tools/deploy.sh -s apps -t <tag>          # stages: core | messaging | data | ai | apps | gateway | observability | alerts | oagent | agent | all
 tools/deploy.sh -s apps --skip-build      # deploy :latest without building
 tools/deploy.sh -l westeurope             # other region
 
@@ -111,19 +111,14 @@ Application Insights, and sends notifications through one action group attached 
 (`apr-santa-factory`, matching the `[santa-factory]` prefix in each rule's description) rather than per rule.
 It is plain Bicep, not the AMBA Azure Policy initiative: one workload in one subscription.
 
-The Azure Copilot Observability Agent turns those alerts into Azure Monitor issues. It is set up in the portal:
-
-1. Azure Monitor workspace for issues in a region the agent supports (the factory's `swedencentral` is not one):
-   `az monitor account create -n amw-santa-issues -g rg-santa-observability -l westeurope`
-2. Optional: make it the subscription's default issue workspace
-   (`PUT /subscriptions/<id>/providers/Microsoft.Monitor/settings/default?api-version=2025-06-03-preview`,
-   body `{"properties":{"defaultAzureMonitorWorkspace":"<amw id>"}}`); otherwise the portal asks on the first issue.
-3. Portal → **Observability Agents** → Create: region `West Europe`, the workspace from step 1, system-assigned identity;
-   Operations tab: Application Insights `appi-santa-factory`, autonomous on, custom instructions from
-   `docs/observability-agent-instructions.md`.
-4. Roles for the agent identity: **Monitoring Contributor** on the subscription (covers reading alerts and telemetry
-   and writing issues), or Issue Contributor on the workspace + Monitoring Reader on the subscription.
-5. Optional: action groups on the workspace fire when an issue is created or changes severity/state.
+The Azure Copilot Observability Agent (preview) turns those alerts into Azure Monitor issues and investigates them.
+`tools/deploy.sh -s oagent` deploys it from `infra/observability-agent.bicep` (exported from the portal setup):
+agent `santa-observability` in Sweden Central, issues stored in the Azure Monitor workspace `santa-factory-workspace`,
+system-assigned identity with Monitoring Contributor on the subscription, the six Container Apps, otel-gateway,
+Azure OpenAI, PostgreSQL and Service Bus as monitored resources, autonomous issue creation and investigation, and the
+custom instructions in `infra/observability-agent-instructions.txt`. The agent and its workspace must be in the same
+region; automatic investigations are billable (up to 500 AAC each, `autoInvestigation=false` turns them off).
+Portal alternative: **Observability Agents → Create** with the same values.
 
 ## Break it on purpose
 

@@ -7,7 +7,7 @@
 //   az deployment sub create -l swedencentral -f infra/main.bicep -p infra/main.parameters.json -p stage=core ...
 targetScope = 'subscription'
 
-@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'gateway', 'observability', 'alerts', 'agent', 'all' ])
+@allowed([ 'core', 'messaging', 'data', 'ai', 'apps', 'gateway', 'observability', 'alerts', 'oagent', 'agent', 'all' ])
 @description('"all" deploys core→apps (+observability/agent if their flags are set) and assumes images already exist in ACR.')
 param stage string = 'all'
 
@@ -87,6 +87,7 @@ var run = {
   gateway: stage == 'gateway'
   observability: stage == 'observability' || (stage == 'all' && deployObservabilityWithAll)
   alerts: stage == 'alerts' || (stage == 'all' && deployObservabilityWithAll)
+  oagent: stage == 'oagent'
   agent: stage == 'agent' || (stage == 'all' && deployAgentWithAll)
 }
 
@@ -225,6 +226,15 @@ module alerts 'alerts.bicep' = if (run.alerts) {
     alertEmails: alertEmails
   }
   dependsOn: [ apps ]
+}
+
+module oagent 'observability-agent.bicep' = if (run.oagent) {
+  name: 'santa-oagent'
+  scope: observabilityRg
+  params: {
+    factoryResourceGroupName: factoryResourceGroupName
+    tags: tags
+  }
 }
 
 module agent 'agent.bicep' = if (run.agent) {

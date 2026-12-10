@@ -1,0 +1,4 @@
+Pipeline: letters-web → letters-api → Service Bus "letters" → elf-reader (Azure OpenAI chat) → queue "gift-specs" → workshop (Azure OpenAI images, Blob "gifts") → queue "finished-goods" → logistics (Postgres). elf-writer is synthetic load, not a customer.
+A backlog on a queue means a problem in its consumer, not its producer. Postgres connection alerts together with errors in several services are one database incident.
+Always create an issue for: zero replicas (sf-*-replicas), Postgres down (sf-pg-alive), dead-lettered messages (sf-sb-deadlettered), Azure OpenAI client errors (sf-ai-client-errors).
+Real children's letters and on-time delivery before 24 December matter most.
