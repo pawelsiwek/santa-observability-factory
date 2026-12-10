@@ -76,15 +76,30 @@ internal sealed class DbHealthCheck(NpgsqlDataSource db) : IHealthCheck
 {
     public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
     {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(3));
         try
         {
-            await using var cmd = db.CreateCommand("select 1");
-            await cmd.ExecuteScalarAsync(cancellationToken);
+            await ExecuteCheckAsync(timeout.Token).WaitAsync(timeout.Token);
             return HealthCheckResult.Healthy();
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (OperationCanceledException ex) when (timeout.IsCancellationRequested)
+        {
+            return HealthCheckResult.Unhealthy("postgres check timed out", ex);
         }
         catch (Exception ex)
         {
             return HealthCheckResult.Unhealthy("postgres unreachable", ex);
         }
+    }
+
+    private async Task ExecuteCheckAsync(CancellationToken cancellationToken)
+    {
+        await using var cmd = db.CreateCommand("select 1");
+        await cmd.ExecuteScalarAsync(cancellationToken);
     }
 }

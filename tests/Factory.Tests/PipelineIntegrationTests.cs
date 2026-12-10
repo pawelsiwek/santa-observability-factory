@@ -13,6 +13,7 @@ using Factory.Shared.Telemetry;
 using Logistics;
 using Logistics.Workers;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Npgsql;
 using Testcontainers.PostgreSql;
@@ -65,6 +66,10 @@ public sealed class PipelineIntegrationTests(ITestOutputHelper output)
         builder.Services.AddHostedService<Dispatcher>();
         using var host = builder.Build();
         await host.StartAsync();
+
+        var health = await host.Services.GetRequiredService<HealthCheckService>()
+            .CheckHealthAsync(r => r.Name == "postgres");
+        Assert.Equal(HealthStatus.Healthy, health.Status);
 
         // What letters-api does on POST /api/letters.
         var db = host.Services.GetRequiredService<NpgsqlDataSource>();
