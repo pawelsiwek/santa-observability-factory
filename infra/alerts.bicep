@@ -22,6 +22,8 @@ param factoryResourceGroupName string
 param tags object = {}
 @description('Optional e-mail receivers of the action group that the alert processing rule attaches to every rule here. Empty = no notifications (alerts still fire and the Observability Agent still sees them).')
 param alertEmails array = []
+@description('Severities that are e-mailed. All severities still fire (and reach the Observability Agent); only these notify.')
+param notifySeverities array = [ 'Sev0', 'Sev1' ]
 
 var suffix = uniqueString(subscription().id, factoryResourceGroupName)
 var names = factoryNames(suffix)
@@ -67,10 +69,13 @@ resource apr 'Microsoft.AlertsManagement/actionRules@2021-08-08' = if (!empty(al
   location: 'global'
   tags: tags
   properties: {
-    description: 'Sends every ${prefix} alert to ag-santa-factory'
+    description: 'Sends ${prefix} alerts of ${join(notifySeverities, ', ')} to ag-santa-factory'
     enabled: true
     scopes: [ subscription().id ]
-    conditions: [ { field: 'Description', operator: 'Contains', values: [ prefix ] } ]
+    conditions: [
+      { field: 'Description', operator: 'Contains', values: [ prefix ] }
+      { field: 'Severity', operator: 'Equals', values: notifySeverities }
+    ]
     actions: [ { actionType: 'AddActionGroups', actionGroupIds: [ ag.id ] } ]
   }
 }
@@ -114,7 +119,9 @@ var otherRules = [
   { key: 'pg-deadlocks', ns: 'Microsoft.DBforPostgreSQL/flexibleServers', target: pg.id, metric: 'deadlocks', op: 'GreaterThan', threshold: 1, agg: 'Total', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Deadlocks' }
 
   // ---- AMBA services/Storage/storageAccounts (account + blobServices) ----
-  { key: 'st-availability', ns: 'Microsoft.Storage/storageAccounts', target: st.id, metric: 'Availability', op: 'LessThan', threshold: 100, agg: 'Average', sev: 1, win: 'PT1M', freq: 'PT1M', dims: [], desc: 'Storage availability below 100 %' }
+  // TODO(decision): AMBA < 100 % over 1 min; at this traffic one failed request (e.g. a 404 on a missing gift) drops a
+  // minute below 100 % and the alert flaps all day. < 99 % over 15 min still catches F3's 403s.
+  { key: 'st-availability', ns: 'Microsoft.Storage/storageAccounts', target: st.id, metric: 'Availability', op: 'LessThan', threshold: 99, agg: 'Average', sev: 1, win: 'PT15M', freq: 'PT5M', dims: [], desc: 'Storage availability below 99 % over 15 min' }
   { key: 'st-blob-server-latency', ns: 'Microsoft.Storage/storageAccounts/blobServices', target: '${st.id}/blobServices/default', metric: 'SuccessServerLatency', op: 'GreaterThan', threshold: 1000, agg: 'Average', sev: 2, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Blob server latency above 1 s' }
   { key: 'st-blob-e2e-latency', ns: 'Microsoft.Storage/storageAccounts/blobServices', target: '${st.id}/blobServices/default', metric: 'SuccessE2ELatency', op: 'GreaterThan', threshold: 1000, agg: 'Average', sev: 3, win: 'PT5M', freq: 'PT1M', dims: [], desc: 'Blob end-to-end latency above 1 s' }
 
@@ -234,6 +241,9 @@ resource appiAlerts 'Microsoft.Insights/metricAlerts@2018-03-01' = [for r in app
 }]
 
 // ---------- activity log alerts (AMBA services/Resources/subscriptions + delete alerts) ----------
+// Activity log alerts carry no severity (they show as Sev4), so the severity-filtered processing rule would drop them.
+// They are rare and always worth an e-mail: the action group is attached to them directly.
+var healthActions = empty(alertEmails) ? [] : [ { actionGroupId: ag.id } ]
 var serviceHealthTypes = [ 'Incident', 'Maintenance', 'Security', 'ActionRequired' ]
 
 resource serviceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for t in serviceHealthTypes: {
@@ -250,7 +260,7 @@ resource serviceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for 
         { field: 'properties.incidentType', equals: t }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }]
 
@@ -280,7 +290,7 @@ resource resourceHealth 'Microsoft.Insights/activityLogAlerts@2020-10-01' = {
         }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }
 
@@ -304,7 +314,7 @@ resource deletes 'Microsoft.Insights/activityLogAlerts@2020-10-01' = [for d in d
         { field: 'status', containsAny: [ 'succeeded' ] }
       ]
     }
-    actions: { actionGroups: [] }
+    actions: { actionGroups: healthActions }
   }
 }]
 
